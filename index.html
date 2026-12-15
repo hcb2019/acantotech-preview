@@ -3,215 +3,508 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acanto Tech | Tecnologia multimarcas</title>
+  <title>Acanto Tech | Apple Store &amp; Curadoria no Rio</title>
   <meta name="description" content="Tecnologia Apple lacrada e seminova com nota fiscal, entrega em todo o Rio de Janeiro e negociação direta pelo WhatsApp.">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-    }
-  }
-  </script>
 </head>
 <body id="top">
-  <!-- Boot Curtain with Exact Official Vertical Brand Signature -->
-  <div id="stage-loader" class="stage-loader" aria-hidden="true">
-    <img src="assets/brand/logo-vertical.webp" alt="" class="loader-logo" width="220" height="160">
-  </div>
-
-  <!-- Fixed Dark Luxury Header (Hidden at p = 0, revealed cleanly on scroll) -->
-  <header id="site-header" class="site-header" inert aria-label="Navegação principal">
+  <!-- Floating Dark Luxury Pill Header (Behance Architecture x Official Logo) -->
+  <header id="site-header" class="site-header" aria-label="Navegação principal">
     <a href="#top" class="brand-lockup" aria-label="Acanto Tech - Voltar ao topo">
       <img src="assets/brand/logo-horizontal.webp" alt="Acanto Tech" class="brand-logo-img" width="168" height="56">
     </a>
 
-    <nav class="header-actions" aria-label="Ações rápidas">
-      <a href="#diferenciais" class="header-link">Diferenciais</a>
-      <a href="#vitrine" class="header-link">Vitrine</a>
-      <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="header-cta" id="header-wa-link">
-        WhatsApp
-      </a>
+    <nav class="header-pill" aria-label="Seções do site">
+      <a href="#inicio" class="pill-link is-active">Início</a>
+      <a href="#destaques" class="pill-link">Destaques</a>
+      <a href="#categorias" class="pill-link">Categorias</a>
+      <a href="#vitrine" class="pill-link">Vitrine</a>
     </nav>
+
+    <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="header-wa-cta" id="header-wa-link">
+      <span>WhatsApp</span>
+      <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
+    </a>
   </header>
 
   <main>
-    <div id="cinema-spacer" class="cinema-spacer" aria-hidden="true"></div>
+    <!-- 1. MONUMENTAL HERO SHOWCASE -->
+    <section id="inicio" class="hero-section" aria-label="Apresentação Acanto Tech">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--emerald" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--gold" aria-hidden="true"></div>
 
-    <!-- Fixed 3D WebGL Hardware Scroll Theater -->
-    <div id="cinema-stage" class="cinema-stage" aria-label="Apresentação 3D Acanto Tech">
-      <div class="stage-fluting" aria-hidden="true"></div>
-      <div class="stage-emerald-glow" id="stage-emerald-glow" aria-hidden="true"></div>
-
-      <!-- Real-Time Three.js Studio Canvas -->
-      <canvas id="webgl-stage" class="webgl-stage" aria-hidden="true"></canvas>
-
-      <!-- ACT 1: Official Cover Brand Lockup -->
-      <section class="act act-1" data-act="1" aria-label="Acanto Tech">
-        <div class="act1-brand" id="act1-brand">
-          <img src="assets/brand/logo-vertical.webp" alt="Acanto Tech" class="hero-official-logo" width="1025" height="748">
-          <p class="hero-tagline">Tecnologia Apple lacrada e seminova, com nota fiscal e atendimento direto.</p>
+      <div class="hero-inner">
+        <div class="hero-headline-backdrop" id="hero-headline" aria-hidden="true">
+          <span class="hero-word-outline outline-text" id="hero-word-1">ACANTO TECH</span>
+          <span class="hero-word-solid" id="hero-word-2">APPLE STORE</span>
         </div>
-      </section>
 
-      <!-- ACT 2: 3D iPhone 18 Pro Max (Docked right on desktop, top on mobile) -->
-      <section class="act act-2" data-act="2" aria-label="iPhone 18 Pro Max">
-        <div class="showcase-panel showcase-panel--left" id="act2-panel">
-          <h2>iPhone 18 Pro Max em titânio</h2>
-          <p>Do iPhone 14 Pro Max ao novo 18 Pro Max, unidades lacradas e seminovas conferidas com nota fiscal e entrega no Rio.</p>
+        <h1 class="sr-only">Acanto Tech: Tecnologia Apple lacrada e seminova com nota fiscal no Rio de Janeiro</h1>
 
-          <dl class="spec-grid">
-            <div class="spec-item"><dt>Processador</dt><dd>Chip A20 Pro</dd></div>
-            <div class="spec-item"><dt>Óptica</dt><dd>Tripla 48 MP + LiDAR</dd></div>
-            <div class="spec-item"><dt>Tela</dt><dd>6,9" ProMotion 120 Hz</dd></div>
-            <div class="spec-item"><dt>Capacidade</dt><dd>256 GB a 2 TB</dd></div>
-          </dl>
-
-          <div class="live-3d-colors" role="group" aria-label="Visualizar acabamento 3D do iPhone">
-            <span class="live-3d-label">Acabamento 3D: <strong id="live-3d-color-name">Bordô</strong></span>
-            <div class="live-3d-swatches" id="live-3d-swatches">
-              <button type="button" class="swatch-btn is-active" data-color="Bordô" data-hex="#5B1822" style="background-color:#641217" aria-label="Cor Bordô"></button>
-              <button type="button" class="swatch-btn" data-color="Glacial" data-hex="#A9C2DE" style="background-color:#b9d2f8" aria-label="Cor Glacial"></button>
-              <button type="button" class="swatch-btn" data-color="Branco" data-hex="#E5E3DD" style="background-color:#f2f2f0" aria-label="Cor Branco"></button>
-              <button type="button" class="swatch-btn" data-color="Preto" data-hex="#1C1D20" style="background-color:#1c1d20" aria-label="Cor Preto"></button>
-            </div>
+        <div class="hero-centerpiece">
+          <div class="hero-emblem-badge">
+            <img src="assets/brand/emblem-gold.webp" alt="" width="28" height="30" class="hero-emblem-icon">
+            <span>CURADORIA PREMIUM · RIO DE JANEIRO</span>
           </div>
 
-          <a class="act-cta" id="act2-wa-btn" data-featured-product="iphone-18-pro-max" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
-            Negociar iPhone no WhatsApp
-          </a>
+          <div class="hero-device-stage" id="hero-device-stage">
+            <img
+              id="hero-phone-img"
+              src="assets/products/iphone-18-pro-max-1.webp"
+              alt="iPhone 18 Pro max em destaque"
+              class="hero-device-img"
+              width="720"
+              height="720"
+            >
+          </div>
+
+          <div class="hero-finish-bar" role="group" aria-label="Selecionar acabamento do iPhone 18 Pro max em destaque">
+            <span class="finish-bar-label">iPhone 18 Pro max · <strong id="hero-color-name">Bordô</strong></span>
+            <div class="hero-swatches" id="hero-swatches">
+              <button type="button" class="swatch-btn is-active" data-color="Bordô" data-img="assets/products/iphone-18-pro-max-1.webp" style="background-color:#641217" aria-label="Acabamento Bordô"></button>
+              <button type="button" class="swatch-btn" data-color="Glacial" data-img="assets/products/iphone-18-pro-max-2.webp" style="background-color:#b9d2f8" aria-label="Acabamento Glacial"></button>
+              <button type="button" class="swatch-btn" data-color="Branco" data-img="assets/products/iphone-18-pro-max-3.webp" style="background-color:#f2f2f0" aria-label="Acabamento Branco"></button>
+              <button type="button" class="swatch-btn" data-color="Preto" data-img="assets/products/iphone-18-pro-max-4.webp" style="background-color:#1c1d20" aria-label="Acabamento Preto"></button>
+            </div>
+          </div>
         </div>
-      </section>
 
-      <!-- ACT 3: 3D Orbiting AirPods Pro Pair (Docked left on desktop, top on mobile) -->
-      <section class="act act-3" data-act="3" aria-label="Linha AirPods">
-        <div class="showcase-panel showcase-panel--right" id="act3-panel">
-          <h2>Áudio espacial em órbita</h2>
-          <p>AirPods 4, AirPods Pro 3 e AirPods Max 2 lacrados de fábrica, com cancelamento ativo e espacialidade natural.</p>
+        <div class="hero-bottom-bar">
+          <div class="hero-features" aria-label="Diferenciais Acanto Tech">
+            <article class="hero-feature-tile">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <h3>Nota Fiscal</h3>
+              <p>Procedência e garantia oficial emitida no seu nome.</p>
+            </article>
 
-          <dl class="spec-grid">
-            <div class="spec-item"><dt>Isolamento</dt><dd>Cancelamento Ativo Pro</dd></div>
-            <div class="spec-item"><dt>Imersão</dt><dd>Áudio Espacial Dinâmico</dd></div>
-            <div class="spec-item"><dt>Recarga</dt><dd>Estojo USB-C MagSafe</dd></div>
-            <div class="spec-item"><dt>Linha</dt><dd>AirPods 4, Pro 3 e Max 2</dd></div>
-          </dl>
+            <article class="hero-feature-tile">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2.5"/>
+                <path d="M10 5h4"/>
+                <path d="M12 18h.01"/>
+              </svg>
+              <h3>Lacrado e Seminovo</h3>
+              <p>Linha completa Apple revisada nos mínimos detalhes.</p>
+            </article>
 
-          <a class="act-cta" data-featured-product="airpods-max-2" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
-            Negociar AirPods no WhatsApp
-          </a>
-        </div>
-      </section>
+            <article class="hero-feature-tile">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <h3>Entrega no Rio</h3>
+              <p>Receba com segurança no mesmo dia ou retire.</p>
+            </article>
 
-      <!-- ACT 4: 3D MacBook Air M5 Lid Opening + Apple Watch (Docked right) -->
-      <section class="act act-4" data-act="4" aria-label="MacBook e Apple Watch">
-        <div class="showcase-panel showcase-panel--left" id="act4-panel">
-          <h2>Potência silenciosa na mesa e no pulso</h2>
-          <p>MacBook Air M5, MacBook Neo e Apple Watch Series 11 configurados com garantia e negociação direta pelo WhatsApp.</p>
+            <article class="hero-feature-tile">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <h3>Direto no WhatsApp</h3>
+              <p>Atendimento humano ágil para fechar sem burocracia.</p>
+            </article>
+          </div>
 
-          <dl class="spec-grid">
-            <div class="spec-item"><dt>Silício</dt><dd>Apple M5 e A18 Pro</dd></div>
-            <div class="spec-item"><dt>Memória</dt><dd>Até 24 GB unificada</dd></div>
-            <div class="spec-item"><dt>Relógios</dt><dd>Series 11 (42 e 46 mm)</dd></div>
-            <div class="spec-item"><dt>Garantia</dt><dd>Nota fiscal em seu nome</dd></div>
-          </dl>
-
-          <a class="act-cta" data-featured-product="macbook-air-13" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
-            Negociar MacBook no WhatsApp
-          </a>
-        </div>
-      </section>
-
-      <!-- ACT 5: Finale Showcase Entrance -->
-      <section class="act act-5" data-act="5" aria-label="Curadoria Acanto Tech">
-        <div class="act5-center" id="act5-panel">
-          <img src="assets/brand/emblem-gold.webp" alt="" class="finale-emblem" width="724" height="765">
-          <h2>Curadoria Acanto Tech</h2>
-          <p>Explore os 17 modelos oficiais disponíveis na vitrine abaixo e negocie valores, cores e entrega direto no WhatsApp.</p>
-          <a class="act-cta act-cta--gold" href="#vitrine" id="finale-vitrine-btn">
-            Explorar vitrine completa
-          </a>
-        </div>
-      </section>
-    </div>
-
-    <!-- Editorial Trust Pillars Band -->
-    <section id="diferenciais" class="trust-section" aria-label="Diferenciais Acanto Tech">
-      <div class="section-container">
-        <div class="trust-grid">
-          <article class="trust-card">
-            <h3>Nota fiscal garantida</h3>
-            <p>Todos os aparelhos lacrados e seminovos acompanham documentação fiscal e comprovação de procedência.</p>
-          </article>
-          <article class="trust-card">
-            <h3>Inspeção técnica rigorosa</h3>
-            <p>Seminovos revisados em bateria, câmeras, sensores biométricos e estrutura antes de entrar na vitrine.</p>
-          </article>
-          <article class="trust-card">
-            <h3>Entrega em todo o Rio</h3>
-            <p>Atendimento ágil para toda a cidade do Rio de Janeiro com confirmação de estoque em tempo real.</p>
-          </article>
-          <article class="trust-card">
-            <h3>Negociação humana direta</h3>
-            <p>Sem formulários longos: escolha o modelo e a cor desejada e trate valores direto pelo WhatsApp.</p>
-          </article>
+          <div class="hero-lead-box">
+            <p class="hero-lead-copy">
+              iPhone 18 Pro Max, MacBook Air M5, Apple Watch Series 11 e AirPods em exposição curada. Escolha seu aparelho e negocie direto com a equipe.
+            </p>
+            <div class="hero-lead-actions">
+              <a href="#vitrine" class="btn-outline-pill">
+                <span>Explorar vitrine</span>
+                <span class="arrow-circle" aria-hidden="true">&#8594;</span>
+              </a>
+              <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="btn-emerald-pill" id="hero-wa-btn">
+                Negociar agora
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 100% Dark Luxury Vitrine -->
-    <section id="vitrine" class="vitrine-section" aria-label="Vitrine de produtos Acanto Tech">
+    <!-- 2. CINEMA MOTION SHOWCASES (ianaldous.com Apple Studio Reels + Scroll Zoom) -->
+    <section id="destaques" class="motion-section" aria-label="Destaques em movimento">
       <div class="section-container">
-        <div class="vitrine-header">
-          <div class="vitrine-intro">
-            <h2>Vitrine Acanto Tech</h2>
-            <p>Selecione a cor e as especificações desejadas para iniciar a negociação direta pelo WhatsApp com o resumo completo do aparelho.</p>
+        <header class="section-header-split js-reveal">
+          <div>
+            <span class="section-kicker">IMERSÃO DE ESTÚDIO</span>
+            <h2 class="display-title">
+              <span>EXPERIÊNCIA</span>
+              <span class="outline-text">EM MOVIMENTO</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Cada aparelho Apple em movimento contínuo na tela: engenharia acústica dos AirPods, precisão subaquática e caixa em titânio do Apple Watch.
+          </p>
+        </header>
+
+        <!-- Chapter A: AirPods Spatial Audio Full-Bleed Scroll-Zoom Theater -->
+        <article id="showcase-airpods" class="cinema-card cinema-card--wide js-scroll-zoom">
+          <div class="cinema-media-wrap">
+            <video
+              class="cinema-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="assets/videos/airpods-poster.webp"
+              aria-label="Animação do driver acústico dos AirPods Pro com áudio espacial"
+            >
+              <source src="assets/videos/airpods-spatial.mp4" type="video/mp4">
+            </video>
+            <div class="cinema-scrim cinema-scrim--bottom" aria-hidden="true"></div>
           </div>
 
-          <div class="vitrine-controls" aria-label="Filtros do catálogo">
-            <div class="segmented-control" role="tablist" aria-label="Filtrar por categoria" id="category-tabs">
-              <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-cat="all">Todos</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="celulares">Celulares</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="airpods">AirPods</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="macbook">MacBook</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="watch">Watch</button>
+          <div class="cinema-overlay-grid">
+            <div class="cinema-copy">
+              <span class="cinema-badge">LINHA ÁUDIO · LACRADA</span>
+              <h3 class="display-sub">
+                <span>AIRPODS</span>
+                <span class="outline-text">SPATIAL AUDIO</span>
+              </h3>
+              <p>
+                Driver dinâmico redesenhado, cancelamento ativo de ruído de nível estúdio e recarga USB-C MagSafe nos modelos AirPods 4, Pro 3 e Max 2.
+              </p>
+              <div class="cinema-actions">
+                <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="btn-emerald-pill" data-wa-product="airpods-pro-3">
+                  <span>Negociar AirPods Pro 3</span>
+                  <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
+                </a>
+                <button type="button" class="btn-ghost-pill" data-jump-category="airpods">Ver todos os fones</button>
+              </div>
             </div>
 
-            <div class="segmented-control segmented-control--compact" role="group" aria-label="Filtrar por condição" id="condition-tabs">
-              <button type="button" aria-pressed="true" class="seg-btn is-active" data-cond="all">Todas condições</button>
-              <button type="button" aria-pressed="false" class="seg-btn" data-cond="Lacrado">Lacrado</button>
-              <button type="button" aria-pressed="false" class="seg-btn" data-cond="Seminovo">Seminovo</button>
+            <div class="cinema-floating-device">
+              <img src="assets/products/airpods-pro-3-1.webp" alt="AirPods Pro 3" width="420" height="420" loading="lazy">
             </div>
+          </div>
+        </article>
+
+        <!-- Chapter B: Apple Watch Titanium + Underwater Precision Asymmetric Grid -->
+        <div id="showcase-watch" class="watch-duo-grid">
+          <article class="cinema-card cinema-card--watch-main js-scroll-zoom">
+            <div class="cinema-media-wrap">
+              <video
+                class="cinema-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="assets/videos/watch-titanium-poster.webp"
+                aria-label="Apple Watch em fundo escuro com iluminação volumétrica no mostrador"
+              >
+                <source src="assets/videos/watch-titanium.mp4" type="video/mp4">
+              </video>
+              <div class="cinema-scrim cinema-scrim--left" aria-hidden="true"></div>
+            </div>
+
+            <div class="watch-main-overlay">
+              <span class="cinema-badge">CAIXA 40 A 46 MM · NOTA FISCAL</span>
+              <h3 class="display-sub">
+                <span>APPLE WATCH</span>
+                <span class="outline-text">SERIES 11 &amp; SE 3</span>
+              </h3>
+              <p>
+                Mostrador Always-On Retina OLED de alto contraste, detecção de treino, sono e ECG com acabamento refinado no pulso.
+              </p>
+              <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="btn-emerald-pill" data-wa-product="apple-watch-series-11">
+                <span>Negociar Watch Series 11</span>
+                <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
+              </a>
+            </div>
+          </article>
+
+          <div class="watch-side-col">
+            <article class="cinema-card cinema-card--watch-water js-reveal">
+              <div class="cinema-media-wrap">
+                <video
+                  class="cinema-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  poster="assets/videos/watch-water-poster.webp"
+                  aria-label="Apple Watch resistente à água em cena submersa"
+                >
+                  <source src="assets/videos/watch-water.mp4" type="video/mp4">
+                </video>
+                <div class="cinema-scrim cinema-scrim--bottom" aria-hidden="true"></div>
+              </div>
+              <div class="watch-water-caption">
+                <span>GPS · 50M À PROVA D'ÁGUA</span>
+                <strong>Pronto para qualquer ritmo</strong>
+              </div>
+            </article>
+
+            <article class="watch-specs-tile js-reveal">
+              <div class="watch-specs-media">
+                <img src="assets/products/apple-watch-series-11-1.webp" alt="Apple Watch Series 11" width="220" height="220" loading="lazy">
+              </div>
+              <div class="watch-specs-info">
+                <span class="cinema-badge">ESPECIFICAÇÕES NO PULSO</span>
+                <ul>
+                  <li>Caixas em alumínio e titânio (40, 42, 44 e 46 mm)</li>
+                  <li>Sensor cardíaco óptico e recarga rápida USB-C</li>
+                  <li>Lacrado de fábrica com garantia oficial Apple</li>
+                </ul>
+                <button type="button" class="btn-outline-pill btn-outline-pill--sm" data-jump-category="watch">
+                  <span>Ver Apple Watch</span>
+                  <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
+            </article>
           </div>
         </div>
 
-        <p class="vitrine-count" id="vitrine-count" aria-live="polite">17 aparelhos disponíveis</p>
+        <!-- Chapter C: Behance Multi-Angle Finish Fan-Out (Scroll-Driven 3D Spread) -->
+        <article id="showcase-fan" class="fan-showcase js-reveal" aria-label="Galeria em leque de acabamentos">
+          <div class="fan-top">
+            <div>
+              <span class="section-kicker">EXPOSIÇÃO MULTICORES EM SCROLL</span>
+              <h3 class="display-sub" id="fan-heading">
+                <span id="fan-title-solid">IPHONE 18 PRO MAX</span>
+                <span class="outline-text" id="fan-title-outline">ACABAMENTOS REAIS</span>
+              </h3>
+            </div>
 
-        <div class="product-grid" id="product-grid"></div>
+            <div class="fan-switcher" role="tablist" aria-label="Alternar aparelho em exposição">
+              <button type="button" class="fan-tab is-active" data-fan-model="iphone-18-pro-max" role="tab" aria-selected="true">iPhone 18 Pro max</button>
+              <button type="button" class="fan-tab" data-fan-model="macbook-air-13" role="tab" aria-selected="false">MacBook Air M5</button>
+            </div>
+          </div>
+
+          <div class="fan-stage" id="fan-stage">
+            <!-- Populated dynamically by app.js & fanned out on scroll -->
+          </div>
+
+          <div class="fan-footer">
+            <div class="fan-specs-pills" id="fan-specs-pills"></div>
+            <div class="fan-cta-group">
+              <button type="button" class="btn-ghost-pill" id="fan-open-modal-btn">Ver ficha técnica completa</button>
+              <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="btn-emerald-pill" id="fan-wa-btn">
+                <span>Negociar este aparelho</span>
+                <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Como Funciona Band -->
+    <!-- 3. ARCHITECTURAL BENTO CATEGORY GRID (Behance Blueprint) -->
+    <section id="categorias" class="bento-section" aria-label="Categorias Apple">
+      <div class="section-container">
+        <header class="section-header-split js-reveal">
+          <div>
+            <span class="section-kicker">NAVEGUE POR LINHA</span>
+            <h2 class="display-title">
+              <span>CATEGORIAS</span>
+              <span class="outline-text">OFICIAIS</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Clique em qualquer categoria para filtrar a vitrine instantaneamente e comparar cores, capacidades e fichas técnicas.
+          </p>
+        </header>
+
+        <div class="bento-grid">
+          <button type="button" class="bento-card bento-card--mac js-reveal" data-jump-category="macbook">
+            <div class="bento-media">
+              <img src="assets/products/macbook-air-13-1.webp" alt="MacBook Air 13" width="520" height="420" loading="lazy">
+            </div>
+            <div class="bento-foot">
+              <div>
+                <span class="bento-label">MACBOOK</span>
+                <small>Air M5 e Neo · 2 modelos</small>
+              </div>
+              <span class="arrow-circle" aria-hidden="true">&#8594;</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card bento-card--watch js-reveal" data-jump-category="watch">
+            <div class="bento-media">
+              <img src="assets/products/apple-watch-series-11-1.webp" alt="Apple Watch Series 11" width="460" height="420" loading="lazy">
+            </div>
+            <div class="bento-foot">
+              <div>
+                <span class="bento-label">APPLE WATCH</span>
+                <small>Series 11 e SE 3 · 2 modelos</small>
+              </div>
+              <span class="arrow-circle" aria-hidden="true">&#8594;</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card bento-card--iphone js-reveal" data-jump-category="celulares">
+            <div class="bento-media">
+              <img src="assets/products/iphone-18-pro-max-1.webp" alt="iPhone 18 Pro max" width="560" height="620" loading="lazy">
+            </div>
+            <div class="bento-foot">
+              <div>
+                <span class="bento-label">IPHONE</span>
+                <small>Do 14 Pro Max ao 18 Pro Max · 10 modelos</small>
+              </div>
+              <span class="arrow-circle" aria-hidden="true">&#8594;</span>
+            </div>
+          </button>
+
+          <div class="bento-card bento-card--brand js-reveal" aria-hidden="true">
+            <img src="assets/brand/emblem-gold.webp" alt="" width="76" height="80" class="bento-emblem">
+            <span class="bento-brand-word outline-text">ACANTO</span>
+            <p class="bento-brand-sub">17 aparelhos selecionados</p>
+          </div>
+
+          <button type="button" class="bento-card bento-card--pods js-reveal" data-jump-category="airpods">
+            <div class="bento-media">
+              <img src="assets/products/airpods-pro-3-1.webp" alt="AirPods Pro 3" width="460" height="420" loading="lazy">
+            </div>
+            <div class="bento-foot">
+              <div>
+                <span class="bento-label">AIRPODS</span>
+                <small>4, Pro 3 e Max 2 · 3 modelos</small>
+              </div>
+              <span class="arrow-circle" aria-hidden="true">&#8594;</span>
+            </div>
+          </button>
+
+          <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="bento-card bento-card--vip js-reveal" id="bento-vip-link">
+            <span class="cinema-badge">CONCIERGE RJ</span>
+            <div class="bento-vip-copy">
+              <strong>Procura outra configuração?</strong>
+              <p>Cotamos armazenamento especial, trocas e encomendas direto no WhatsApp.</p>
+            </div>
+            <div class="bento-foot">
+              <span class="bento-label">WHATSAPP DIRETO</span>
+              <span class="arrow-circle" aria-hidden="true">&#8594;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BEHANCE-STYLE DARK VITRINE (Sidebar Filters + 3-Column Obsidian Grid) -->
+    <section id="vitrine" class="vitrine-section" aria-label="Vitrine completa de produtos">
+      <div class="section-container">
+        <header class="section-header-split js-reveal">
+          <div>
+            <span class="section-kicker">CATÁLOGO COMPLETO · LACRADOS E SEMINOVOS</span>
+            <h2 class="display-title">
+              <span>VITRINE</span>
+              <span class="outline-text">ACANTO TECH</span>
+            </h2>
+          </div>
+          <p class="vitrine-count" id="vitrine-count">17 aparelhos disponíveis</p>
+        </header>
+
+        <div class="vitrine-layout">
+          <aside class="vitrine-sidebar" aria-label="Filtros do catálogo">
+            <div class="sidebar-group">
+              <label for="vitrine-search" class="sidebar-heading">Buscar modelo</label>
+              <input
+                id="vitrine-search"
+                type="search"
+                class="sidebar-search"
+                placeholder="Ex.: 18 Pro, M5, AirPods..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="sidebar-group">
+              <h3 class="sidebar-heading">Categoria</h3>
+              <div class="radio-filter-list" id="category-tabs" role="radiogroup" aria-label="Filtrar por categoria">
+                <button type="button" class="radio-row is-active" data-category="all" role="radio" aria-checked="true">
+                  <span>Todos os aparelhos</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="radio-row" data-category="celulares" role="radio" aria-checked="false">
+                  <span>iPhones</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="radio-row" data-category="airpods" role="radio" aria-checked="false">
+                  <span>AirPods &amp; Áudio</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="radio-row" data-category="macbook" role="radio" aria-checked="false">
+                  <span>MacBooks</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="radio-row" data-category="watch" role="radio" aria-checked="false">
+                  <span>Apple Watch</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sidebar-group">
+              <h3 class="sidebar-heading">Condição</h3>
+              <div class="radio-filter-list" id="condition-tabs" role="radiogroup" aria-label="Filtrar por condição">
+                <button type="button" class="radio-row is-active" data-condition="all" role="radio" aria-checked="true">
+                  <span>Lacrado e Seminovo</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="radio-row" data-condition="Lacrado" role="radio" aria-checked="false">
+                  <span>Lacrado de fábrica</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="radio-row" data-condition="Seminovo" role="radio" aria-checked="false">
+                  <span>Seminovo conferido</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-clear-filters" id="clear-filters-btn">Limpar filtros</button>
+          </aside>
+
+          <div class="vitrine-main">
+            <div class="product-grid" id="product-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW NEGOTIATION WORKS -->
     <section class="process-section" aria-label="Como funciona a negociação">
       <div class="section-container">
-        <h2 class="section-heading">Como funciona a negociação</h2>
+        <header class="section-header-split js-reveal">
+          <div>
+            <span class="section-kicker">VITRINE COM ATENDIMENTO HUMANO</span>
+            <h2 class="display-title">
+              <span>NEGOCIAÇÃO</span>
+              <span class="outline-text">NO WHATSAPP</span>
+            </h2>
+          </div>
+        </header>
+
         <div class="process-grid">
-          <div class="process-step">
-            <h3>Escolha o aparelho</h3>
-            <p>Navegue pela vitrine, compare cores em tempo real e confira a ficha técnica completa de cada modelo.</p>
-          </div>
-          <div class="process-step">
-            <h3>Envie o resumo no WhatsApp</h3>
-            <p>Ao tocar em Negociar, nosso WhatsApp abre já preenchido com modelo, cor, capacidade e o link exato do produto.</p>
-          </div>
-          <div class="process-step">
-            <h3>Confirme valores e entrega</h3>
-            <p>Nossa equipe confirma estoque, condições de pagamento e agenda a entrega com nota fiscal no Rio de Janeiro.</p>
-          </div>
+          <article class="process-step js-reveal">
+            <span class="step-index">01</span>
+            <h3>Configure seu aparelho</h3>
+            <p>Compare fotos oficiais em todas as cores, ficha técnica completa e capacidade disponível diretamente no site.</p>
+          </article>
+
+          <article class="process-step js-reveal">
+            <span class="step-index">02</span>
+            <h3>Envie o resumo pronto</h3>
+            <p>Com um toque, seu pedido segue organizado para nosso WhatsApp com modelo, cor, armazenamento e link exclusivo.</p>
+          </article>
+
+          <article class="process-step js-reveal">
+            <span class="step-index">03</span>
+            <h3>Receba com nota fiscal</h3>
+            <p>Nossa equipe confirma valores, parcelamento ou Pix e agenda sua entrega no Rio de Janeiro com nota fiscal.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -221,7 +514,7 @@
     <div class="section-container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#top" class="brand-lockup" aria-label="Acanto Tech">
+          <a href="#top" class="brand-lockup" aria-label="Acanto Tech - Voltar ao topo">
             <img src="assets/brand/logo-horizontal.webp" alt="Acanto Tech" class="brand-logo-img brand-logo-img--footer" width="190" height="63">
           </a>
           <p class="footer-location">Rio de Janeiro - RJ · Entrega em todo o Rio</p>
@@ -232,10 +525,10 @@
           <div class="footer-col">
             <h3>Categorias</h3>
             <ul>
-              <li><a href="#vitrine" data-footer-cat="celulares">Celulares</a></li>
-              <li><a href="#vitrine" data-footer-cat="macbook">MacBook</a></li>
+              <li><a href="#vitrine" data-footer-cat="celulares">iPhones</a></li>
+              <li><a href="#vitrine" data-footer-cat="macbook">MacBooks</a></li>
               <li><a href="#vitrine" data-footer-cat="airpods">AirPods</a></li>
-              <li><a href="#vitrine" data-footer-cat="watch">Watch</a></li>
+              <li><a href="#vitrine" data-footer-cat="watch">Apple Watch</a></li>
             </ul>
           </div>
 
@@ -268,7 +561,7 @@
     </div>
   </footer>
 
-  <!-- Dark Obsidian Product Configurator & Technical Specs Dialog -->
+  <!-- Obsidian Product Configurator & Technical Specs Dialog -->
   <dialog id="product-modal" class="product-modal" aria-labelledby="modal-title">
     <div class="modal-shell">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Fechar janela">Fechar</button>
@@ -316,7 +609,6 @@
   </dialog>
 
   <script src="data/catalog.js"></script>
-  <script type="module" src="js/stage3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
