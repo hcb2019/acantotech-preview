@@ -4,12 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Acanto Tech | Tecnologia multimarcas</title>
-  <meta name="description" content="Tecnologia de várias marcas, lacrada e seminova, com nota fiscal e negociação direta pelo WhatsApp no Rio de Janeiro.">
+  <meta name="description" content="Tecnologia Apple lacrada e seminova com nota fiscal, entrega em todo o Rio de Janeiro e negociação direta pelo WhatsApp.">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body id="top">
   <!-- Boot Curtain with Exact Official Vertical Brand Signature -->
@@ -24,6 +32,7 @@
     </a>
 
     <nav class="header-actions" aria-label="Ações rápidas">
+      <a href="#diferenciais" class="header-link">Diferenciais</a>
       <a href="#vitrine" class="header-link">Vitrine</a>
       <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="header-cta" id="header-wa-link">
         WhatsApp
@@ -34,127 +43,133 @@
   <main>
     <div id="cinema-spacer" class="cinema-spacer" aria-hidden="true"></div>
 
-    <!-- Fixed 5-Act Apple Hardware Scroll Assembly Stage -->
-    <div id="cinema-stage" class="cinema-stage" aria-label="Apresentação Acanto Tech">
+    <!-- Fixed 3D WebGL Hardware Scroll Theater -->
+    <div id="cinema-stage" class="cinema-stage" aria-label="Apresentação 3D Acanto Tech">
       <div class="stage-fluting" aria-hidden="true"></div>
       <div class="stage-emerald-glow" id="stage-emerald-glow" aria-hidden="true"></div>
 
-      <!-- ACT 1: Official Cover Brand Lockup + iPhone 18 Pro Spotlight Reveal -->
+      <!-- Real-Time Three.js Studio Canvas -->
+      <canvas id="webgl-stage" class="webgl-stage" aria-hidden="true"></canvas>
+
+      <!-- ACT 1: Official Cover Brand Lockup -->
       <section class="act act-1" data-act="1" aria-label="Acanto Tech">
         <div class="act1-brand" id="act1-brand">
           <img src="assets/brand/logo-vertical.webp" alt="Acanto Tech" class="hero-official-logo" width="1025" height="748">
-          <p class="hero-tagline">Tecnologia multimarcas, lacrada e seminova, com nota fiscal.</p>
-        </div>
-
-        <div class="act1-device" id="act1-device">
-          <img src="assets/apple/iphone-hero-start.webp" alt="" class="device-frame device-frame--start" id="act1-start" width="1800" height="1350">
-          <img src="assets/apple/iphone-hero-end.webp" alt="iPhone 18 Pro em titânio bordô" class="device-frame device-frame--end" id="act1-end" width="1800" height="1350">
+          <p class="hero-tagline">Tecnologia Apple lacrada e seminova, com nota fiscal e atendimento direto.</p>
         </div>
       </section>
 
-      <!-- ACT 2: iPhone 18 Pro Real Before/After + 3-Panel Hardware Assembly -->
-      <section class="act act-2" data-act="2" aria-label="Engenharia iPhone Pro">
-        <!-- Phase 2A: Real Colors Reveal -->
-        <div class="act2-morph" id="act2-morph">
-          <img src="assets/apple/iphone-colors-start.webp" alt="" class="morph-layer" id="act2-colors-start" width="1800" height="874">
-          <img src="assets/apple/iphone-colors-end.webp" alt="Acabamentos do iPhone 18 Pro" class="morph-layer" id="act2-colors-end" width="1800" height="874">
-        </div>
+      <!-- ACT 2: 3D iPhone 18 Pro Max (Docked right on desktop, top on mobile) -->
+      <section class="act act-2" data-act="2" aria-label="iPhone 18 Pro Max">
+        <div class="showcase-panel showcase-panel--left" id="act2-panel">
+          <h2>iPhone 18 Pro Max em titânio</h2>
+          <p>Do iPhone 14 Pro Max ao novo 18 Pro Max, unidades lacradas e seminovas conferidas com nota fiscal e entrega no Rio.</p>
 
-        <!-- Phase 2B: 3-Panel Hardware Assembly (Camera + A20 Pro Silicon + Unibody) -->
-        <div class="act2-assembly" id="act2-assembly">
-          <figure class="assembly-card assembly-card--left" id="asm-left">
-            <img src="assets/apple/iphone-camera-end.webp" alt="Conjunto óptico macro com abertura mecânica" width="1800" height="874">
-            <figcaption>Sistema óptico Pro</figcaption>
-          </figure>
-          <figure class="assembly-card assembly-card--center" id="asm-center">
-            <img src="assets/apple/iphone-chip-hardware.webp" alt="Chip Apple A20 Pro" width="2880" height="1416">
-            <figcaption>Arquitetura Apple Silicon</figcaption>
-          </figure>
-          <figure class="assembly-card assembly-card--right" id="asm-right">
-            <img src="assets/apple/iphone-durability.webp" alt="Estrutura frontal e traseira em titânio" width="1800" height="950">
-            <figcaption>Construção em titânio</figcaption>
-          </figure>
-        </div>
+          <dl class="spec-grid">
+            <div class="spec-item"><dt>Processador</dt><dd>Chip A20 Pro</dd></div>
+            <div class="spec-item"><dt>Óptica</dt><dd>Tripla 48 MP + LiDAR</dd></div>
+            <div class="spec-item"><dt>Tela</dt><dd>6,9" ProMotion 120 Hz</dd></div>
+            <div class="spec-item"><dt>Capacidade</dt><dd>256 GB a 2 TB</dd></div>
+          </dl>
 
-        <div class="act-copy act-copy--top" id="act2-copy">
-          <h2>Engenharia Pro em cada detalhe</h2>
-          <p>Do iPhone 14 Pro Max ao iPhone 18 Pro Max, lacrados e seminovos conferidos com entrega em todo o Rio de Janeiro.</p>
-          <a class="act-cta" data-featured-product="iphone-18-pro-max" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
-            Consultar iPhone no WhatsApp
+          <div class="live-3d-colors" role="group" aria-label="Visualizar acabamento 3D do iPhone">
+            <span class="live-3d-label">Acabamento 3D: <strong id="live-3d-color-name">Bordô</strong></span>
+            <div class="live-3d-swatches" id="live-3d-swatches">
+              <button type="button" class="swatch-btn is-active" data-color="Bordô" data-hex="#5B1822" style="background-color:#641217" aria-label="Cor Bordô"></button>
+              <button type="button" class="swatch-btn" data-color="Glacial" data-hex="#A9C2DE" style="background-color:#b9d2f8" aria-label="Cor Glacial"></button>
+              <button type="button" class="swatch-btn" data-color="Branco" data-hex="#E5E3DD" style="background-color:#f2f2f0" aria-label="Cor Branco"></button>
+              <button type="button" class="swatch-btn" data-color="Preto" data-hex="#1C1D20" style="background-color:#1c1d20" aria-label="Cor Preto"></button>
+            </div>
+          </div>
+
+          <a class="act-cta" id="act2-wa-btn" data-featured-product="iphone-18-pro-max" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
+            Negociar iPhone no WhatsApp
           </a>
         </div>
       </section>
 
-      <!-- ACT 3: Verde Nobre Acoustic Exploded Assembly (AirPods Max + Driver + AirPods Pro) -->
-      <section class="act act-3" data-act="3" aria-label="Montagem Acústica AirPods">
-        <div class="acoustic-rings" id="acoustic-rings" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
+      <!-- ACT 3: 3D Orbiting AirPods Pro Pair (Docked left on desktop, top on mobile) -->
+      <section class="act act-3" data-act="3" aria-label="Linha AirPods">
+        <div class="showcase-panel showcase-panel--right" id="act3-panel">
+          <h2>Áudio espacial em órbita</h2>
+          <p>AirPods 4, AirPods Pro 3 e AirPods Max 2 lacrados de fábrica, com cancelamento ativo e espacialidade natural.</p>
 
-        <div class="act3-stage">
-          <div class="act3-hardware" id="act3-hardware">
-            <img src="assets/apple/airpods-max-midnight.webp" alt="AirPods Max Meia-noite" class="audio-layer audio-layer--max" id="act3-max" width="1800" height="971">
-            <img src="assets/apple/airpods-max-driver.webp" alt="Driver acústico interno dos AirPods Max" class="audio-layer audio-layer--driver" id="act3-driver" width="1628" height="2140">
-            <img src="assets/apple/airpods-pro-end.webp" alt="AirPods Pro 3" class="audio-layer audio-layer--pro" id="act3-pro" width="1800" height="1568">
-          </div>
+          <dl class="spec-grid">
+            <div class="spec-item"><dt>Isolamento</dt><dd>Cancelamento Ativo Pro</dd></div>
+            <div class="spec-item"><dt>Imersão</dt><dd>Áudio Espacial Dinâmico</dd></div>
+            <div class="spec-item"><dt>Recarga</dt><dd>Estojo USB-C MagSafe</dd></div>
+            <div class="spec-item"><dt>Linha</dt><dd>AirPods 4, Pro 3 e Max 2</dd></div>
+          </dl>
 
-          <div class="act-copy act-copy--side" id="act3-copy">
-            <h2>Áudio espacial camada por camada</h2>
-            <p>AirPods 4, AirPods Pro 3 e AirPods Max 2 lacrados, com cancelamento ativo de ruído e assinatura acústica de estúdio.</p>
-            <a class="act-cta" data-featured-product="airpods-max-2" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
-              Consultar AirPods no WhatsApp
-            </a>
-          </div>
+          <a class="act-cta" data-featured-product="airpods-max-2" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
+            Negociar AirPods no WhatsApp
+          </a>
         </div>
       </section>
 
-      <!-- ACT 4: MacBook Air Lid Unfold + Apple Watch Optical Sensor Reveal -->
+      <!-- ACT 4: 3D MacBook Air M5 Lid Opening + Apple Watch (Docked right) -->
       <section class="act act-4" data-act="4" aria-label="MacBook e Apple Watch">
-        <div class="act4-stage">
-          <div class="act4-macbook" id="act4-macbook">
-            <img src="assets/apple/macbook-hero-start.webp" alt="" class="mac-layer" id="act4-mac-start" width="1800" height="861">
-            <img src="assets/apple/macbook-hero-end.webp" alt="MacBook Air aberto em ângulo de estúdio" class="mac-layer" id="act4-mac-end" width="1800" height="861">
-          </div>
+        <div class="showcase-panel showcase-panel--left" id="act4-panel">
+          <h2>Potência silenciosa na mesa e no pulso</h2>
+          <p>MacBook Air M5, MacBook Neo e Apple Watch Series 11 configurados com garantia e negociação direta pelo WhatsApp.</p>
 
-          <div class="act4-watch" id="act4-watch">
-            <img src="assets/apple/watch-sensor-start.webp" alt="" class="watch-layer" id="act4-watch-start" width="1800" height="950">
-            <img src="assets/apple/watch-sensor-end.webp" alt="Sensores ópticos Apple Watch" class="watch-layer" id="act4-watch-end" width="1800" height="950">
-          </div>
+          <dl class="spec-grid">
+            <div class="spec-item"><dt>Silício</dt><dd>Apple M5 e A18 Pro</dd></div>
+            <div class="spec-item"><dt>Memória</dt><dd>Até 24 GB unificada</dd></div>
+            <div class="spec-item"><dt>Relógios</dt><dd>Series 11 (42 e 46 mm)</dd></div>
+            <div class="spec-item"><dt>Garantia</dt><dd>Nota fiscal em seu nome</dd></div>
+          </dl>
 
-          <div class="act-copy act-copy--lower" id="act4-copy">
-            <h2>Leveza extrema no seu ritmo</h2>
-            <p>MacBook Air M5, MacBook Neo e Apple Watch Series 11 configurados com garantia e negociação direta pelo WhatsApp.</p>
-            <a class="act-cta" data-featured-product="macbook-air-13" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
-              Consultar MacBook no WhatsApp
-            </a>
-          </div>
+          <a class="act-cta" data-featured-product="macbook-air-13" href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer">
+            Negociar MacBook no WhatsApp
+          </a>
         </div>
       </section>
 
       <!-- ACT 5: Finale Showcase Entrance -->
       <section class="act act-5" data-act="5" aria-label="Curadoria Acanto Tech">
-        <div class="act5-backdrop" id="act5-backdrop">
-          <img src="assets/apple/watch-hero-end.webp" alt="" class="finale-watch" id="act5-watch" width="1800" height="1350">
-        </div>
-
-        <div class="act5-center" id="act5-copy">
+        <div class="act5-center" id="act5-panel">
           <img src="assets/brand/emblem-gold.webp" alt="" class="finale-emblem" width="724" height="765">
-          <h2>Curadoria completa com nota fiscal</h2>
-          <p>Explore os 17 modelos disponíveis na vitrine abaixo e negocie cores, capacidades e entrega direto no nosso WhatsApp.</p>
+          <h2>Curadoria Acanto Tech</h2>
+          <p>Explore os 17 modelos oficiais disponíveis na vitrine abaixo e negocie valores, cores e entrega direto no WhatsApp.</p>
           <a class="act-cta act-cta--gold" href="#vitrine" id="finale-vitrine-btn">
-            Explorar vitrine
+            Explorar vitrine completa
           </a>
         </div>
       </section>
     </div>
 
+    <!-- Editorial Trust Pillars Band -->
+    <section id="diferenciais" class="trust-section" aria-label="Diferenciais Acanto Tech">
+      <div class="section-container">
+        <div class="trust-grid">
+          <article class="trust-card">
+            <h3>Nota fiscal garantida</h3>
+            <p>Todos os aparelhos lacrados e seminovos acompanham documentação fiscal e comprovação de procedência.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Inspeção técnica rigorosa</h3>
+            <p>Seminovos revisados em bateria, câmeras, sensores biométricos e estrutura antes de entrar na vitrine.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Entrega em todo o Rio</h3>
+            <p>Atendimento ágil para toda a cidade do Rio de Janeiro com confirmação de estoque em tempo real.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Negociação humana direta</h3>
+            <p>Sem formulários longos: escolha o modelo e a cor desejada e trate valores direto pelo WhatsApp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 100% Dark Luxury Vitrine -->
     <section id="vitrine" class="vitrine-section" aria-label="Vitrine de produtos Acanto Tech">
-      <div class="vitrine-container">
+      <div class="section-container">
         <div class="vitrine-header">
           <div class="vitrine-intro">
             <h2>Vitrine Acanto Tech</h2>
-            <p>Seleção completa de aparelhos lacrados e seminovos. Toda negociação, confirmação de valores e entrega são feitas diretamente pelo WhatsApp.</p>
+            <p>Selecione a cor e as especificações desejadas para iniciar a negociação direta pelo WhatsApp com o resumo completo do aparelho.</p>
           </div>
 
           <div class="vitrine-controls" aria-label="Filtros do catálogo">
@@ -179,10 +194,31 @@
         <div class="product-grid" id="product-grid"></div>
       </div>
     </section>
+
+    <!-- Como Funciona Band -->
+    <section class="process-section" aria-label="Como funciona a negociação">
+      <div class="section-container">
+        <h2 class="section-heading">Como funciona a negociação</h2>
+        <div class="process-grid">
+          <div class="process-step">
+            <h3>Escolha o aparelho</h3>
+            <p>Navegue pela vitrine, compare cores em tempo real e confira a ficha técnica completa de cada modelo.</p>
+          </div>
+          <div class="process-step">
+            <h3>Envie o resumo no WhatsApp</h3>
+            <p>Ao tocar em Negociar, nosso WhatsApp abre já preenchido com modelo, cor, capacidade e o link exato do produto.</p>
+          </div>
+          <div class="process-step">
+            <h3>Confirme valores e entrega</h3>
+            <p>Nossa equipe confirma estoque, condições de pagamento e agenda a entrega com nota fiscal no Rio de Janeiro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-container">
+    <div class="section-container">
       <div class="footer-top">
         <div class="footer-brand">
           <a href="#top" class="brand-lockup" aria-label="Acanto Tech">
@@ -225,21 +261,27 @@
 
       <div class="footer-bottom">
         <p class="footer-legal">
-          Loja independente e multimarcas. As marcas citadas pertencem aos respectivos fabricantes e aparecem apenas para identificar os produtos vendidos. Preços, ofertas e estoque são confirmados no atendimento via WhatsApp.
+          Loja independente e multimarcas. As marcas citadas pertencem aos respectivos fabricantes e aparecem apenas para identificar os produtos vendidos. Valores, condições e estoque são confirmados no atendimento via WhatsApp.
         </p>
         <p class="footer-copy">© 2026 Acanto Tech. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Dark Obsidian Product Configurator & WhatsApp Summary Dialog -->
+  <!-- Dark Obsidian Product Configurator & Technical Specs Dialog -->
   <dialog id="product-modal" class="product-modal" aria-labelledby="modal-title">
     <div class="modal-shell">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Fechar janela">Fechar</button>
 
       <div class="modal-grid">
-        <div class="modal-media">
-          <img id="modal-image" src="assets/products/iphone-18-pro-max-1.webp" alt="iPhone 18 Pro max">
+        <div class="modal-left">
+          <div class="modal-media">
+            <img id="modal-image" src="assets/products/iphone-18-pro-max-1.webp" alt="iPhone 18 Pro max">
+          </div>
+          <div class="modal-specs-block">
+            <span class="selector-label">Ficha técnica</span>
+            <dl class="modal-specs-list" id="modal-specs-list"></dl>
+          </div>
         </div>
 
         <div class="modal-body">
@@ -274,6 +316,7 @@
   </dialog>
 
   <script src="data/catalog.js"></script>
+  <script type="module" src="js/stage3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -16,47 +16,20 @@
   const spacerEl = document.getElementById('cinema-spacer');
   const stageEl = document.getElementById('cinema-stage');
   const emeraldGlowEl = document.getElementById('stage-emerald-glow');
+  const trustEl = document.getElementById('diferenciais');
   const vitrineEl = document.getElementById('vitrine');
   const headerWaEl = document.getElementById('header-wa-link');
   const footerWaEl = document.getElementById('footer-wa-link');
 
-  // Act elements
   const acts = {};
   document.querySelectorAll('.act[data-act]').forEach(function (sec) {
     acts[Number(sec.getAttribute('data-act'))] = sec;
   });
 
   const act1Brand = document.getElementById('act1-brand');
-  const act1Device = document.getElementById('act1-device');
-  const act1Start = document.getElementById('act1-start');
-  const act1End = document.getElementById('act1-end');
-
-  const act2Morph = document.getElementById('act2-morph');
-  const act2ColorsStart = document.getElementById('act2-colors-start');
-  const act2ColorsEnd = document.getElementById('act2-colors-end');
-  const act2Assembly = document.getElementById('act2-assembly');
-  const asmLeft = document.getElementById('asm-left');
-  const asmCenter = document.getElementById('asm-center');
-  const asmRight = document.getElementById('asm-right');
-  const act2Copy = document.getElementById('act2-copy');
-
-  const acousticRings = document.getElementById('acoustic-rings');
-  const act3Max = document.getElementById('act3-max');
-  const act3Driver = document.getElementById('act3-driver');
-  const act3Pro = document.getElementById('act3-pro');
-  const act3Copy = document.getElementById('act3-copy');
-
-  const act4Macbook = document.getElementById('act4-macbook');
-  const act4MacStart = document.getElementById('act4-mac-start');
-  const act4MacEnd = document.getElementById('act4-mac-end');
-  const act4Watch = document.getElementById('act4-watch');
-  const act4WatchStart = document.getElementById('act4-watch-start');
-  const act4WatchEnd = document.getElementById('act4-watch-end');
-  const act4Copy = document.getElementById('act4-copy');
-
-  const act5Backdrop = document.getElementById('act5-backdrop');
-  const act5Watch = document.getElementById('act5-watch');
-  const act5Copy = document.getElementById('act5-copy');
+  const act2WaBtn = document.getElementById('act2-wa-btn');
+  const liveColorNameEl = document.getElementById('live-3d-color-name');
+  const liveSwatchesEl = document.getElementById('live-3d-swatches');
 
   // Wire WhatsApp CTAs
   if (headerWaEl) headerWaEl.href = catalog.buildGeneralWhatsAppUrl();
@@ -68,10 +41,40 @@
     if (prod) btn.href = catalog.buildWhatsAppUrl(prod);
   });
 
+  // Live 3D iPhone finish switching in Act 2
+  if (liveSwatchesEl) {
+    liveSwatchesEl.addEventListener('click', function (ev) {
+      const btn = ev.target.closest('.swatch-btn[data-color]');
+      if (!btn) return;
+      const colorName = btn.getAttribute('data-color');
+      const hex = btn.getAttribute('data-hex');
+      liveSwatchesEl.querySelectorAll('.swatch-btn').forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+      if (liveColorNameEl) liveColorNameEl.textContent = colorName;
+      if (window.ACANTO_3D && typeof window.ACANTO_3D.setIphoneColor === 'function') {
+        window.ACANTO_3D.setIphoneColor(hex);
+      }
+      const iphoneProd = catalog.PRODUCTS.find(function (p) { return p.id === 'iphone-18-pro-max'; });
+      if (iphoneProd && act2WaBtn) {
+        const sel = catalog.getDefaultSelection(iphoneProd);
+        sel.color = colorName;
+        act2WaBtn.href = catalog.buildWhatsAppUrl(iphoneProd, sel);
+      }
+    });
+  }
+
   document.querySelectorAll('a[href="#vitrine"]').forEach(function (link) {
     link.addEventListener('click', function (ev) {
       ev.preventDefault();
       vitrineEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('a[href="#diferenciais"]').forEach(function (link) {
+    link.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      trustEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   });
 
@@ -82,16 +85,10 @@
     });
   });
 
-  function clamp(v, lo, hi) {
-    return v < lo ? lo : v > hi ? hi : v;
-  }
-
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
-  }
-
-  function smoothstep(edge0, edge1, x) {
-    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(e0, e1, x) {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
@@ -103,7 +100,7 @@
   let smoothPY = 0;
 
   function getMaxCinemaScroll() {
-    const spacerH = spacerEl ? spacerEl.offsetHeight : window.innerHeight * 5.8;
+    const spacerH = spacerEl ? spacerEl.offsetHeight : window.innerHeight * 5.4;
     return Math.max(1, spacerH - window.innerHeight);
   }
 
@@ -114,7 +111,7 @@
   function setActVisible(id, visible, opacity) {
     const el = acts[id];
     if (!el) return;
-    if (visible && opacity > 0.002) {
+    if (visible && opacity > 0.005) {
       el.classList.add('is-active');
       el.style.opacity = opacity.toFixed(3);
     } else {
@@ -124,15 +121,15 @@
   }
 
   function render(p) {
-    const vitrineTop = vitrineEl ? vitrineEl.getBoundingClientRect().top : window.innerHeight;
-    const vitrineCovers = vitrineTop <= 0;
+    const trustTop = trustEl ? trustEl.getBoundingClientRect().top : window.innerHeight;
+    const stageCulled = trustTop <= 0;
 
     if (stageEl) {
-      stageEl.classList.toggle('is-culled', vitrineCovers);
+      stageEl.classList.toggle('is-culled', stageCulled);
     }
 
     if (headerEl) {
-      const showHeader = p >= 0.035 || vitrineTop < window.innerHeight * 0.92;
+      const showHeader = p >= 0.035 || trustTop < window.innerHeight * 0.92;
       if (showHeader) {
         headerEl.classList.add('is-visible');
         headerEl.removeAttribute('inert');
@@ -142,147 +139,41 @@
       }
     }
 
-    if (vitrineCovers) return;
+    if (window.ACANTO_3D && typeof window.ACANTO_3D.renderAt === 'function') {
+      window.ACANTO_3D.renderAt(p, reducedMotion ? 0 : smoothPX, reducedMotion ? 0 : smoothPY, stageCulled);
+    }
 
-    const ptr = reducedMotion ? 0 : 1;
-    const px = smoothPX * ptr;
-    const py = smoothPY * ptr;
+    if (stageCulled) return;
 
-    // Verde Nobre emerald radiance peaks in Act 3 (AirPods) and Act 5 (Finale)
     const glow3 = smoothstep(0.40, 0.48, p) * (1 - smoothstep(0.62, 0.68, p));
-    const glow5 = smoothstep(0.84, 0.91, p);
+    const glow5 = smoothstep(0.86, 0.93, p);
     if (emeraldGlowEl) {
       emeraldGlowEl.style.opacity = Math.max(glow3, glow5).toFixed(3);
     }
 
-    // ACT 1: 0.00 -> 0.21
-    const a1Op = 1 - smoothstep(0.16, 0.215, p);
-    setActVisible(1, p <= 0.22, a1Op);
-    if (p <= 0.22) {
-      const t1 = clamp(p / 0.18, 0, 1);
-      if (act1Brand) {
-        const bOp = 1 - smoothstep(0.05, 0.15, p);
-        act1Brand.style.opacity = bOp.toFixed(3);
-        act1Brand.style.transform = 'translate3d(' + (-px * 8).toFixed(1) + 'px, ' + lerp(0, -18, t1).toFixed(2) + '%, 0)';
-      }
-      if (act1Device) {
-        const dScale = lerp(0.92, 1.09, t1);
-        const dTy = lerp(8, -14, t1);
-        const dRotX = reducedMotion ? 0 : lerp(8, 0, t1);
-        act1Device.style.transform =
-          'translate3d(calc(-50% + ' + (px * 14).toFixed(1) + 'px), ' + dTy.toFixed(2) + '%, 0) scale(' + dScale.toFixed(4) + ') rotateX(' + dRotX.toFixed(2) + 'deg)';
-      }
-      const reveal = smoothstep(0.01, 0.11, p);
-      if (act1Start) act1Start.style.opacity = (1 - reveal * 0.65).toFixed(3);
-      if (act1End) act1End.style.opacity = lerp(0.28, 1.0, reveal).toFixed(3);
+    // ACT 1: Cover Brand Lockup (fades smoothly as 3D iPhone spins into center)
+    const a1Op = 1 - smoothstep(0.03, 0.13, p);
+    setActVisible(1, p <= 0.16, a1Op);
+    if (act1Brand && p <= 0.16) {
+      const t1 = clamp(p / 0.13, 0, 1);
+      act1Brand.style.transform = 'translate3d(0, ' + lerp(0, -18, t1).toFixed(2) + '%, 0)';
     }
 
-    // ACT 2: 0.18 -> 0.44 (2A: Colors Before/After, 2B: 3-Panel Assembly)
-    const a2Op = smoothstep(0.18, 0.225, p) * (1 - smoothstep(0.40, 0.445, p));
-    setActVisible(2, p >= 0.175 && p <= 0.45, a2Op);
-    if (p >= 0.175 && p <= 0.45) {
-      // Phase 2A colors morph
-      const morphShow = 1 - smoothstep(0.29, 0.33, p);
-      const colorReveal = smoothstep(0.21, 0.28, p);
-      if (act2Morph) {
-        act2Morph.style.opacity = morphShow.toFixed(3);
-        act2Morph.style.transform =
-          'translate3d(calc(-50% + ' + (px * 10).toFixed(1) + 'px), 0, 0) scale(' + lerp(0.94, 1.04, clamp((p - 0.18) / 0.14, 0, 1)).toFixed(4) + ')';
-      }
-      if (act2ColorsStart) act2ColorsStart.style.opacity = (1 - colorReveal).toFixed(3);
-      if (act2ColorsEnd) act2ColorsEnd.style.opacity = colorReveal.toFixed(3);
+    // ACT 2: iPhone 18 Pro Max specs panel (appears as 3D phone docks right)
+    const a2Op = smoothstep(0.24, 0.30, p) * (1 - smoothstep(0.39, 0.44, p));
+    setActVisible(2, p >= 0.23 && p <= 0.45, a2Op);
 
-      // Phase 2B 3-panel assembly locking into place
-      const asmProgress = smoothstep(0.30, 0.37, p);
-      if (act2Assembly) {
-        act2Assembly.style.opacity = asmProgress.toFixed(3);
-      }
-      if (asmLeft) {
-        const lx = lerp(-24, 0, asmProgress) + px * 8;
-        const ly = lerp(8, 0, asmProgress);
-        const lrot = reducedMotion ? 0 : lerp(10, 0, asmProgress);
-        asmLeft.style.transform = 'translate3d(' + lx.toFixed(2) + '%, ' + ly.toFixed(2) + '%, 0) rotateY(' + lrot.toFixed(2) + 'deg)';
-      }
-      if (asmCenter) {
-        const cy = lerp(22, 0, asmProgress);
-        const cs = lerp(0.90, 1.0, asmProgress);
-        asmCenter.style.transform = 'translate3d(0, ' + cy.toFixed(2) + '%, 0) scale(' + cs.toFixed(4) + ')';
-      }
-      if (asmRight) {
-        const rx = lerp(24, 0, asmProgress) - px * 8;
-        const ry = lerp(8, 0, asmProgress);
-        const rrot = reducedMotion ? 0 : lerp(-10, 0, asmProgress);
-        asmRight.style.transform = 'translate3d(' + rx.toFixed(2) + '%, ' + ry.toFixed(2) + '%, 0) rotateY(' + rrot.toFixed(2) + 'deg)';
-      }
-      if (act2Copy) {
-        act2Copy.style.transform = 'translate3d(' + (-px * 5).toFixed(1) + 'px, 0, 0)';
-      }
-    }
+    // ACT 3: AirPods Pro orbital specs panel (appears opposite left-docked orbiting AirPods)
+    const a3Op = smoothstep(0.45, 0.51, p) * (1 - smoothstep(0.61, 0.66, p));
+    setActVisible(3, p >= 0.44 && p <= 0.67, a3Op);
 
-    // ACT 3: 0.415 -> 0.665 (Exploded Acoustic Assembly)
-    const a3Op = smoothstep(0.415, 0.46, p) * (1 - smoothstep(0.62, 0.665, p));
-    setActVisible(3, p >= 0.41 && p <= 0.67, a3Op);
-    if (p >= 0.41 && p <= 0.67) {
-      const t3 = clamp((p - 0.42) / 0.22, 0, 1);
-      if (acousticRings) {
-        acousticRings.style.transform = 'translate3d(-50%, -50%, 0) scale(' + lerp(0.80, 1.12, t3).toFixed(4) + ')';
-      }
-      if (act3Max) {
-        act3Max.style.transform =
-          'translate3d(' + (lerp(-8, 0, t3) + px * 10).toFixed(2) + '%, ' + (py * 8).toFixed(2) + '%, 0) scale(' + lerp(0.94, 1.02, t3).toFixed(4) + ')';
-      }
-      if (act3Driver) {
-        const drvVis = smoothstep(0.46, 0.54, p);
-        act3Driver.style.opacity = drvVis.toFixed(3);
-        act3Driver.style.transform =
-          'translate3d(' + (lerp(-14, 4, t3) - px * 14).toFixed(2) + '%, ' + (lerp(10, -2, t3) + py * 10).toFixed(2) + '%, 0) scale(' + lerp(0.88, 1.04, t3).toFixed(4) + ')';
-      }
-      if (act3Pro) {
-        act3Pro.style.transform =
-          'translate3d(' + (px * 18).toFixed(1) + 'px, ' + (lerp(14, -4, t3) - py * 10).toFixed(2) + '%, 0) scale(' + lerp(0.90, 1.06, t3).toFixed(4) + ')';
-      }
-      if (act3Copy) {
-        act3Copy.style.transform = 'translate3d(' + (-px * 6).toFixed(1) + 'px, 0, 0)';
-      }
-    }
+    // ACT 4: MacBook Air M5 + Watch specs panel (appears opposite opening MacBook on right)
+    const a4Op = smoothstep(0.68, 0.74, p) * (1 - smoothstep(0.84, 0.89, p));
+    setActVisible(4, p >= 0.67 && p <= 0.90, a4Op);
 
-    // ACT 4: 0.635 -> 0.87 (MacBook Lid Unfold + Watch Optical Sensor)
-    const a4Op = smoothstep(0.635, 0.68, p) * (1 - smoothstep(0.83, 0.87, p));
-    setActVisible(4, p >= 0.63 && p <= 0.875, a4Op);
-    if (p >= 0.63 && p <= 0.875) {
-      const t4 = clamp((p - 0.64) / 0.21, 0, 1);
-      const unfold = smoothstep(0.67, 0.76, p);
-      if (act4Macbook) {
-        const macRotX = reducedMotion ? 0 : lerp(10, 0, unfold);
-        act4Macbook.style.transform =
-          'translate3d(' + (px * 10).toFixed(1) + 'px, ' + (py * 8).toFixed(1) + 'px, 0) scale(' + lerp(0.92, 1.03, t4).toFixed(4) + ') rotateX(' + macRotX.toFixed(2) + 'deg)';
-      }
-      if (act4MacStart) act4MacStart.style.opacity = (1 - unfold).toFixed(3);
-      if (act4MacEnd) act4MacEnd.style.opacity = unfold.toFixed(3);
-
-      const sensorGlow = smoothstep(0.70, 0.78, p);
-      if (act4Watch) {
-        act4Watch.style.transform = 'translate3d(' + lerp(12, 0, smoothstep(0.64, 0.72, p)).toFixed(2) + '%, 0, 0)';
-      }
-      if (act4WatchStart) act4WatchStart.style.opacity = (1 - sensorGlow).toFixed(3);
-      if (act4WatchEnd) act4WatchEnd.style.opacity = sensorGlow.toFixed(3);
-      if (act4Copy) {
-        act4Copy.style.transform = 'translate3d(' + (-px * 5).toFixed(1) + 'px, 0, 0)';
-      }
-    }
-
-    // ACT 5: 0.84 -> 1.00 (Finale)
-    const a5Op = smoothstep(0.84, 0.89, p);
-    setActVisible(5, p >= 0.835, a5Op);
-    if (p >= 0.835) {
-      const t5 = clamp((p - 0.84) / 0.16, 0, 1);
-      if (act5Watch) {
-        act5Watch.style.transform = 'scale(' + lerp(0.92, 1.06, t5).toFixed(4) + ')';
-      }
-      if (act5Copy) {
-        act5Copy.style.transform = 'translate3d(' + (-px * 6).toFixed(1) + 'px, ' + lerp(6, 0, t5).toFixed(2) + '%, 0)';
-      }
-    }
+    // ACT 5: Finale curated emblem + CTA to Vitrine
+    const a5Op = smoothstep(0.87, 0.92, p);
+    setActVisible(5, p >= 0.86, a5Op);
   }
 
   window.addEventListener('scroll', updateScrollTarget, { passive: true });
@@ -374,7 +265,7 @@
       const mediaBtn = document.createElement('button');
       mediaBtn.type = 'button';
       mediaBtn.className = 'product-media';
-      mediaBtn.setAttribute('aria-label', 'Configurar ' + prod.name);
+      mediaBtn.setAttribute('aria-label', 'Ver ficha técnica de ' + prod.name);
       const img = document.createElement('img');
       img.src = activeImage;
       img.alt = prod.name + (sel.color ? ' na cor ' + sel.color : '');
@@ -385,8 +276,14 @@
       });
       card.appendChild(mediaBtn);
 
+      const colorRow = document.createElement('div');
+      colorRow.className = 'product-color-row';
       const swatches = document.createElement('div');
       swatches.className = 'product-swatches';
+      const colorNameLabel = document.createElement('span');
+      colorNameLabel.className = 'product-active-color';
+      colorNameLabel.textContent = sel.color || '';
+
       (prod.colors || []).forEach(function (c) {
         if (c.soldOut) return;
         const sw = document.createElement('button');
@@ -399,6 +296,7 @@
           sel.color = c.name;
           if (c.image) img.src = c.image;
           img.alt = prod.name + ' na cor ' + c.name;
+          colorNameLabel.textContent = c.name;
           swatches.querySelectorAll('.swatch-btn').forEach(function (b) {
             b.classList.remove('is-active');
           });
@@ -407,7 +305,9 @@
         });
         swatches.appendChild(sw);
       });
-      card.appendChild(swatches);
+      colorRow.appendChild(swatches);
+      colorRow.appendChild(colorNameLabel);
+      card.appendChild(colorRow);
 
       const meta = document.createElement('p');
       meta.className = 'product-meta';
@@ -425,10 +325,14 @@
       title.appendChild(titleBtn);
       card.appendChild(title);
 
-      const summary = document.createElement('p');
-      summary.className = 'product-summary';
-      summary.textContent = prod.shortSummary;
-      card.appendChild(summary);
+      const ul = document.createElement('ul');
+      ul.className = 'product-highlights';
+      (prod.cardHighlights || []).forEach(function (hl) {
+        const li = document.createElement('li');
+        li.textContent = hl;
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
 
       const priceNote = document.createElement('p');
       priceNote.className = 'product-price-note';
@@ -444,12 +348,12 @@
       waBtn.target = '_blank';
       waBtn.rel = 'noopener noreferrer';
       waBtn.appendChild(createWhatsAppIcon());
-      waBtn.appendChild(document.createTextNode('Negociar no WhatsApp'));
+      waBtn.appendChild(document.createTextNode('Negociar'));
 
       const configBtn = document.createElement('button');
       configBtn.type = 'button';
       configBtn.className = 'btn-secondary';
-      configBtn.textContent = 'Configurar';
+      configBtn.textContent = 'Ficha técnica';
       configBtn.addEventListener('click', function () {
         openProductModal(prod.id);
       });
@@ -504,10 +408,11 @@
     });
   });
 
-  // --- Modal Configurator ---
+  // --- Modal Configurator & Ficha Técnica ---
   const modalEl = document.getElementById('product-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const modalImgEl = document.getElementById('modal-image');
+  const modalSpecsListEl = document.getElementById('modal-specs-list');
   const modalMetaEl = document.getElementById('modal-meta');
   const modalTitleEl = document.getElementById('modal-title');
   const modalDescEl = document.getElementById('modal-description');
@@ -532,7 +437,7 @@
       if (sel.options[k]) previewLines.push(k + ': ' + sel.options[k]);
     });
     previewLines.push('Resumo: ' + activeModalProduct.shortSummary);
-    previewLines.push('Pagamento: ' + sel.payment);
+    previewLines.push('Preferência: ' + sel.payment);
     previewLines.push('Link: ' + catalog.getProductDeepLink(activeModalProduct));
     modalPreviewEl.textContent = previewLines.filter(Boolean).join('\n');
   }
@@ -552,6 +457,18 @@
     modalMetaEl.textContent = prod.brand + ' · ' + prod.categoryLabel + ' · ' + prod.condition;
     modalTitleEl.textContent = prod.name;
     modalDescEl.textContent = prod.description;
+
+    if (modalSpecsListEl) {
+      modalSpecsListEl.innerHTML = '';
+      (prod.specs || []).forEach(function (sp) {
+        const dt = document.createElement('dt');
+        dt.textContent = sp.label;
+        const dd = document.createElement('dd');
+        dd.textContent = sp.value;
+        modalSpecsListEl.appendChild(dt);
+        modalSpecsListEl.appendChild(dd);
+      });
+    }
 
     modalSelectorsEl.innerHTML = '';
 
@@ -675,7 +592,7 @@
 
   window.addEventListener('hashchange', checkDeepLinkHash);
 
-  // --- Boot & Ready Gate ---
+  // --- Boot & Deterministic QA Ready Gate ---
   renderVitrine();
 
   if (paramP !== null && Number.isFinite(paramP)) {
@@ -694,7 +611,7 @@
 
   function waitForVisibleImages() {
     const bootImgs = Array.prototype.slice.call(
-      document.querySelectorAll('.act.is-active img, .hero-official-logo')
+      document.querySelectorAll('.hero-official-logo, .finale-emblem')
     );
     return Promise.all(
       bootImgs.map(function (img) {

@@ -1,4 +1,4 @@
-// Auto-generated from https://acantotech.com/api/catalog via scripts/sync_catalog.py
+// Auto-generated from https://acantotech.com/api/catalog + official Apple Store CDN
 (function () {
   const STORE_CONFIG = {
   "name": "Acanto Tech",
@@ -10,11 +10,11 @@
   "deliveryNote": "Entrega em todo o Rio",
   "cnpj": "68.599.536/0001-09",
   "paymentMethods": [
+    "A definir",
     "Pix",
-    "Cartão de crédito",
-    "A definir"
+    "Cartão de crédito"
   ],
-  "legalNotice": "Loja independente e multimarcas. As marcas citadas pertencem aos respectivos fabricantes e aparecem apenas para identificar os produtos vendidos. Preços, ofertas e estoque são confirmados no atendimento."
+  "legalNotice": "Loja independente e multimarcas. As marcas citadas pertencem aos respectivos fabricantes e aparecem apenas para identificar os produtos vendidos. Valores, condições e estoque são confirmados no atendimento via WhatsApp."
 };
 
   const PRODUCTS = [
@@ -26,12 +26,6 @@
     "categoryLabel": "Celulares",
     "condition": "Lacrado",
     "image": "assets/products/iphone-18-pro-max-1.webp",
-    "gallery": [
-      "assets/products/iphone-18-pro-max-1.webp",
-      "assets/products/iphone-18-pro-max-2.webp",
-      "assets/products/iphone-18-pro-max-3.webp",
-      "assets/products/iphone-18-pro-max-4.webp"
-    ],
     "colors": [
       {
         "name": "Bordô",
@@ -81,16 +75,35 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 256GB, 512GB, 2TB",
-      "Cores: Bordô, Glacial, Branco, Preto",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Chip Apple A20 Pro",
+      "Tela 6,9\" ProMotion 120 Hz",
+      "Câmera tripla 48 MP + LiDAR"
     ],
-    "shortSummary": "Flagship Apple lacrado com tela ampla, conjunto Pro e nota fiscal.",
-    "description": "Modelo topo de linha lacrado de fábrica, indicado para quem busca máxima tela, autonomia estendida e desempenho profissional em foto e vídeo. Acompanha nota fiscal, conferência completa e entrega em todo o Rio de Janeiro.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "6,9\" Super Retina XDR OLED 120 Hz"
+      },
+      {
+        "label": "Processador",
+        "value": "Apple A20 Pro com Neural Engine"
+      },
+      {
+        "label": "Câmeras",
+        "value": "Tripla 48 MP Fusion + Teleobjetiva 5x"
+      },
+      {
+        "label": "Conexão",
+        "value": "USB-C, 5G, Wi-Fi 7 e MagSafe"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado de fábrica com nota fiscal"
+      }
+    ],
+    "shortSummary": "Topo de linha Apple lacrado com tela ProMotion 6,9\", chip A20 Pro e câmera tripla de 48 MP.",
+    "description": "O flagship definitivo da geração, em estrutura de titânio escovado, tela Super Retina XDR de 6,9 polegadas com ProMotion 120 Hz, chip A20 Pro e sistema de câmera tripla com teleobjetiva periscópica. Aparelho novo lacrado de fábrica com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-18-pro-max"
   },
   {
@@ -101,10 +114,6 @@
     "categoryLabel": "Celulares",
     "condition": "Lacrado",
     "image": "assets/products/iphone-18-pro-1.webp",
-    "gallery": [
-      "assets/products/iphone-18-pro-1.webp",
-      "assets/products/iphone-18-pro-2.webp"
-    ],
     "colors": [
       {
         "name": "Preto",
@@ -142,16 +151,35 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 256GB, 512GB, 1TB, 2TB",
-      "Cores: Preto, Vinho",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Chip Apple A20 Pro",
+      "Tela 6,3\" ProMotion 120 Hz",
+      "256 GB até 2 TB"
     ],
-    "shortSummary": "Estrutura Pro compacta, aparelho lacrado com nota fiscal e garantia.",
-    "description": "Desempenho avançado em formato ergonômico para uso intenso no dia a dia, fotografia de alta precisão e fluxo de trabalho móvel. Produto lacrado com procedência verificada e atendimento direto.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "6,3\" Super Retina XDR OLED 120 Hz"
+      },
+      {
+        "label": "Processador",
+        "value": "Apple A20 Pro"
+      },
+      {
+        "label": "Câmeras",
+        "value": "Sistema Pro 48 MP com controle tátil"
+      },
+      {
+        "label": "Conexão",
+        "value": "USB-C, 5G e MagSafe"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Potência Pro em formato ergonômico de 6,3\", titânio e sistema óptico avançado.",
+    "description": "Toda a arquitetura Pro de alto desempenho em corpo compacto de 6,3 polegadas, ideal para fotografia avançada, vídeo em Log e produtividade móvel intensa. Aparelho lacrado com garantia e nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-18-pro"
   },
   {
@@ -162,11 +190,6 @@
     "categoryLabel": "Celulares",
     "condition": "Lacrado",
     "image": "assets/products/iphone-17-pro-max-1.webp",
-    "gallery": [
-      "assets/products/iphone-17-pro-max-1.webp",
-      "assets/products/iphone-17-pro-max-2.webp",
-      "assets/products/iphone-17-pro-max-3.webp"
-    ],
     "colors": [
       {
         "name": "Azul",
@@ -210,215 +233,36 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 256GB, 512GB, 1TB, 2TB",
-      "Cores: Azul, Branco, Laranja",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Chip A19 Pro",
+      "Tela 6,9\" 120 Hz",
+      "Até 2 TB de espaço"
     ],
-    "shortSummary": "Linha Pro Max lacrada com opções até 2TB, nota fiscal e entrega no Rio.",
-    "description": "Aparelho lacrado de alta capacidade para gravações em alta resolução, multitarefa exigente e bateria para o dia inteiro. Disponível nas cores Azul, Branco e Laranja com envio rápido no Rio.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/iphone-17-pro-max"
-  },
-  {
-    "id": "airpods-max-2",
-    "name": "AirPods Max 2",
-    "brand": "Apple",
-    "category": "airpods",
-    "categoryLabel": "AirPods",
-    "condition": "Lacrado",
-    "image": "assets/products/airpods-max-2-1.webp",
-    "gallery": [
-      "assets/products/airpods-max-2-1.webp",
-      "assets/products/airpods-max-2-2.webp",
-      "assets/products/airpods-max-2-3.webp",
-      "assets/products/airpods-max-2-4.webp"
-    ],
-    "colors": [
+    "specs": [
       {
-        "name": "Azul",
-        "hex": "#8097d0",
-        "image": "assets/products/airpods-max-2-1.webp",
-        "soldOut": false
-      },
-      {
-        "name": "Estelar",
-        "hex": "#ddd4c0",
-        "image": "assets/products/airpods-max-2-2.webp",
-        "soldOut": false
-      },
-      {
-        "name": "Laranja",
-        "hex": "#f28a2e",
-        "image": "assets/products/airpods-max-2-3.webp",
-        "soldOut": false
-      },
-      {
-        "name": "Preto",
-        "hex": "#2a2a2f",
-        "image": "assets/products/airpods-max-2-4.webp",
-        "soldOut": false
-      }
-    ],
-    "options": [],
-    "highlights": [
-      "Condição: Lacrado",
-      "Cores: Azul, Estelar, Laranja, Preto",
-      "Nota fiscal e conferência"
-    ],
-    "shortSummary": "Headphone circum-auricular Apple lacrado com cancelamento ativo e áudio espacial.",
-    "description": "Arco em malha respirável, conchas em alumínio anodizado e cancelamento ativo de ruído para imersão em trabalho ou música. Produto lacrado com nota fiscal e quatro acabamentos.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/airpods-max-2"
-  },
-  {
-    "id": "macbook-air-13",
-    "name": "MacBook Air 13''",
-    "brand": "Apple",
-    "category": "macbook",
-    "categoryLabel": "MacBook",
-    "condition": "Lacrado",
-    "image": "assets/products/macbook-air-13-1.webp",
-    "gallery": [
-      "assets/products/macbook-air-13-2.webp",
-      "assets/products/macbook-air-13-3.webp",
-      "assets/products/macbook-air-13-4.webp"
-    ],
-    "colors": [
-      {
-        "name": "Azul-claro",
-        "hex": "#a9c1e4",
-        "image": "assets/products/macbook-air-13-1.webp",
-        "soldOut": false
-      },
-      {
-        "name": "Meia-noite",
-        "hex": "#0b1738",
-        "image": "",
-        "soldOut": false
-      },
-      {
-        "name": "Prata",
-        "hex": "#b2b1c8",
-        "image": "",
-        "soldOut": false
-      }
-    ],
-    "options": [
-      {
-        "label": "Armazenamento",
-        "values": [
-          {
-            "label": "512GB",
-            "soldOut": false
-          },
-          {
-            "label": "1TB",
-            "soldOut": false
-          }
-        ]
-      },
-      {
-        "label": "Memória RAM",
-        "values": [
-          {
-            "label": "16 GB",
-            "soldOut": false
-          },
-          {
-            "label": "24 GB",
-            "soldOut": false
-          }
-        ]
+        "label": "Tela",
+        "value": "6,9\" Super Retina XDR ProMotion"
       },
       {
         "label": "Processador",
-        "values": [
-          {
-            "label": "Chip M5 CPU10 núcleos e GPU 8 núcleos",
-            "soldOut": false
-          },
-          {
-            "label": "Chip M5 CPU 10 núcleos e GPU 10 núcleos",
-            "soldOut": false
-          }
-        ]
-      }
-    ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 512GB, 1TB",
-      "Memória RAM: 16 GB, 24 GB",
-      "Processador: Chip M5 CPU10 núcleos e GPU 8 núcleos, Chip M5 CPU 10 núcleos e GPU 10 núcleos"
-    ],
-    "shortSummary": "Notebook ultrafino com chip M5, até 24GB de RAM e SSD de 512GB ou 1TB.",
-    "description": "Silencioso, portátil e preparado para fluxos criativos, programação e rotina corporativa com o novo chip M5 e até 24GB de memória unificada. Lacrado com nota fiscal.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/macbook-air-13"
-  },
-  {
-    "id": "apple-watch-series-11",
-    "name": "Apple Watch Series 11",
-    "brand": "Apple",
-    "category": "watch",
-    "categoryLabel": "Watch",
-    "condition": "Lacrado",
-    "image": "assets/products/apple-watch-series-11-1.webp",
-    "gallery": [
-      "assets/products/apple-watch-series-11-3.webp",
-      "assets/products/apple-watch-series-11-1.webp",
-      "assets/products/apple-watch-series-11-2.webp"
-    ],
-    "colors": [
-      {
-        "name": "Preto",
-        "hex": "#2a2a2f",
-        "image": "",
-        "soldOut": false
+        "value": "Apple A19 Pro"
       },
       {
-        "name": "Rosa",
-        "hex": "#f3c1cf",
-        "image": "assets/products/apple-watch-series-11-1.webp",
-        "soldOut": false
+        "label": "Câmeras",
+        "value": "Tripla 48 MP com zoom óptico"
       },
       {
-        "name": "Prata",
-        "hex": "#dcdce1",
-        "image": "assets/products/apple-watch-series-11-2.webp",
-        "soldOut": false
-      }
-    ],
-    "options": [
+        "label": "Bateria",
+        "value": "Autonomia estendida + recarga rápida USB-C"
+      },
       {
-        "label": "Tamanho",
-        "values": [
-          {
-            "label": "42 mm",
-            "soldOut": false
-          },
-          {
-            "label": "46 mm",
-            "soldOut": false
-          }
-        ]
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
       }
     ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Tamanho: 42 mm, 46 mm",
-      "Cores: Preto, Rosa, Prata",
-      "Nota fiscal e conferência"
-    ],
-    "shortSummary": "Smartwatch lacrado em caixas de 42 mm ou 46 mm com sensores avançados.",
-    "description": "Monitoramento contínuo de saúde, treinos e notificações em caixa fina de alumínio disponível em dois tamanhos. Produto lacrado com garantia e entrega no Rio.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/apple-watch-series-11"
+    "shortSummary": "Tela 6,9\" em titânio, chip A19 Pro e opções até 2 TB lacradas.",
+    "description": "Autonomia prolongada, tela ampla de 6,9 polegadas e gravação cinematográfica em 4K Dolby Vision para quem exige fôlego o dia todo. Produto novo lacrado com entrega em todo o Rio de Janeiro.",
+    "prototypeUrl": "https://acantotech.com/produtos/iphone-17-pro-max"
   },
   {
     "id": "iphone-17-pro",
@@ -428,11 +272,6 @@
     "categoryLabel": "Celulares",
     "condition": "Lacrado",
     "image": "assets/products/iphone-17-pro-1.webp",
-    "gallery": [
-      "assets/products/iphone-17-pro-1.webp",
-      "assets/products/iphone-17-pro-2.webp",
-      "assets/products/iphone-17-pro-3.webp"
-    ],
     "colors": [
       {
         "name": "Prata",
@@ -476,16 +315,35 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 256GB, 512GB, 1TB, 2TB",
-      "Cores: Prata, Azul, Laranja",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Chip A19 Pro",
+      "Tela 6,3\" 120 Hz",
+      "Cores Prata, Azul e Laranja"
     ],
-    "shortSummary": "Performance Pro lacrada de 256GB a 2TB nas cores Prata, Azul e Laranja.",
-    "description": "Equilíbrio preciso entre portabilidade e poder de processamento para fotografia, vídeo e rotina executiva. Produto novo lacrado com nota fiscal e confirmação ágil via WhatsApp.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "6,3\" Super Retina XDR OLED"
+      },
+      {
+        "label": "Processador",
+        "value": "Apple A19 Pro"
+      },
+      {
+        "label": "Câmeras",
+        "value": "Tripla 48 MP Pro"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "256 GB, 512 GB, 1 TB ou 2 TB"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Formato Pro de 6,3\", chip A19 Pro, acabamento em alumínio/titânio e nota fiscal.",
+    "description": "Equilíbrio preciso entre portabilidade e performance para trabalho, captura de fotos em RAW e vídeos em alta taxa de quadros. Aparelho lacrado com procedência verificada.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-17-pro"
   },
   {
@@ -496,13 +354,6 @@
     "categoryLabel": "Celulares",
     "condition": "Lacrado",
     "image": "assets/products/iphone-17-1.webp",
-    "gallery": [
-      "assets/products/iphone-17-1.webp",
-      "assets/products/iphone-17-2.webp",
-      "assets/products/iphone-17-3.webp",
-      "assets/products/iphone-17-4.webp",
-      "assets/products/iphone-17-5.webp"
-    ],
     "colors": [
       {
         "name": "Azul-névoa",
@@ -550,16 +401,35 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 256GB, 512GB",
-      "Cores: Azul-névoa, Branco, Preto, Sálvia, Rosa",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Tela 6,3\" ProMotion",
+      "Chip Apple A19",
+      "256 GB ou 512 GB"
     ],
-    "shortSummary": "Geração atual lacrada em cinco cores, com opções de 256GB e 512GB.",
-    "description": "Design leve e fluido para o uso diário com tela vibrante, câmeras versáteis e excelente autonomia. Entregue lacrado com nota fiscal e suporte dedicado da Acanto Tech.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "6,3\" OLED Super Retina XDR"
+      },
+      {
+        "label": "Processador",
+        "value": "Apple A19"
+      },
+      {
+        "label": "Câmeras",
+        "value": "Dual Fusion 48 MP + Frontal 18 MP"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "256 GB ou 512 GB"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Geração atual lacrada com tela 6,3\" 120 Hz, câmera dupla 48 MP e 5 cores.",
+    "description": "Visual leve com tela fluida de 120 Hz, câmera frontal Center Stage e sistema Dual Fusion de 48 MP para o uso cotidiano. Disponível lacrado em cinco acabamentos exclusivos.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-17"
   },
   {
@@ -570,11 +440,6 @@
     "categoryLabel": "Celulares",
     "condition": "Lacrado",
     "image": "assets/products/iphone-17e-1.webp",
-    "gallery": [
-      "assets/products/iphone-17e-1.webp",
-      "assets/products/iphone-17e-2.webp",
-      "assets/products/iphone-17e-3.webp"
-    ],
     "colors": [
       {
         "name": "Branco",
@@ -610,16 +475,35 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 256GB, 512GB",
-      "Cores: Branco, Preto, Rosa-pálido",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Tela 6,1\" OLED",
+      "256 GB ou 512 GB",
+      "Excelente custo-benefício"
     ],
-    "shortSummary": "Entrada da linha 17 lacrada com 256GB ou 512GB e ótimo custo-benefício.",
-    "description": "Porta de entrada moderna para o ecossistema Apple com fluidez de nova geração e armazenamento generoso desde a versão base. Aparelho lacrado com garantia e nota fiscal.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "6,1\" Super Retina XDR"
+      },
+      {
+        "label": "Câmera",
+        "value": "48 MP Fusion com modo Retrato"
+      },
+      {
+        "label": "Conexão",
+        "value": "USB-C, 5G e Face ID"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "256 GB ou 512 GB"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Entrada da linha 17 lacrada com chip atual, Apple Intelligence e 256 GB iniciais.",
+    "description": "Combina desempenho veloz de nova geração, tela OLED nítida de 6,1 polegadas e armazenamento generoso desde a configuração inicial. Novo lacrado de fábrica com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-17e"
   },
   {
@@ -630,12 +514,6 @@
     "categoryLabel": "Celulares",
     "condition": "Lacrado",
     "image": "assets/products/iphone-16-4z4-1.webp",
-    "gallery": [
-      "assets/products/iphone-16-4z4-1.webp",
-      "assets/products/iphone-16-4z4-2.webp",
-      "assets/products/iphone-16-4z4-3.webp",
-      "assets/products/iphone-16-4z4-4.webp"
-    ],
     "colors": [
       {
         "name": "Ultra-marino",
@@ -681,202 +559,36 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 128GB, 256GB, 512GB",
-      "Cores: Ultra-marino, Preto, Rosa, Verde",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Chip Apple A18",
+      "Controle da Câmera",
+      "128 GB a 512 GB"
     ],
-    "shortSummary": "iPhone 16 lacrado de 128GB a 512GB com cores vibrantes e nota fiscal.",
-    "description": "Construção refinada com chip rápido, ótima captura de imagem e opções de armazenamento para diferentes perfis de uso. Produto lacrado, conferido e pronto para entrega.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/iphone-16-4z4"
-  },
-  {
-    "id": "macbook-neo-13",
-    "name": "MacBook Neo 13\"",
-    "brand": "Apple",
-    "category": "macbook",
-    "categoryLabel": "MacBook",
-    "condition": "Lacrado",
-    "image": "assets/products/macbook-neo-13-1.webp",
-    "gallery": [
-      "assets/products/macbook-neo-13-3.webp",
-      "assets/products/macbook-neo-13-2.webp",
-      "assets/products/macbook-neo-13-1.webp",
-      "assets/products/macbook-neo-13-4.webp",
-      "assets/products/macbook-neo-13-5.webp"
-    ],
-    "colors": [
+    "specs": [
       {
-        "name": "Amarelo-cítrico",
-        "hex": "#cfcc56",
-        "image": "",
-        "soldOut": false
-      },
-      {
-        "name": "Blush",
-        "hex": "#ffb6c1",
-        "image": "assets/products/macbook-neo-13-1.webp",
-        "soldOut": false
-      },
-      {
-        "name": "índigo",
-        "hex": "#a5b4fc",
-        "image": "assets/products/macbook-neo-13-2.webp",
-        "soldOut": false
-      }
-    ],
-    "options": [
-      {
-        "label": "Armazenamento",
-        "values": [
-          {
-            "label": "256GB",
-            "soldOut": false
-          },
-          {
-            "label": "512GB",
-            "soldOut": false
-          }
-        ]
-      },
-      {
-        "label": "Memória RAM",
-        "values": [
-          {
-            "label": "8 GB",
-            "soldOut": false
-          }
-        ]
+        "label": "Tela",
+        "value": "6,1\" Super Retina XDR"
       },
       {
         "label": "Processador",
-        "values": [
-          {
-            "label": "Chip A18 Pro CPU 6 núcleos e GPU 5 núcleos",
-            "soldOut": false
-          }
-        ]
-      }
-    ],
-    "highlights": [
-      "Condição: Lacrado",
-      "Armazenamento: 256GB, 512GB",
-      "Memória RAM: 8 GB",
-      "Processador: Chip A18 Pro CPU 6 núcleos e GPU 5 núcleos"
-    ],
-    "shortSummary": "MacBook compacto com chip A18 Pro, 8GB de RAM e cores exclusivas.",
-    "description": "Leveza máxima para estudos, viagens e produtividade cotidiana com inicialização instantânea e acabamento diferenciado em três tons. Novo lacrado com nota fiscal.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/macbook-neo-13"
-  },
-  {
-    "id": "airpods-pro-3",
-    "name": "AirPods Pro 3",
-    "brand": "Apple",
-    "category": "airpods",
-    "categoryLabel": "AirPods",
-    "condition": "Lacrado",
-    "image": "assets/products/airpods-pro-3-1.webp",
-    "gallery": [
-      "assets/products/airpods-pro-3-1.webp",
-      "assets/products/airpods-pro-3-2.webp",
-      "assets/products/airpods-pro-3-3.webp",
-      "assets/products/airpods-pro-3-4.webp"
-    ],
-    "colors": [
-      {
-        "name": "Branco",
-        "hex": "#f4f4f2",
-        "image": "assets/products/airpods-pro-3-1.webp",
-        "soldOut": false
-      }
-    ],
-    "options": [],
-    "highlights": [
-      "Condição: Lacrado",
-      "Cores: Branco",
-      "Nota fiscal e conferência"
-    ],
-    "shortSummary": "Fones intra-auriculares lacrados com cancelamento ativo de última geração.",
-    "description": "Isolamento acústico preciso, áudio adaptativo e ajuste confortável para deslocamentos, chamadas e treinos. Caixa lacrada de fábrica com nota fiscal.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/airpods-pro-3"
-  },
-  {
-    "id": "airpods-4",
-    "name": "AirPods 4",
-    "brand": "Apple",
-    "category": "airpods",
-    "categoryLabel": "AirPods",
-    "condition": "Lacrado",
-    "image": "assets/products/airpods-4-1.webp",
-    "gallery": [
-      "assets/products/airpods-4-1.webp",
-      "assets/products/airpods-4-2.webp",
-      "assets/products/airpods-4-3.webp"
-    ],
-    "colors": [
-      {
-        "name": "Branco",
-        "hex": "#f4f4f2",
-        "image": "",
-        "soldOut": false
-      }
-    ],
-    "options": [],
-    "highlights": [
-      "Condição: Lacrado",
-      "Cores: Branco",
-      "Nota fiscal e conferência"
-    ],
-    "shortSummary": "Fones abertos Apple lacrados, leves e prontos para o ecossistema iOS.",
-    "description": "Design anatômico sem ponteiras de silicone, pareamento instantâneo e estojo compacto para o uso contínuo. Produto lacrado com procedência e nota fiscal.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/airpods-4"
-  },
-  {
-    "id": "apple-watch-se-3",
-    "name": "Apple Watch SE 3",
-    "brand": "Apple",
-    "category": "watch",
-    "categoryLabel": "Watch",
-    "condition": "Lacrado",
-    "image": "assets/products/apple-watch-se-3-1.webp",
-    "gallery": [
-      "assets/products/apple-watch-se-3-2.webp",
-      "assets/products/apple-watch-se-3-1.webp"
-    ],
-    "colors": [
-      {
-        "name": "Estelar",
-        "hex": "#e6e1db",
-        "image": "",
-        "soldOut": false
+        "value": "Apple A18"
       },
       {
-        "name": "meia-noite",
-        "hex": "#414555",
-        "image": "assets/products/apple-watch-se-3-1.webp",
-        "soldOut": false
+        "label": "Câmeras",
+        "value": "48 MP Fusion + Ultra-angular"
+      },
+      {
+        "label": "Recursos",
+        "value": "Botão de Ação e Controle da Câmera"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
       }
     ],
-    "options": [],
-    "highlights": [
-      "Condição: Lacrado",
-      "Cores: Estelar, meia-noite",
-      "Nota fiscal e conferência"
-    ],
-    "shortSummary": "Relógio inteligente Apple lacrado, leve e completo para o dia a dia.",
-    "description": "Recursos essenciais de atividade física, segurança e integração perfeita com o iPhone em uma proposta equilibrada. Lacrado com nota fiscal e atendimento humano.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
-    "prototypeUrl": "https://acantotech.com/produtos/apple-watch-se-3"
+    "shortSummary": "Chip A18, Controle da Câmera dedicado e opções de 128 GB a 512 GB.",
+    "description": "Design refinado em alumínio aeroespacial, Controle da Câmera lateral para ajustes imediatos de foco e exposição, e suporte completo ao ecossistema atual do iOS. Produto lacrado com nota fiscal.",
+    "prototypeUrl": "https://acantotech.com/produtos/iphone-16-4z4"
   },
   {
     "id": "iphone-15-por",
@@ -886,11 +598,6 @@
     "categoryLabel": "Celulares",
     "condition": "Seminovo",
     "image": "assets/products/iphone-15-por-1.webp",
-    "gallery": [
-      "assets/products/iphone-15-por-1.webp",
-      "assets/products/iphone-15-por-2.webp",
-      "assets/products/iphone-15-por-3.webp"
-    ],
     "colors": [
       {
         "name": "Preto",
@@ -926,16 +633,35 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Seminovo",
-      "Armazenamento: 128GB, 256GB",
-      "Cores: Preto, Titânio natural, Azul",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Seminovo conferido",
+      "Estrutura em titânio",
+      "Chip A17 Pro + USB-C"
     ],
-    "shortSummary": "Seminovo em titânio revisado, com nota fiscal e opções de 128GB ou 256GB.",
-    "description": "Acabamento leve em titânio com conjunto óptico Pro, selecionado e conferido em múltiplos pontos pela equipe Acanto Tech. Condição seminova com procedência e nota fiscal.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "6,1\" Super Retina XDR 120 Hz"
+      },
+      {
+        "label": "Processador",
+        "value": "Apple A17 Pro"
+      },
+      {
+        "label": "Câmeras",
+        "value": "Sistema Pro 48 MP"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "128 GB ou 256 GB"
+      },
+      {
+        "label": "Condição",
+        "value": "Seminovo conferido com nota fiscal"
+      }
+    ],
+    "shortSummary": "Seminovo em titânio aeroespacial, chip A17 Pro e porta USB-C 10 Gb/s.",
+    "description": "Construção leve em titânio grau 5, Botão de Ação personalizável e câmera principal de 48 MP. Aparelho seminovo inspecionado em múltiplos pontos técnicos pela Acanto Tech.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-15-por"
   },
   {
@@ -946,12 +672,6 @@
     "categoryLabel": "Celulares",
     "condition": "Seminovo",
     "image": "assets/products/iphone-15-1.webp",
-    "gallery": [
-      "assets/products/iphone-15-1.webp",
-      "assets/products/iphone-15-2.webp",
-      "assets/products/iphone-15-3.webp",
-      "assets/products/iphone-15-4.webp"
-    ],
     "colors": [
       {
         "name": "Preto",
@@ -993,16 +713,35 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Seminovo",
-      "Armazenamento: 128GB, 256GB",
-      "Cores: Preto, Verde, Rosa, Amarelo",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Seminovo conferido",
+      "Dynamic Island + USB-C",
+      "Câmera 48 MP"
     ],
-    "shortSummary": "Seminovo conferido com USB-C, 128GB ou 256GB e garantia de procedência.",
-    "description": "Experiência fluida com porta USB-C, câmera principal de alta nitidez e visual moderno em cores clássicas e suaves. Aparelho seminovo revisado e entregue com nota fiscal.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "6,1\" Super Retina XDR"
+      },
+      {
+        "label": "Processador",
+        "value": "Apple A16 Bionic"
+      },
+      {
+        "label": "Câmeras",
+        "value": "48 MP principal + Teleobjetiva 2x"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "128 GB ou 256 GB"
+      },
+      {
+        "label": "Condição",
+        "value": "Seminovo conferido com nota fiscal"
+      }
+    ],
+    "shortSummary": "Seminovo com Dynamic Island, porta USB-C e câmera de 48 MP.",
+    "description": "Tela vibrante com Dynamic Island, vidro traseiro colorido por infusão e câmera principal de 48 MP para fotos nítidas em qualquer luz. Seminovo selecionado com garantia e nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-15"
   },
   {
@@ -1013,11 +752,6 @@
     "categoryLabel": "Celulares",
     "condition": "Seminovo",
     "image": "assets/products/iphone-14-pro-max-1.webp",
-    "gallery": [
-      "assets/products/iphone-14-pro-max-1.webp",
-      "assets/products/iphone-14-pro-max-2.webp",
-      "assets/products/iphone-14-pro-max-3.webp"
-    ],
     "colors": [
       {
         "name": "Branco",
@@ -1053,17 +787,502 @@
         ]
       }
     ],
-    "highlights": [
-      "Condição: Seminovo",
-      "Armazenamento: 128GB, 256GB",
-      "Cores: Branco, Preto-Espacial, Preto",
-      "Nota fiscal e conferência"
+    "cardHighlights": [
+      "Seminovo conferido",
+      "Tela 6,7\" 120 Hz",
+      "128 GB ou 256 GB"
     ],
-    "shortSummary": "Seminovo tela grande da linha Pro Max, conferido e com nota fiscal.",
-    "description": "Tela ampla e construção em aço inoxidável para quem busca o porte Pro Max com excelente relação entre valor e desempenho. Seminovo selecionado com conferência técnica completa.",
-    "warranty": "Nota fiscal e garantia de procedência",
-    "delivery": "Entrega em todo o Rio de Janeiro",
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "6,7\" Super Retina XDR ProMotion"
+      },
+      {
+        "label": "Processador",
+        "value": "Apple A16 Bionic"
+      },
+      {
+        "label": "Câmeras",
+        "value": "Tripla 48 MP + Scanner LiDAR"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "128 GB ou 256 GB"
+      },
+      {
+        "label": "Condição",
+        "value": "Seminovo conferido com nota fiscal"
+      }
+    ],
+    "shortSummary": "Seminovo tela ampla 6,7\" ProMotion, aço inoxidável e câmera tripla 48 MP.",
+    "description": "Tela ampla de 6,7 polegadas com taxa adaptativa de 120 Hz, Dynamic Island e acabamento em aço inoxidável cirúrgico. Unidade seminova revisada e entregue com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-14-pro-max"
+  },
+  {
+    "id": "airpods-max-2",
+    "name": "AirPods Max 2",
+    "brand": "Apple",
+    "category": "airpods",
+    "categoryLabel": "AirPods",
+    "condition": "Lacrado",
+    "image": "assets/products/airpods-max-2-1.webp",
+    "colors": [
+      {
+        "name": "Azul",
+        "hex": "#8097d0",
+        "image": "assets/products/airpods-max-2-1.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Estelar",
+        "hex": "#ddd4c0",
+        "image": "assets/products/airpods-max-2-2.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Laranja",
+        "hex": "#f28a2e",
+        "image": "assets/products/airpods-max-2-3.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Preto",
+        "hex": "#2a2a2f",
+        "image": "assets/products/airpods-max-2-4.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [],
+    "cardHighlights": [
+      "Áudio sem perdas USB-C",
+      "Cancelamento Ativo Pro",
+      "4 cores em alumínio"
+    ],
+    "specs": [
+      {
+        "label": "Acústica",
+        "value": "Driver dinâmico Apple de alta fidelidade"
+      },
+      {
+        "label": "Cancelamento",
+        "value": "Cancelamento Ativo de Ruído + Modo Ambiente"
+      },
+      {
+        "label": "Áudio",
+        "value": "Áudio Espacial Personalizado com rastreamento"
+      },
+      {
+        "label": "Bateria",
+        "value": "Até 20 horas + conexão USB-C"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Headphone em alumínio anodizado, Cancelamento Ativo de Ruído e porta USB-C.",
+    "description": "Driver dinâmico projetado pela Apple para fidelidade de estúdio, arco em malha respirável, almofadas viscoelásticas e áudio sem perdas via USB-C. Novo lacrado em quatro cores.",
+    "prototypeUrl": "https://acantotech.com/produtos/airpods-max-2"
+  },
+  {
+    "id": "airpods-pro-3",
+    "name": "AirPods Pro 3",
+    "brand": "Apple",
+    "category": "airpods",
+    "categoryLabel": "AirPods",
+    "condition": "Lacrado",
+    "image": "assets/products/airpods-pro-3-1.webp",
+    "colors": [
+      {
+        "name": "Branco",
+        "hex": "#f4f4f2",
+        "image": "assets/products/airpods-pro-3-1.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [],
+    "cardHighlights": [
+      "Cancelamento Ativo Pro",
+      "Estojo MagSafe USB-C",
+      "Resistência a suor e poeira"
+    ],
+    "specs": [
+      {
+        "label": "Recursos",
+        "value": "Cancelamento Ativo + Detecção de Conversa"
+      },
+      {
+        "label": "Áudio",
+        "value": "Áudio Espacial Personalizado"
+      },
+      {
+        "label": "Estojo",
+        "value": "MagSafe USB-C com Busca Precisa"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado de fábrica com nota fiscal"
+      }
+    ],
+    "shortSummary": "Intra-auriculares lacrados com Cancelamento Ativo avançado e Áudio Adaptativo.",
+    "description": "Ajuste intra-auricular confortável com isolamento acústico de referência, Áudio Adaptativo inteligente e estojo MagSafe USB-C com alto-falante integrado para busca precisa.",
+    "prototypeUrl": "https://acantotech.com/produtos/airpods-pro-3"
+  },
+  {
+    "id": "airpods-4",
+    "name": "AirPods 4",
+    "brand": "Apple",
+    "category": "airpods",
+    "categoryLabel": "AirPods",
+    "condition": "Lacrado",
+    "image": "assets/products/airpods-4-1.webp",
+    "colors": [
+      {
+        "name": "Branco",
+        "hex": "#f4f4f2",
+        "image": "assets/products/airpods-4-1.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [],
+    "cardHighlights": [
+      "Design aberto anatômico",
+      "Chip H2 Apple",
+      "Estojo compacto USB-C"
+    ],
+    "specs": [
+      {
+        "label": "Arquitetura",
+        "value": "Fones abertos com contorno acústico"
+      },
+      {
+        "label": "Chip",
+        "value": "Apple H2 com Isolamento de Voz"
+      },
+      {
+        "label": "Autonomia",
+        "value": "Até 30 horas com o estojo USB-C"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Design aberto anatômico, chip H2 e estojo compacto USB-C.",
+    "description": "Conforto o dia inteiro sem ponteiras de silicone, pareamento imediato com todo o ecossistema Apple e clareza vocal aprimorada em chamadas. Produto novo lacrado com nota fiscal.",
+    "prototypeUrl": "https://acantotech.com/produtos/airpods-4"
+  },
+  {
+    "id": "macbook-air-13",
+    "name": "MacBook Air 13''",
+    "brand": "Apple",
+    "category": "macbook",
+    "categoryLabel": "MacBook",
+    "condition": "Lacrado",
+    "image": "assets/products/macbook-air-13-1.webp",
+    "colors": [
+      {
+        "name": "Azul-claro",
+        "hex": "#a9c1e4",
+        "image": "assets/products/macbook-air-13-1.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Meia-noite",
+        "hex": "#0b1738",
+        "image": "assets/products/macbook-air-13-2.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Prata",
+        "hex": "#b2b1c8",
+        "image": "assets/products/macbook-air-13-3.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [
+      {
+        "label": "Armazenamento",
+        "values": [
+          {
+            "label": "512GB",
+            "soldOut": false
+          },
+          {
+            "label": "1TB",
+            "soldOut": false
+          }
+        ]
+      },
+      {
+        "label": "Memória RAM",
+        "values": [
+          {
+            "label": "16 GB",
+            "soldOut": false
+          },
+          {
+            "label": "24 GB",
+            "soldOut": false
+          }
+        ]
+      },
+      {
+        "label": "Processador",
+        "values": [
+          {
+            "label": "Chip M5 CPU10 núcleos e GPU 8 núcleos",
+            "soldOut": false
+          },
+          {
+            "label": "Chip M5 CPU 10 núcleos e GPU 10 núcleos",
+            "soldOut": false
+          }
+        ]
+      }
+    ],
+    "cardHighlights": [
+      "Chip Apple M5",
+      "16 GB ou 24 GB RAM",
+      "SSD de 512 GB ou 1 TB"
+    ],
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "13,6\" Liquid Retina 500 nits"
+      },
+      {
+        "label": "Chip",
+        "value": "Apple M5 CPU 10 núcleos (GPU 8 ou 10 núcleos)"
+      },
+      {
+        "label": "Memória",
+        "value": "16 GB ou 24 GB unificada"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "512 GB ou 1 TB SSD"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Chip M5 de 10 núcleos, até 24 GB de RAM, SSD até 1 TB e chassi sem ventoinha.",
+    "description": "Ultrafino em alumínio reciclado, totalmente silencioso e equipado com chip Apple M5, tela Liquid Retina de 13,6 polegadas e portas MagSafe 3 + Thunderbolt. Lacrado com nota fiscal.",
+    "prototypeUrl": "https://acantotech.com/produtos/macbook-air-13"
+  },
+  {
+    "id": "macbook-neo-13",
+    "name": "MacBook Neo 13\"",
+    "brand": "Apple",
+    "category": "macbook",
+    "categoryLabel": "MacBook",
+    "condition": "Lacrado",
+    "image": "assets/products/macbook-neo-13-1.webp",
+    "colors": [
+      {
+        "name": "Amarelo-cítrico",
+        "hex": "#cfcc56",
+        "image": "assets/products/macbook-neo-13-1.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Blush",
+        "hex": "#ffb6c1",
+        "image": "assets/products/macbook-neo-13-2.webp",
+        "soldOut": false
+      },
+      {
+        "name": "índigo",
+        "hex": "#a5b4fc",
+        "image": "assets/products/macbook-neo-13-3.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [
+      {
+        "label": "Armazenamento",
+        "values": [
+          {
+            "label": "256GB",
+            "soldOut": false
+          },
+          {
+            "label": "512GB",
+            "soldOut": false
+          }
+        ]
+      },
+      {
+        "label": "Memória RAM",
+        "values": [
+          {
+            "label": "8 GB",
+            "soldOut": false
+          }
+        ]
+      },
+      {
+        "label": "Processador",
+        "values": [
+          {
+            "label": "Chip A18 Pro CPU 6 núcleos e GPU 5 núcleos",
+            "soldOut": false
+          }
+        ]
+      }
+    ],
+    "cardHighlights": [
+      "Chip Apple A18 Pro",
+      "8 GB de memória",
+      "256 GB ou 512 GB SSD"
+    ],
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "13\" Liquid Retina de alta nitidez"
+      },
+      {
+        "label": "Chip",
+        "value": "Apple A18 Pro (CPU 6 núcleos / GPU 5 núcleos)"
+      },
+      {
+        "label": "Memória",
+        "value": "8 GB unificada"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "256 GB ou 512 GB SSD"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Notebook ágil com chip A18 Pro, 8 GB de RAM, 256/512 GB e cores exclusivas.",
+    "description": "Proposta ultraportátil com inicialização instantânea, eficiência energética impressionante e acabamento em cores vibrantes para estudos, viagens e rotina profissional. Lacrado com nota fiscal.",
+    "prototypeUrl": "https://acantotech.com/produtos/macbook-neo-13"
+  },
+  {
+    "id": "apple-watch-series-11",
+    "name": "Apple Watch Series 11",
+    "brand": "Apple",
+    "category": "watch",
+    "categoryLabel": "Watch",
+    "condition": "Lacrado",
+    "image": "assets/products/apple-watch-series-11-1.webp",
+    "colors": [
+      {
+        "name": "Preto",
+        "hex": "#2a2a2f",
+        "image": "assets/products/apple-watch-series-11-1.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Rosa",
+        "hex": "#f3c1cf",
+        "image": "assets/products/apple-watch-series-11-2.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Prata",
+        "hex": "#dcdce1",
+        "image": "assets/products/apple-watch-series-11-3.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [
+      {
+        "label": "Tamanho",
+        "values": [
+          {
+            "label": "42 mm",
+            "soldOut": false
+          },
+          {
+            "label": "46 mm",
+            "soldOut": false
+          }
+        ]
+      }
+    ],
+    "cardHighlights": [
+      "Tamanhos 42 mm e 46 mm",
+      "Tela OLED sempre ativa",
+      "Preto, Rosa ou Prata"
+    ],
+    "specs": [
+      {
+        "label": "Caixas",
+        "value": "42 mm ou 46 mm em alumínio"
+      },
+      {
+        "label": "Saúde",
+        "value": "ECG, Batimentos, Sono e Temperatura"
+      },
+      {
+        "label": "Resistência",
+        "value": "50 m à prova d'água + Poeira IP6X"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Caixas de 42 mm ou 46 mm, tela OLED sempre ativa e sensores completos de saúde.",
+    "description": "Monitoramento contínuo cardíaco, oxigenação, sono e treinos em caixa fina e resistente à água até 50 metros com carregamento rápido. Novo lacrado em 42 mm ou 46 mm.",
+    "prototypeUrl": "https://acantotech.com/produtos/apple-watch-series-11"
+  },
+  {
+    "id": "apple-watch-se-3",
+    "name": "Apple Watch SE 3",
+    "brand": "Apple",
+    "category": "watch",
+    "categoryLabel": "Watch",
+    "condition": "Lacrado",
+    "image": "assets/products/apple-watch-se-3-1.webp",
+    "colors": [
+      {
+        "name": "Estelar",
+        "hex": "#e6e1db",
+        "image": "assets/products/apple-watch-se-3-1.webp",
+        "soldOut": false
+      },
+      {
+        "name": "meia-noite",
+        "hex": "#414555",
+        "image": "assets/products/apple-watch-se-3-2.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [],
+    "cardHighlights": [
+      "Monitoramento de treinos",
+      "Detecção de queda",
+      "Estelar ou Meia-noite"
+    ],
+    "specs": [
+      {
+        "label": "Saúde e Treino",
+        "value": "Batimentos, Sono e Anéis de Atividade"
+      },
+      {
+        "label": "Segurança",
+        "value": "Detecção de Acidente e SOS"
+      },
+      {
+        "label": "Resistência",
+        "value": "50 m para natação"
+      },
+      {
+        "label": "Procedência",
+        "value": "Lacrado com nota fiscal"
+      }
+    ],
+    "shortSummary": "Monitoramento diário de treinos, notificações e segurança com ótimo equilíbrio.",
+    "description": "A porta de entrada ideal para o Apple Watch, reunindo detecção de queda e acidente, acompanhamento de anéis de atividade e integração fluida com o iPhone. Lacrado com nota fiscal.",
+    "prototypeUrl": "https://acantotech.com/produtos/apple-watch-se-3"
   }
 ];
 
@@ -1080,9 +1299,7 @@
     const selectedOptions = {};
     (product.options || []).forEach(function (opt) {
       const firstAvail = (opt.values || []).find(function (v) { return !v.soldOut; }) || (opt.values || [])[0];
-      if (firstAvail) {
-        selectedOptions[opt.label] = firstAvail.label;
-      }
+      if (firstAvail) selectedOptions[opt.label] = firstAvail.label;
     });
     return {
       color: firstColor ? firstColor.name : '',
@@ -1094,27 +1311,19 @@
   function buildWhatsAppUrl(product, selection) {
     const sel = selection || getDefaultSelection(product);
     const lines = [
-      'Olá, Acanto Tech! Tenho interesse neste produto:',
+      'Olá, Acanto Tech! Gostaria de negociar este aparelho:',
       '',
       '*' + product.name + '* (' + product.condition + ')'
     ];
-    if (sel.color) {
-      lines.push('Cor: ' + sel.color);
-    }
+    if (sel.color) lines.push('Cor: ' + sel.color);
     if (sel.options) {
       Object.keys(sel.options).forEach(function (label) {
-        if (sel.options[label]) {
-          lines.push(label + ': ' + sel.options[label]);
-        }
+        if (sel.options[label]) lines.push(label + ': ' + sel.options[label]);
       });
     }
-    if (product.shortSummary) {
-      lines.push('Resumo: ' + product.shortSummary);
-    }
-    if (sel.payment) {
-      lines.push('Pagamento preferido: ' + sel.payment);
-    }
-    lines.push('Link do produto: ' + getProductDeepLink(product));
+    if (product.shortSummary) lines.push('Resumo: ' + product.shortSummary);
+    if (sel.payment) lines.push('Preferência: ' + sel.payment);
+    lines.push('Link do aparelho: ' + getProductDeepLink(product));
 
     return 'https://wa.me/' + STORE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(lines.join('\n'));
   }
@@ -1122,7 +1331,7 @@
   function buildGeneralWhatsAppUrl(topic) {
     const text = topic
       ? 'Olá! Vim pelo site da Acanto Tech e gostaria de saber mais sobre: ' + topic
-      : 'Olá! Vim pelo site da Acanto Tech e gostaria de atendimento.';
+      : 'Olá! Vim pelo site da Acanto Tech e gostaria de negociar um aparelho.';
     return 'https://wa.me/' + STORE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(text);
   }
 
