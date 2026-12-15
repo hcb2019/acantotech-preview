@@ -1,0 +1,1197 @@
+:root {
+  /* Official Acanto Tech Brand Identity Palette (100% Dark Luxury) */
+  --black: #0B0B0B;
+  --surface-1: #121312;
+  --surface-2: #181A19;
+  --surface-3: #1F2220;
+  --noble-green: #123B34;
+  --noble-green-hover: #184E45;
+  --noble-green-deep: #0B2621;
+  --gold: #C9A75E;
+  --gold-soft: rgba(201, 167, 94, 0.24);
+  --gold-line: rgba(201, 167, 94, 0.36);
+  --ivory: #F2F2F2;
+  --sand: #D8D0BF;
+
+  /* Ink & Border Tokens */
+  --ink: #F2F2F2;
+  --ink-muted: #D8D0BF;
+  --ink-subtle: #A7A195;
+  --line-dark: rgba(242, 242, 242, 0.12);
+
+  /* Typography (Body + Headlines; Brand Name rendered exclusively via official PDF logo assets) */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Strict 3-size body scale below hero */
+  --text-heading: clamp(1.375rem, 2.2vw, 1.875rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--black);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--black);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Boot Loader */
+.stage-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background-color: var(--black);
+  transition: opacity 260ms var(--ease-out), visibility 260ms var(--ease-out);
+}
+
+.stage-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-logo {
+  width: min(220px, 52vw);
+  height: auto;
+}
+
+/* Fixed Dark Luxury Header (Hidden at p = 0) */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(20px, 4vw, 56px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  background-color: rgba(11, 11, 11, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201, 167, 94, 0.14);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), visibility 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.site-header.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-logo-img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-logo-img--footer {
+  height: 54px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ivory);
+  text-decoration: none;
+  padding: 8px 4px;
+  transition: color 180ms var(--ease-out);
+}
+
+.header-link:hover {
+  color: var(--gold);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  background-color: var(--noble-green);
+  color: var(--ivory);
+  border: 1px solid var(--gold-soft);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.header-cta:hover {
+  background-color: var(--noble-green-hover);
+  border-color: var(--gold);
+}
+
+/* 5-Act Scroll Assembly Theater */
+.cinema-spacer {
+  position: relative;
+  height: 580vh;
+  pointer-events: none;
+}
+
+.cinema-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background-color: var(--black);
+  perspective: 1400px;
+}
+
+.cinema-stage.is-culled {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Page 1 Brand Manual Subtle Fluted Dark-Gold Architectural Background */
+.stage-fluting {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 34%, rgba(201, 167, 94, 0.08), transparent 72%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 167, 94, 0.024) 0px,
+      rgba(201, 167, 94, 0.024) 1px,
+      transparent 1px,
+      transparent 110px
+    );
+}
+
+.stage-emerald-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 75% 64% at 50% 52%, rgba(18, 59, 52, 0.56), rgba(11, 38, 33, 0.25) 48%, transparent 78%);
+}
+
+.act {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.act.is-active {
+  visibility: visible;
+}
+
+/* Shared Copy & CTA System for Cinema Acts */
+.act-copy {
+  position: relative;
+  z-index: 6;
+  max-width: 50ch;
+}
+
+.act-copy h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, min(3.8vw, 6dvh), 3.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--ivory);
+}
+
+.act-copy p {
+  margin: 0 0 22px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--sand);
+}
+
+.act-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  background-color: var(--noble-green);
+  color: var(--ivory);
+  border: 1px solid var(--gold-soft);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.act-cta:hover {
+  background-color: var(--noble-green-hover);
+  border-color: var(--gold);
+}
+
+.act-cta--gold {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+
+.act-cta--gold:hover {
+  background-color: var(--ivory);
+  border-color: var(--ivory);
+}
+
+/* ACT 1: Cover Brand Lockup + iPhone Spotlight Assembly */
+.act-1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: clamp(48px, 8dvh, 96px);
+}
+
+.act1-brand {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  will-change: transform, opacity;
+}
+
+.hero-official-logo {
+  width: clamp(220px, min(28vw, 42dvh), 360px);
+  height: auto;
+}
+
+.hero-tagline {
+  margin: clamp(14px, 2.2dvh, 24px) 0 0;
+  font-size: var(--text-body);
+  color: var(--sand);
+  max-width: 42ch;
+}
+
+.act1-device {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: min(860px, 88vw);
+  height: min(640px, 60dvh);
+  transform: translate3d(-50%, 0, 0);
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.device-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+/* ACT 2: iPhone 18 Pro Real Before/After + 3-Panel Hardware Assembly */
+.act-2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(78px, 10dvh, 108px) clamp(24px, 5vw, 72px) clamp(28px, 5dvh, 52px);
+}
+
+.act2-morph {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(1160px, 92vw);
+  height: min(560px, 56dvh);
+  transform: translate3d(-50%, 0, 0);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.morph-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+.act2-assembly {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 5dvh, 52px);
+  transform: translate3d(-50%, 0, 0);
+  width: min(1240px, 92vw);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.assembly-card {
+  margin: 0;
+  background-color: var(--surface-1);
+  border: 1px solid rgba(201, 167, 94, 0.22);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.assembly-card--center {
+  border-color: var(--gold);
+}
+
+.assembly-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.assembly-card figcaption {
+  padding: 10px 14px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--sand);
+  background-color: var(--surface-1);
+  border-top: 1px solid var(--line-dark);
+}
+
+.act-copy--top {
+  max-width: 54ch;
+}
+
+/* ACT 3: Verde Nobre Acoustic Exploded Assembly */
+.act-3 {
+  display: flex;
+  align-items: center;
+  padding: clamp(78px, 10dvh, 108px) clamp(24px, 5vw, 72px) clamp(32px, 5dvh, 56px);
+}
+
+.acoustic-rings {
+  position: absolute;
+  left: 30%;
+  top: 52%;
+  width: min(640px, 70vw);
+  aspect-ratio: 1 / 1;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.acoustic-rings span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 167, 94, 0.2);
+}
+
+.acoustic-rings span:nth-child(2) {
+  inset: 16%;
+  border-color: rgba(201, 167, 94, 0.3);
+}
+
+.acoustic-rings span:nth-child(3) {
+  inset: 32%;
+  border-color: rgba(242, 242, 242, 0.16);
+}
+
+.act3-stage {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.act3-hardware {
+  position: relative;
+  height: min(560px, 60dvh);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.audio-layer {
+  position: absolute;
+  object-fit: contain;
+}
+
+.audio-layer--max {
+  width: 92%;
+  max-height: 82%;
+  left: 0;
+  top: 8%;
+}
+
+.audio-layer--driver {
+  width: 52%;
+  max-height: 80%;
+  right: 2%;
+  top: 10%;
+}
+
+.audio-layer--pro {
+  width: 34%;
+  max-height: 44%;
+  left: 8%;
+  bottom: 2%;
+}
+
+/* ACT 4: MacBook Lid Unfold & Apple Watch Sensor Reveal */
+.act-4 {
+  display: flex;
+  align-items: center;
+  padding: clamp(78px, 10dvh, 108px) clamp(24px, 5vw, 72px) clamp(32px, 5dvh, 56px);
+}
+
+.act4-stage {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-rows: auto auto;
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+}
+
+.act4-macbook {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  height: min(500px, 54dvh);
+  pointer-events: none;
+}
+
+.mac-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.act4-watch {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  height: min(240px, 27dvh);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 167, 94, 0.22);
+  background-color: var(--surface-1);
+  pointer-events: none;
+}
+
+.watch-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.act-copy--lower {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* ACT 5: Finale Showcase Entrance */
+.act-5 {
+  display: grid;
+  place-items: center;
+  padding: clamp(78px, 10dvh, 108px) clamp(24px, 5vw, 72px);
+}
+
+.act5-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0.26;
+}
+
+.finale-watch {
+  width: min(720px, 85vw);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+.act5-center {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 58ch;
+}
+
+.finale-emblem {
+  width: clamp(54px, 6vw, 76px);
+  height: auto;
+  margin-bottom: 22px;
+}
+
+.act5-center h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, min(4.2vw, 6.5dvh), 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+
+.act5-center p {
+  margin: 0 0 28px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--sand);
+}
+
+/* 100% Dark Luxury Vitrine */
+.vitrine-section {
+  position: relative;
+  z-index: 20;
+  background-color: var(--black);
+  color: var(--ivory);
+  padding: clamp(72px, 8vw, 112px) clamp(20px, 5vw, 64px) clamp(80px, 8vw, 120px);
+  border-top: 1px solid var(--gold-soft);
+}
+
+.vitrine-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.vitrine-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.vitrine-intro h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+
+.vitrine-intro p {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--sand);
+  max-width: 58ch;
+}
+
+.vitrine-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.segmented-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 4px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+  gap: 2px;
+}
+
+.seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--sand);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.seg-btn:hover {
+  color: var(--ivory);
+}
+
+.seg-btn.is-active {
+  background-color: var(--noble-green);
+  color: var(--ivory);
+}
+
+.seg-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.vitrine-count {
+  margin: 22px 0 28px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-subtle);
+}
+
+/* Dark Obsidian Product Cards */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 28px 24px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background-color: var(--surface-1);
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.product-card:hover {
+  border-color: var(--gold-soft);
+  background-color: var(--surface-2);
+}
+
+.product-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: radial-gradient(circle at 50% 48%, rgba(18, 59, 52, 0.24), rgba(201, 167, 94, 0.05) 48%, rgba(11, 11, 11, 0.65) 85%);
+  border: 1px solid rgba(242, 242, 242, 0.06);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out);
+}
+
+.product-media:hover {
+  border-color: var(--gold-soft);
+}
+
+.product-media img {
+  max-width: 86%;
+  max-height: 86%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 220ms var(--ease-out);
+}
+
+.product-media:hover img {
+  transform: scale(1.04);
+}
+
+.product-swatches {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  min-height: 22px;
+}
+
+.swatch-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 242, 242, 0.32);
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+
+.swatch-btn:hover {
+  transform: scale(1.14);
+}
+
+.swatch-btn.is-active {
+  box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 3.5px var(--gold);
+}
+
+.product-meta {
+  margin: 12px 0 4px;
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+}
+
+.product-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ivory);
+}
+
+.product-title button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.product-title button:hover {
+  color: var(--gold);
+}
+
+.product-summary {
+  margin: 0 0 14px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--sand);
+  flex-grow: 1;
+}
+
+.product-price-note {
+  margin: 0 0 16px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-whatsapp {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  background-color: var(--noble-green);
+  color: var(--ivory);
+  border: 1px solid var(--gold-soft);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--noble-green-hover);
+  border-color: var(--gold);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 14px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border-radius: 4px;
+  background-color: var(--surface-2);
+  color: var(--ivory);
+  border: 1px solid var(--line-dark);
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  background-color: var(--surface-3);
+}
+
+/* Footer */
+.site-footer {
+  position: relative;
+  z-index: 20;
+  background-color: var(--black);
+  color: var(--ivory);
+  border-top: 1px solid var(--gold-soft);
+  padding: 64px clamp(20px, 5vw, 64px) 48px;
+}
+
+.footer-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.footer-location {
+  margin: 18px 0 4px;
+  font-size: var(--text-sm);
+  color: var(--sand);
+}
+
+.footer-meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+}
+
+.footer-col h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col a {
+  font-size: var(--text-sm);
+  color: var(--sand);
+  text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
+
+.footer-col a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-legal,
+.footer-copy {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+  max-width: 78ch;
+}
+
+/* Dark Obsidian Quick-View & WhatsApp Configurator Dialog */
+.product-modal {
+  padding: 0;
+  border: 1px solid var(--gold-line);
+  border-radius: 8px;
+  background-color: var(--surface-1);
+  color: var(--ivory);
+  width: min(940px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  margin: auto;
+}
+
+.product-modal::backdrop {
+  background-color: rgba(11, 11, 11, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.modal-shell {
+  position: relative;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 4;
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-dark);
+  color: var(--ivory);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  border-color: var(--gold);
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 3vw, 32px);
+  align-items: start;
+}
+
+.modal-media {
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 48%, rgba(18, 59, 52, 0.28), rgba(201, 167, 94, 0.06) 50%, rgba(11, 11, 11, 0.7) 85%);
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-media img {
+  max-width: 90%;
+  max-height: 90%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.modal-meta {
+  margin: 0 0 4px;
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+}
+
+.modal-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--ivory);
+}
+
+.modal-description {
+  margin: 0 0 14px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--sand);
+}
+
+.modal-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.selector-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.selector-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.modal-payment {
+  margin-bottom: 14px;
+}
+
+.modal-summary-preview {
+  padding: 10px 14px;
+  background-color: var(--surface-2);
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.wa-preview-text {
+  margin: 6px 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.48;
+  color: var(--sand);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-whatsapp--modal {
+  padding: 13px 22px;
+}
+
+/* Mobile & Tablet Responsive Framing */
+@media (max-width: 900px) {
+  .act3-stage,
+  .act4-stage {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .act3-hardware {
+    height: min(320px, 38dvh);
+  }
+
+  .act4-macbook {
+    grid-column: 1;
+    grid-row: 1;
+    height: min(260px, 32dvh);
+  }
+
+  .act4-watch {
+    display: none;
+  }
+
+  .act-copy--lower {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 12px 18px;
+  }
+
+  .brand-logo-img {
+    height: 36px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .header-cta {
+    padding: 9px 14px;
+  }
+
+  .act1-brand {
+    padding-top: 8px;
+  }
+
+  .act1-device {
+    width: 96vw;
+    height: 48dvh;
+    bottom: -2%;
+  }
+
+  .act2-morph {
+    bottom: 6%;
+    height: 44dvh;
+  }
+
+  .act2-assembly {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    bottom: 18px;
+  }
+
+  .assembly-card:nth-child(3) {
+    display: none;
+  }
+
+  .assembly-card img {
+    aspect-ratio: 21 / 9;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .stage-loader,
+  .site-header,
+  .header-cta,
+  .act-cta,
+  .product-card,
+  .product-media img,
+  .swatch-btn,
+  .btn-whatsapp,
+  .btn-secondary {
+    transition: none;
+  }
+}
