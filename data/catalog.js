@@ -1283,6 +1283,103 @@
     "shortSummary": "Monitoramento diário de treinos, notificações e segurança com ótimo equilíbrio.",
     "description": "A porta de entrada ideal para o Apple Watch, reunindo detecção de queda e acidente, acompanhamento de anéis de atividade e integração fluida com o iPhone. Novo com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/apple-watch-se-3"
+  },
+  {
+    "id": "ipad-air-11-m4",
+    "name": "iPad Air 11'' M4",
+    "brand": "Apple",
+    "category": "ipad",
+    "categoryLabel": "iPads",
+    "condition": "Novo",
+    "image": "assets/products/ipad-air-11-m4-1.webp",
+    "colors": [
+      {
+        "name": "Preto",
+        "hex": "#2a2a2f",
+        "image": "assets/products/ipad-air-11-m4-1.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Azul-claro",
+        "hex": "#a9c1e4",
+        "image": "assets/products/ipad-air-11-m4-2.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Estelar",
+        "hex": "#e6cf9e",
+        "image": "assets/products/ipad-air-11-m4-3.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Roxo",
+        "hex": "#9b8bc4",
+        "image": "assets/products/ipad-air-11-m4-4.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [
+      {
+        "label": "Conectividade",
+        "values": [
+          {
+            "label": "Wi-fi",
+            "soldOut": false
+          },
+          {
+            "label": "Wi-fi + Celular",
+            "soldOut": false
+          }
+        ]
+      },
+      {
+        "label": "Armazenamento",
+        "values": [
+          {
+            "label": "128GB",
+            "soldOut": false
+          },
+          {
+            "label": "256GB",
+            "soldOut": false
+          },
+          {
+            "label": "512GB",
+            "soldOut": false
+          },
+          {
+            "label": "1TB",
+            "soldOut": false
+          }
+        ]
+      }
+    ],
+    "cardHighlights": [
+      "Chip Apple M4",
+      "Tela Liquid Retina 11\"",
+      "Wi-fi ou Wi-fi + Celular"
+    ],
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "11\" Liquid Retina"
+      },
+      {
+        "label": "Processador",
+        "value": "Chip Apple M4"
+      },
+      {
+        "label": "Conectividade",
+        "value": "Wi-fi 6E / 5G opcional"
+      },
+      {
+        "label": "Procedência",
+        "value": "Novo com garantia oficial e nota fiscal"
+      }
+    ],
+    "shortSummary": "iPad Air 11\" com chip M4, leve para criar e trabalhar em qualquer lugar.",
+    "description": "Leve, rápido e pronto para criar, estudar ou trabalhar com desempenho Apple M4. Aparelho novo com garantia oficial Apple e nota fiscal.",
+    "prototypeUrl": "https://acantotech.com/produtos/ipad-air-11-m4"
   }
 ];
 

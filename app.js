@@ -5,9 +5,11 @@
   if (!catalog) return;
 
   const params = new URLSearchParams(window.location.search);
-  const isScreenshot = params.get('screenshot') === '1';
   const mediaReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reducedMotion = params.get('reducedMotion') === '1' || mediaReduce.matches;
+
+  const pageType = document.body.getAttribute('data-page') || 'home';
+  const pageCategory = document.body.getAttribute('data-category') || '';
 
   function clamp(v, lo, hi) {
     return v < lo ? lo : v > hi ? hi : v;
@@ -18,7 +20,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 1. Wire WhatsApp CTAs & Navigation Links
+  // 1. Wire WhatsApp CTAs & Anchor Smooth Scroll
   // ---------------------------------------------------------------------------
   const headerWaEl = document.getElementById('header-wa-link');
   const heroWaEl = document.getElementById('hero-wa-btn');
@@ -38,7 +40,6 @@
     if (prod) el.href = catalog.buildWhatsAppUrl(prod);
   });
 
-  // Smooth anchor scrolling for header pill links & top lockup
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (ev) {
       const targetId = anchor.getAttribute('href');
@@ -52,7 +53,7 @@
   });
 
   // ---------------------------------------------------------------------------
-  // 2. Hero Interactive Color Switcher
+  // 2. Hero Interactive Color Switcher & Multi-Plane Depth Parallax
   // ---------------------------------------------------------------------------
   const heroPhoneImg = document.getElementById('hero-phone-img');
   const heroColorName = document.getElementById('hero-color-name');
@@ -79,97 +80,12 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 3. Multi-Angle Finish Fan-Out (Behance Inspired Scroll Spread)
-  // ---------------------------------------------------------------------------
-  const fanStageEl = document.getElementById('fan-stage');
-  const fanSolidEl = document.getElementById('fan-title-solid');
-  const fanOutlineEl = document.getElementById('fan-title-outline');
-  const fanSpecsEl = document.getElementById('fan-specs-pills');
-  const fanWaBtn = document.getElementById('fan-wa-btn');
-  const fanModalBtn = document.getElementById('fan-open-modal-btn');
-  let activeFanModelId = 'iphone-18-pro-max';
-
-  function renderFanModel(modelId) {
-    activeFanModelId = modelId;
-    const prod = catalog.PRODUCTS.find(function (p) { return p.id === modelId; }) || catalog.PRODUCTS[0];
-    if (!prod || !fanStageEl) return;
-
-    if (fanSolidEl) fanSolidEl.textContent = prod.name.toUpperCase();
-    if (fanOutlineEl) fanOutlineEl.textContent = prod.colors.length + ' CORES DISPONÍVEIS';
-    if (fanWaBtn) fanWaBtn.href = catalog.buildWhatsAppUrl(prod);
-
-    document.querySelectorAll('.fan-tab[data-fan-model]').forEach(function (tab) {
-      const match = tab.getAttribute('data-fan-model') === prod.id;
-      tab.classList.toggle('is-active', match);
-      tab.setAttribute('aria-selected', match ? 'true' : 'false');
-    });
-
-    fanStageEl.innerHTML = '';
-    prod.colors.forEach(function (col) {
-      const card = document.createElement('div');
-      card.className = 'fan-item';
-
-      const img = document.createElement('img');
-      img.src = col.image;
-      img.alt = prod.name + ' - ' + col.name;
-      img.width = 420;
-      img.height = 420;
-
-      const tag = document.createElement('span');
-      tag.className = 'fan-color-tag';
-      const dot = document.createElement('span');
-      dot.className = 'fan-color-dot';
-      dot.style.backgroundColor = col.hex;
-      const txt = document.createTextNode(col.name);
-      tag.appendChild(dot);
-      tag.appendChild(txt);
-
-      card.appendChild(img);
-      card.appendChild(tag);
-      fanStageEl.appendChild(card);
-    });
-
-    if (fanSpecsEl) {
-      fanSpecsEl.innerHTML = '';
-      ['Nota fiscal no seu nome', 'Pronta entrega no Rio', 'Pix ou cartão'].forEach(function (labelText) {
-        const pill = document.createElement('span');
-        pill.className = 'fan-spec-pill';
-        pill.textContent = labelText;
-        fanSpecsEl.appendChild(pill);
-      });
-    }
-
-    updateScrollChoreography();
-  }
-
-  document.querySelectorAll('.fan-tab[data-fan-model]').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      renderFanModel(tab.getAttribute('data-fan-model'));
-    });
-  });
-
-  if (fanModalBtn) {
-    fanModalBtn.addEventListener('click', function () {
-      openProductModal(activeFanModelId);
-    });
-  }
-
-  // ---------------------------------------------------------------------------
-  // 4. 60fps Scroll Choreography & Video Viewport Playback Manager
-  // ---------------------------------------------------------------------------
-  const heroWord1 = document.getElementById('hero-word-1');
-  const heroWord2 = document.getElementById('hero-word-2');
   const heroPlanes = Array.prototype.slice.call(document.querySelectorAll('.hero-plane[data-depth]'));
   const zoomEls = Array.prototype.slice.call(document.querySelectorAll('.js-scroll-zoom'));
-  const fanSectionEl = document.getElementById('showcase-fan');
-  const headerLinks = Array.prototype.slice.call(document.querySelectorAll('.header-pill .pill-link'));
-  const mobNavLinks = Array.prototype.slice.call(document.querySelectorAll('#mobile-bottom-nav .mob-nav-link[href^="#"]'));
-  const sectionIds = ['#inicio', '#destaques', '#categorias', '#vitrine'];
 
   let pointerX = 0;
   let pointerY = 0;
-  if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+  if (!reducedMotion && heroPlanes.length && window.matchMedia('(pointer: fine)').matches) {
     window.addEventListener('pointermove', function (ev) {
       pointerX = (ev.clientX / (window.innerWidth || 1440) - 0.5) * 2;
       pointerY = (ev.clientY / (window.innerHeight || 900) - 0.5) * 2;
@@ -178,75 +94,27 @@
   }
 
   function updateScrollChoreography() {
+    if (reducedMotion) return;
     const vh = window.innerHeight || 900;
-    const isNarrow = window.innerWidth < 960;
 
-    // A. Multi-Plane Hero Depth Parallax (scroll + gentle mouse tilt across independent Z planes)
-    if (!reducedMotion && heroWord1 && heroWord2) {
+    if (heroPlanes.length) {
       const heroProgress = clamp(window.scrollY / vh, 0, 1);
-      heroWord1.style.transform = 'translate3d(' + lerp(0, -32, heroProgress).toFixed(1) + 'px, 0, 0)';
-      heroWord2.style.transform = 'translate3d(' + lerp(0, 32, heroProgress).toFixed(1) + 'px, 0, 0)';
       heroPlanes.forEach(function (plane) {
         const depth = parseFloat(plane.getAttribute('data-depth')) || 0.8;
-        const yScroll = heroProgress * -64 * depth;
-        const xPtr = pointerX * 14 * depth;
-        const yPtr = pointerY * 9 * depth;
-        const sc = lerp(1, 1 - 0.04 * depth, heroProgress);
+        const yScroll = heroProgress * -36 * depth;
+        const xPtr = pointerX * 12 * depth;
+        const yPtr = pointerY * 7 * depth;
+        const sc = lerp(1, 1 - 0.03 * depth, heroProgress);
         plane.style.transform =
           'translate3d(' + xPtr.toFixed(1) + 'px, ' + (yScroll + yPtr).toFixed(1) + 'px, 0) scale(' + sc.toFixed(3) + ')';
       });
     }
 
-    // B. Cinema Video Cards Scroll Zoom (0.93 -> 1.0 as card enters center)
-    if (!reducedMotion) {
-      zoomEls.forEach(function (el) {
-        const rect = el.getBoundingClientRect();
-        const progress = clamp(1 - Math.abs(rect.top + rect.height * 0.5 - vh * 0.5) / (vh * 0.85), 0, 1);
-        const sc = lerp(0.94, 1.0, progress);
-        el.style.transform = 'scale(' + sc.toFixed(4) + ')';
-      });
-    }
-
-    // C. Multi-Angle Finish Fan-Out Spread on Scroll
-    if (fanStageEl && fanSectionEl) {
-      const items = fanStageEl.querySelectorAll('.fan-item');
-      const count = items.length;
-      if (reducedMotion || isNarrow) {
-        items.forEach(function (item) {
-          item.style.transform = 'none';
-        });
-      } else {
-        const rect = fanSectionEl.getBoundingClientRect();
-        const fanProgress = clamp((vh * 0.88 - rect.top) / (vh * 0.65), 0, 1);
-        const mid = (count - 1) / 2;
-        items.forEach(function (item, idx) {
-          const offset = idx - mid;
-          const xPull = lerp(offset * -56, 0, fanProgress);
-          const yPull = lerp(Math.abs(offset) * 18, 0, fanProgress);
-          const rotY = lerp(offset * -10, 0, fanProgress);
-          const sc = lerp(0.92 - Math.abs(offset) * 0.04, 1, fanProgress);
-          item.style.transform =
-            'translate3d(' + xPull.toFixed(1) + 'px, ' + yPull.toFixed(1) + 'px, 0) rotateY(' +
-            rotY.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
-        });
-      }
-    }
-
-    // D. Active Pill Highlight in Floating Header & Mobile Bottom Nav
-    let activeHref = '#inicio';
-    sectionIds.forEach(function (id) {
-      const sec = document.querySelector(id);
-      if (sec && sec.getBoundingClientRect().top <= vh * 0.42) {
-        activeHref = id;
-      }
-    });
-    headerLinks.forEach(function (lnk) {
-      lnk.classList.toggle('is-active', lnk.getAttribute('href') === activeHref);
-    });
-    mobNavLinks.forEach(function (lnk) {
-      const targetHref = lnk.getAttribute('href');
-      const match = targetHref === activeHref || (activeHref === '#destaques' && targetHref === '#inicio');
-      lnk.classList.toggle('is-active', match);
+    zoomEls.forEach(function (el) {
+      const rect = el.getBoundingClientRect();
+      const progress = clamp(1 - Math.abs(rect.top + rect.height * 0.5 - vh * 0.5) / (vh * 0.85), 0, 1);
+      const sc = lerp(0.95, 1.0, progress);
+      el.style.transform = 'scale(' + sc.toFixed(4) + ')';
     });
   }
 
@@ -260,35 +128,24 @@
     });
   }
 
-  window.addEventListener('scroll', requestScrollFrame, { passive: true });
-  window.addEventListener('resize', requestScrollFrame);
-
-  // Reveal Observer
-  const revealEls = document.querySelectorAll('.js-reveal');
-  if (isScreenshot || reducedMotion || typeof IntersectionObserver === 'undefined') {
-    revealEls.forEach(function (el) { el.classList.add('is-inview'); });
-  } else {
-    const revObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-inview');
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-    revealEls.forEach(function (el) { revObs.observe(el); });
+  if (heroPlanes.length || zoomEls.length) {
+    window.addEventListener('scroll', requestScrollFrame, { passive: true });
+    window.addEventListener('resize', requestScrollFrame);
   }
 
-  // Smart Video Preload, Vivid Frame Seek & Visibility Playback Manager
+  // ---------------------------------------------------------------------------
+  // 3. Smart Video Preload & Vivid Frame Manager
+  // ---------------------------------------------------------------------------
   const videos = document.querySelectorAll('.cinema-video');
   videos.forEach(function (v) {
     v.muted = true;
     v.playsInline = true;
     v.loop = true;
     const poster = v.getAttribute('poster') || '';
-    if (poster.indexOf('watch-titanium') !== -1 || poster.indexOf('airpods') !== -1) {
+    if (poster.indexOf('watch-titanium') !== -1 || poster.indexOf('airpods') !== -1 || poster.indexOf('watch-refraction') !== -1) {
       v.addEventListener('loadedmetadata', function () {
-        const targetSec = poster.indexOf('watch-titanium') !== -1 ? 2.0 : 1.8;
-        if (v.currentTime < 1.0 && v.duration > targetSec + 0.5) {
+        const targetSec = poster.indexOf('watch-titanium') !== -1 ? 2.0 : poster.indexOf('watch-refraction') !== -1 ? 0.9 : 1.8;
+        if (v.currentTime < 0.8 && v.duration > targetSec + 0.5) {
           v.currentTime = targetSec;
         }
       }, { once: true });
@@ -316,21 +173,30 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 5. Vitrine Catalog State, Sidebar Filters & Rendering
+  // 4. Mobile Category Bottom Sheet (#category-sheet)
   // ---------------------------------------------------------------------------
-  const gridEl = document.getElementById('product-grid');
-  const countEl = document.getElementById('vitrine-count');
-  const searchInput = document.getElementById('vitrine-search');
-  const catTabsEl = document.getElementById('category-tabs');
-  const condTabsEl = document.getElementById('condition-tabs');
-  const clearFiltersBtn = document.getElementById('clear-filters-btn');
-  const vitrineEl = document.getElementById('vitrine');
+  const catSheetEl = document.getElementById('category-sheet');
+  const openCatSheetBtn = document.getElementById('open-cat-sheet-btn');
+  const closeCatSheetBtn = document.getElementById('cat-sheet-close');
 
-  let activeCategory = 'all';
-  let activeCondition = 'all';
-  let searchQuery = '';
+  if (openCatSheetBtn && catSheetEl) {
+    openCatSheetBtn.addEventListener('click', function () {
+      if (!catSheetEl.open) catSheetEl.showModal();
+    });
+  }
+  if (closeCatSheetBtn && catSheetEl) {
+    closeCatSheetBtn.addEventListener('click', function () {
+      catSheetEl.close();
+    });
+    catSheetEl.addEventListener('click', function (ev) {
+      if (ev.target === catSheetEl) catSheetEl.close();
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. Shared Card Factory & Lateral Model Carousels
+  // ---------------------------------------------------------------------------
   const cardSelections = {};
-
   catalog.PRODUCTS.forEach(function (prod) {
     cardSelections[prod.id] = catalog.getDefaultSelection(prod);
   });
@@ -351,242 +217,234 @@
     return svg;
   }
 
-  function syncSidebarRadios() {
-    if (catTabsEl) {
-      catTabsEl.querySelectorAll('.radio-row[data-category]').forEach(function (btn) {
-        const active = btn.getAttribute('data-category') === activeCategory;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-checked', active ? 'true' : 'false');
-      });
-    }
-    if (condTabsEl) {
-      condTabsEl.querySelectorAll('.radio-row[data-condition]').forEach(function (btn) {
-        const active = btn.getAttribute('data-condition') === activeCondition;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-checked', active ? 'true' : 'false');
-      });
-    }
-  }
+  function createProductCard(product, idPrefix) {
+    const sel = cardSelections[product.id];
+    const activeColorObj =
+      (product.colors || []).find(function (c) { return c.name === sel.color; }) ||
+      (product.colors && product.colors[0]);
 
-  function renderVitrine() {
-    if (!gridEl) return;
-    const q = searchQuery.trim().toLowerCase();
-    const filtered = catalog.PRODUCTS.filter(function (p) {
-      const catOk = activeCategory === 'all' || p.category === activeCategory;
-      const condOk = activeCondition === 'all' || p.condition === activeCondition;
-      const textOk =
-        !q ||
-        p.name.toLowerCase().includes(q) ||
-        p.categoryLabel.toLowerCase().includes(q) ||
-        (p.description || '').toLowerCase().includes(q);
-      return catOk && condOk && textOk;
+    const card = document.createElement('article');
+    card.className = 'product-card';
+    card.id = (idPrefix || 'card-') + product.id;
+
+    const topRow = document.createElement('div');
+    topRow.className = 'product-card-top';
+    const meta = document.createElement('p');
+    meta.className = 'product-meta';
+    meta.textContent = product.categoryLabel;
+    const condTag = document.createElement('span');
+    condTag.className = 'product-cond-tag';
+    condTag.textContent = product.condition;
+    topRow.appendChild(meta);
+    topRow.appendChild(condTag);
+    card.appendChild(topRow);
+
+    const mediaBtn = document.createElement('div');
+    mediaBtn.className = 'product-media';
+    mediaBtn.setAttribute('role', 'button');
+    mediaBtn.setAttribute('tabindex', '0');
+    mediaBtn.setAttribute('aria-label', 'Ver detalhes de ' + product.name);
+
+    const img = document.createElement('img');
+    img.src = activeColorObj ? activeColorObj.image : product.image;
+    img.alt = product.name;
+    img.loading = 'lazy';
+    img.width = 480;
+    img.height = 360;
+    mediaBtn.appendChild(img);
+
+    mediaBtn.addEventListener('click', function () {
+      openProductModal(product.id);
+    });
+    mediaBtn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        openProductModal(product.id);
+      }
+    });
+    card.appendChild(mediaBtn);
+
+    const colorRow = document.createElement('div');
+    colorRow.className = 'product-color-row';
+    const swatchesWrap = document.createElement('div');
+    swatchesWrap.className = 'product-swatches';
+    const colorLabel = document.createElement('span');
+    colorLabel.className = 'product-active-color';
+    colorLabel.textContent = activeColorObj ? activeColorObj.name : '';
+
+    const waLink = document.createElement('a');
+    waLink.className = 'btn-whatsapp';
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.href = catalog.buildWhatsAppUrl(product, sel);
+    waLink.appendChild(createWhatsAppIcon());
+    waLink.appendChild(document.createTextNode('Compre agora'));
+
+    (product.colors || []).forEach(function (c) {
+      const sw = document.createElement('button');
+      sw.type = 'button';
+      sw.className = 'swatch-btn' + (sel.color === c.name ? ' is-active' : '');
+      sw.style.backgroundColor = c.hex;
+      sw.setAttribute('aria-label', 'Cor ' + c.name + ' para ' + product.name);
+      sw.setAttribute('title', c.name);
+      sw.addEventListener('click', function () {
+        sel.color = c.name;
+        img.src = c.image;
+        colorLabel.textContent = c.name;
+        swatchesWrap.querySelectorAll('.swatch-btn').forEach(function (b) {
+          b.classList.remove('is-active');
+        });
+        sw.classList.add('is-active');
+        waLink.href = catalog.buildWhatsAppUrl(product, sel);
+      });
+      swatchesWrap.appendChild(sw);
     });
 
-    if (countEl) {
-      countEl.textContent =
-        filtered.length === 1
-          ? '1 aparelho disponível'
-          : filtered.length + ' aparelhos disponíveis';
-    }
+    colorRow.appendChild(swatchesWrap);
+    colorRow.appendChild(colorLabel);
+    card.appendChild(colorRow);
 
-    gridEl.innerHTML = '';
+    const title = document.createElement('h3');
+    title.className = 'product-title';
+    title.textContent = product.name;
+    card.appendChild(title);
 
-    if (filtered.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-state';
-      empty.textContent = 'Nenhum aparelho encontrado com esses filtros. Limpe os filtros ou fale conosco no WhatsApp.';
-      gridEl.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(function (product) {
-      const sel = cardSelections[product.id];
-      const activeColorObj =
-        (product.colors || []).find(function (c) { return c.name === sel.color; }) ||
-        (product.colors && product.colors[0]);
-
-      const card = document.createElement('article');
-      card.className = 'product-card';
-      card.id = 'card-' + product.id;
-
-      const topRow = document.createElement('div');
-      topRow.className = 'product-card-top';
-      const meta = document.createElement('p');
-      meta.className = 'product-meta';
-      meta.textContent = product.categoryLabel;
-      const condTag = document.createElement('span');
-      condTag.className = 'product-cond-tag';
-      condTag.textContent = product.condition;
-      topRow.appendChild(meta);
-      topRow.appendChild(condTag);
-      card.appendChild(topRow);
-
-      const mediaBtn = document.createElement('div');
-      mediaBtn.className = 'product-media';
-      mediaBtn.setAttribute('role', 'button');
-      mediaBtn.setAttribute('tabindex', '0');
-      mediaBtn.setAttribute('aria-label', 'Ver ficha técnica de ' + product.name);
-
-      const img = document.createElement('img');
-      img.src = activeColorObj ? activeColorObj.image : product.image;
-      img.alt = product.name;
-      img.loading = 'lazy';
-      img.width = 480;
-      img.height = 360;
-      mediaBtn.appendChild(img);
-
-      mediaBtn.addEventListener('click', function () {
-        openProductModal(product.id);
-      });
-      mediaBtn.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          openProductModal(product.id);
-        }
-      });
-      card.appendChild(mediaBtn);
-
-      const colorRow = document.createElement('div');
-      colorRow.className = 'product-color-row';
-      const swatchesWrap = document.createElement('div');
-      swatchesWrap.className = 'product-swatches';
-      const colorLabel = document.createElement('span');
-      colorLabel.className = 'product-active-color';
-      colorLabel.textContent = activeColorObj ? activeColorObj.name : '';
-
-      const waLink = document.createElement('a');
-      waLink.className = 'btn-whatsapp';
-      waLink.target = '_blank';
-      waLink.rel = 'noopener noreferrer';
-      waLink.href = catalog.buildWhatsAppUrl(product, sel);
-      waLink.appendChild(createWhatsAppIcon());
-      waLink.appendChild(document.createTextNode('Compre agora'));
-
-      (product.colors || []).forEach(function (c) {
-        const sw = document.createElement('button');
-        sw.type = 'button';
-        sw.className = 'swatch-btn' + (sel.color === c.name ? ' is-active' : '');
-        sw.style.backgroundColor = c.hex;
-        sw.setAttribute('aria-label', 'Cor ' + c.name + ' para ' + product.name);
-        sw.setAttribute('title', c.name);
-        sw.addEventListener('click', function () {
-          sel.color = c.name;
-          img.src = c.image;
-          colorLabel.textContent = c.name;
-          swatchesWrap.querySelectorAll('.swatch-btn').forEach(function (b) {
-            b.classList.remove('is-active');
-          });
-          sw.classList.add('is-active');
-          waLink.href = catalog.buildWhatsAppUrl(product, sel);
-        });
-        swatchesWrap.appendChild(sw);
-      });
-
-      colorRow.appendChild(swatchesWrap);
-      colorRow.appendChild(colorLabel);
-      card.appendChild(colorRow);
-
-      const title = document.createElement('h3');
-      title.className = 'product-title';
-      title.textContent = product.name;
-      card.appendChild(title);
-
-      const subParts = [];
-      if (product.options && product.options.length && product.options[0].values.length) {
-        const vals = product.options[0].values.map(function (v) { return v.label; });
+    const subParts = [];
+    if (product.options && product.options.length) {
+      const optLast = product.options[product.options.length - 1];
+      if (optLast.values && optLast.values.length) {
+        const vals = optLast.values.map(function (v) { return v.label; });
         subParts.push(vals.length > 1 ? vals[0] + ' a ' + vals[vals.length - 1] : vals[0]);
       }
-      if (product.colors && product.colors.length) {
-        subParts.push(product.colors.length === 1 ? product.colors[0].name : product.colors.length + ' cores');
-      }
-      subParts.push('Pronta entrega');
+    }
+    if (product.colors && product.colors.length) {
+      subParts.push(product.colors.length === 1 ? product.colors[0].name : product.colors.length + ' cores');
+    }
+    subParts.push('Pronta entrega');
 
-      const subMeta = document.createElement('p');
-      subMeta.className = 'product-submeta';
-      subMeta.textContent = subParts.join(' · ');
-      card.appendChild(subMeta);
+    const subMeta = document.createElement('p');
+    subMeta.className = 'product-submeta';
+    subMeta.textContent = subParts.join(' · ');
+    card.appendChild(subMeta);
 
-      const actions = document.createElement('div');
-      actions.className = 'product-actions';
+    const actions = document.createElement('div');
+    actions.className = 'product-actions';
 
-      const detailsBtn = document.createElement('button');
-      detailsBtn.type = 'button';
-      detailsBtn.className = 'btn-secondary';
-      detailsBtn.setAttribute('aria-label', 'Ver detalhes de ' + product.name);
-      detailsBtn.textContent = 'Detalhes';
-      detailsBtn.addEventListener('click', function () {
-        openProductModal(product.id);
-      });
-
-      actions.appendChild(waLink);
-      actions.appendChild(detailsBtn);
-      card.appendChild(actions);
-
-      gridEl.appendChild(card);
+    const detailsBtn = document.createElement('button');
+    detailsBtn.type = 'button';
+    detailsBtn.className = 'btn-secondary';
+    detailsBtn.setAttribute('aria-label', 'Ver detalhes de ' + product.name);
+    detailsBtn.textContent = 'Detalhes';
+    detailsBtn.addEventListener('click', function () {
+      openProductModal(product.id);
     });
+
+    actions.appendChild(waLink);
+    actions.appendChild(detailsBtn);
+    card.appendChild(actions);
+
+    return card;
   }
 
-  if (catTabsEl) {
-    catTabsEl.addEventListener('click', function (ev) {
-      const btn = ev.target.closest('.radio-row[data-category]');
-      if (!btn) return;
-      activeCategory = btn.getAttribute('data-category');
-      syncSidebarRadios();
-      renderVitrine();
+  // Populate Home Page Lateral Carousels ([data-carousel-cat])
+  document.querySelectorAll('.model-carousel[data-carousel-cat]').forEach(function (track) {
+    const cats = track.getAttribute('data-carousel-cat').split(',').map(function (s) { return s.trim(); });
+    const limit = parseInt(track.getAttribute('data-carousel-limit') || '0', 10);
+    let items = catalog.PRODUCTS.filter(function (p) { return cats.indexOf(p.category) !== -1; });
+    if (limit > 0) items = items.slice(0, limit);
+    items.forEach(function (prod) {
+      track.appendChild(createProductCard(prod, 'carousel-'));
     });
-  }
+  });
 
-  if (condTabsEl) {
-    condTabsEl.addEventListener('click', function (ev) {
-      const btn = ev.target.closest('.radio-row[data-condition]');
-      if (!btn) return;
-      activeCondition = btn.getAttribute('data-condition');
-      syncSidebarRadios();
-      renderVitrine();
+  // Carousel prev/next arrow buttons
+  document.querySelectorAll('[data-carousel-prev]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const target = document.getElementById(btn.getAttribute('data-carousel-prev'));
+      if (target) target.scrollBy({ left: -340, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      searchQuery = searchInput.value;
-      renderVitrine();
-    });
-  }
-
-  if (clearFiltersBtn) {
-    clearFiltersBtn.addEventListener('click', function () {
-      activeCategory = 'all';
-      activeCondition = 'all';
-      searchQuery = '';
-      if (searchInput) searchInput.value = '';
-      syncSidebarRadios();
-      renderVitrine();
-    });
-  }
-
-  // Bento & Footer Category Jumps
-  document.querySelectorAll('[data-jump-category], [data-footer-cat]').forEach(function (el) {
-    el.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      const cat = el.getAttribute('data-jump-category') || el.getAttribute('data-footer-cat');
-      if (cat) {
-        activeCategory = cat;
-        activeCondition = 'all';
-        syncSidebarRadios();
-        renderVitrine();
-        const activeCatPill = catTabsEl && catTabsEl.querySelector('.radio-row[data-category="' + cat + '"]');
-        if (activeCatPill && window.innerWidth <= 1080) {
-          activeCatPill.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
-        }
-      }
-      if (vitrineEl) {
-        vitrineEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-      }
+  });
+  document.querySelectorAll('[data-carousel-next]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const target = document.getElementById(btn.getAttribute('data-carousel-next'));
+      if (target) target.scrollBy({ left: 340, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   });
 
   // ---------------------------------------------------------------------------
-  // 6. Product Modal & Configurator + Deep Linking
+  // 6. Dedicated Category Page Controller (data-page="category")
+  // ---------------------------------------------------------------------------
+  if (pageType === 'category' && pageCategory) {
+    const catCarouselEl = document.getElementById('cat-carousel');
+    const catGridEl = document.getElementById('cat-grid');
+    const catCountEl = document.getElementById('cat-count');
+    const catCondTabs = document.getElementById('cat-condition-tabs');
+    const catSearchEl = document.getElementById('cat-search');
+
+    let activeCond = 'all';
+    let queryText = '';
+
+    function renderCategoryPage() {
+      const q = queryText.trim().toLowerCase();
+      const filtered = catalog.PRODUCTS.filter(function (p) {
+        const catOk = p.category === pageCategory;
+        const condOk = activeCond === 'all' || p.condition === activeCond;
+        const textOk = !q || p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
+        return catOk && condOk && textOk;
+      });
+
+      if (catCountEl) {
+        catCountEl.textContent = filtered.length === 1 ? '1 modelo' : filtered.length + ' modelos';
+      }
+
+      if (catCarouselEl) {
+        catCarouselEl.innerHTML = '';
+        filtered.forEach(function (prod) {
+          catCarouselEl.appendChild(createProductCard(prod, 'slide-'));
+        });
+      }
+
+      if (catGridEl) {
+        catGridEl.innerHTML = '';
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'Nenhum modelo encontrado nesta seleção. Tente limpar a busca ou falar com nossa equipe no WhatsApp.';
+          catGridEl.appendChild(empty);
+        } else {
+          filtered.forEach(function (prod) {
+            catGridEl.appendChild(createProductCard(prod, 'card-'));
+          });
+        }
+      }
+    }
+
+    if (catCondTabs) {
+      catCondTabs.addEventListener('click', function (ev) {
+        const btn = ev.target.closest('.filter-chip[data-condition]');
+        if (!btn) return;
+        activeCond = btn.getAttribute('data-condition');
+        catCondTabs.querySelectorAll('.filter-chip').forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+        renderCategoryPage();
+      });
+    }
+
+    if (catSearchEl) {
+      catSearchEl.addEventListener('input', function () {
+        queryText = catSearchEl.value;
+        renderCategoryPage();
+      });
+    }
+
+    renderCategoryPage();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 7. Product Modal & Configurator + Deep Linking
   // ---------------------------------------------------------------------------
   const modalEl = document.getElementById('product-modal');
   const modalSpecsAccEl = document.getElementById('modal-specs-accordion');
@@ -767,18 +625,12 @@
     if (hash.indexOf('#produto-') === 0) {
       const pid = hash.replace('#produto-', '').trim();
       const found = catalog.PRODUCTS.find(function (p) { return p.id === pid; });
-      if (found && vitrineEl) {
-        vitrineEl.scrollIntoView({ behavior: 'auto' });
-        openProductModal(found.id);
-      }
+      if (found) openProductModal(found.id);
     }
   }
 
   window.addEventListener('hashchange', checkDeepLinkHash);
 
-  // Boot
-  renderFanModel('iphone-18-pro-max');
-  renderVitrine();
   updateScrollChoreography();
   checkDeepLinkHash();
 })();
