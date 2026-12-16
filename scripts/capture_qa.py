@@ -251,6 +251,8 @@ def run_qa() -> None:
             check_page_health(page, f"desk:{pg}")
 
             if pg == "iphones.html":
+                assert page.locator("#cat-condition-tabs").count() == 0, "#cat-condition-tabs should be removed"
+                page.screenshot(path=str(OUT_DIR / "desk_iphones_top.png"))
                 counts = page.evaluate(
                     """() => ({
                         novos: document.querySelectorAll('#cat-carousel-novo .product-card').length,
@@ -326,10 +328,64 @@ def run_qa() -> None:
             mpage.wait_for_timeout(750)
             assert mpage.locator("#cat-grid").count() == 0, f"#cat-grid on mob:{pg}"
             check_page_health(mpage, f"mob:{pg}")
+
+            top_fold = mpage.evaluate(
+                """() => {
+                    const card = document.querySelector('.model-carousel .product-card');
+                    return {
+                        firstCardTop: card ? Math.round(card.getBoundingClientRect().top) : -1,
+                        scrollY: Math.round(window.scrollY)
+                    };
+                }"""
+            )
+            print(f"MOB_ABOVE_FOLD [mob:{pg}]=", top_fold)
+            assert 0 < top_fold["firstCardTop"] < 420, f"First card too low on mob:{pg}: {top_fold}"
+
+            shot_map = {
+                "iphones.html": "mob_iphones_top.png",
+                "ipads.html": "mob_ipads_top.png",
+                "macbooks.html": "mob_macbooks_top.png",
+                "airpods.html": "mob_airpods_top.png",
+                "watch.html": "mob_watch_top.png",
+            }
+            mpage.screenshot(path=str(OUT_DIR / shot_map[pg]))
+
             if pg == "iphones.html":
-                mpage.locator("#cat-row-novo").scroll_into_view_if_needed()
-                mpage.wait_for_timeout(300)
-                mpage.screenshot(path=str(OUT_DIR / "mob_iphones.png"))
+                assert mpage.locator("#cat-condition-tabs").count() == 0
+                inline_metrics = mpage.evaluate(
+                    """() => {
+                        const h1 = document.querySelector('.cat-hero-title').getBoundingClientRect();
+                        const sr = document.getElementById('cat-search').getBoundingClientRect();
+                        const h1Mid = h1.top + h1.height * 0.5;
+                        const srMid = sr.top + sr.height * 0.5;
+                        return {
+                            h1Mid: Math.round(h1Mid),
+                            srMid: Math.round(srMid),
+                            dy: Math.round(Math.abs(srMid - h1Mid)),
+                            srRight: Math.round(sr.right)
+                        };
+                    }"""
+                )
+                print("MOB_INLINE_SEARCH=", inline_metrics)
+                assert inline_metrics["dy"] < 28, f"Inline search wrapped onto another row: {inline_metrics}"
+                assert inline_metrics["srRight"] <= 390
+
+                # Test live inline search filtering & restore
+                mpage.fill("#cat-search", "15")
+                mpage.wait_for_timeout(200)
+                search_counts = mpage.evaluate(
+                    """() => ({
+                        novosHidden: document.getElementById('cat-row-novo').classList.contains('is-hidden'),
+                        semiCount: document.querySelectorAll('#cat-carousel-seminovo .product-card').length
+                    })"""
+                )
+                print("MOB_SEARCH_15=", search_counts)
+                assert search_counts["novosHidden"] is True and search_counts["semiCount"] >= 2
+                mpage.fill("#cat-search", "")
+                mpage.wait_for_timeout(200)
+                assert mpage.locator("#cat-carousel-novo .product-card").count() == 7
+                assert mpage.locator("#cat-carousel-seminovo .product-card").count() == 3
+
                 verify_smart_edge_arrows(mpage, "cat-carousel-novo", "mob")
                 mpage.locator("#cat-row-novo").scroll_into_view_if_needed()
                 mpage.wait_for_timeout(300)

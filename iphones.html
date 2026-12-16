@@ -35,44 +35,29 @@
   <main>
     <section class="cat-hero" aria-label="iPhones Acanto Tech">
       <div class="section-container">
-        <div class="cat-hero-grid">
-          <div class="cat-hero-copy">
+        <div class="cat-hero-bar">
+          <div class="cat-hero-title-wrap">
             <nav class="cat-breadcrumb" aria-label="Caminho">
               <a href="index.html">Início</a>
               <span>/</span>
               <span>iPhones</span>
             </nav>
-            <h1 class="display-title">iPhones</h1>
-            <p class="section-lead">Do iPhone 14 Pro Max ao novo 18 Pro Max. Modelos novos e seminovos conferidos, com nota fiscal no seu nome.</p>
-            <div class="cat-hero-actions">
-              <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="btn-emerald-pill" data-wa-product="iphone-18-pro-max">
-                Compre agora
-              </a>
-              <span class="cat-count-pill" id="cat-count">10 modelos</span>
-            </div>
+            <h1 class="cat-hero-title">iPhones</h1>
           </div>
 
-          <div class="cat-hero-video-box">
-            <video class="cinema-video" autoplay muted loop playsinline preload="metadata" poster="assets/videos/iphone-poster.webp" aria-label="iPhone em destaque">
-              <source src="assets/videos/iphone-intro.mp4" type="video/mp4">
-            </video>
-          </div>
+          <input id="cat-search" type="search" class="cat-search-inline" placeholder="Buscar iPhone..." aria-label="Buscar modelo de iPhone" autocomplete="off">
+        </div>
+
+        <div class="cat-hero-banner">
+          <video class="cinema-video" autoplay muted loop playsinline preload="metadata" poster="assets/videos/iphone-poster.webp" aria-label="iPhone em destaque">
+            <source src="assets/videos/iphone-intro.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </section>
 
     <section class="cat-catalog-section" aria-label="Modelos de iPhone">
       <div class="section-container">
-        <div class="cat-toolbar">
-          <div class="cat-filter-pills" id="cat-condition-tabs" role="radiogroup" aria-label="Filtrar condição">
-            <button type="button" class="filter-chip is-active" data-condition="all" role="radio" aria-checked="true">Novos e Seminovos</button>
-            <button type="button" class="filter-chip" data-condition="Novo" role="radio" aria-checked="false">Modelos Novos</button>
-            <button type="button" class="filter-chip" data-condition="Seminovo" role="radio" aria-checked="false">Seminovos</button>
-          </div>
-
-          <input id="cat-search" type="search" class="sidebar-search cat-search-input" placeholder="Buscar modelo iPhone..." autocomplete="off">
-        </div>
-
         <div class="cat-row-group" id="cat-row-novo">
           <div class="cat-row-head">
             <h2 class="sub-block-title">Modelos Novos</h2>
