@@ -24,11 +24,13 @@
   const heroWaEl = document.getElementById('hero-wa-btn');
   const footerWaEl = document.getElementById('footer-wa-link');
   const bentoVipEl = document.getElementById('bento-vip-link');
+  const mobileWaNavEl = document.getElementById('mobile-wa-nav');
 
   if (headerWaEl) headerWaEl.href = catalog.buildGeneralWhatsAppUrl();
   if (heroWaEl) heroWaEl.href = catalog.buildGeneralWhatsAppUrl('iPhone 18 Pro max');
   if (footerWaEl) footerWaEl.href = catalog.buildGeneralWhatsAppUrl('Atendimento Acanto Tech');
-  if (bentoVipEl) bentoVipEl.href = catalog.buildGeneralWhatsAppUrl('Configuração especial');
+  if (bentoVipEl) bentoVipEl.href = catalog.buildGeneralWhatsAppUrl('Atendimento personalizado');
+  if (mobileWaNavEl) mobileWaNavEl.href = catalog.buildGeneralWhatsAppUrl();
 
   document.querySelectorAll('[data-wa-product]').forEach(function (el) {
     const pid = el.getAttribute('data-wa-product');
@@ -162,6 +164,7 @@
   const zoomEls = Array.prototype.slice.call(document.querySelectorAll('.js-scroll-zoom'));
   const fanSectionEl = document.getElementById('showcase-fan');
   const headerLinks = Array.prototype.slice.call(document.querySelectorAll('.header-pill .pill-link'));
+  const mobNavLinks = Array.prototype.slice.call(document.querySelectorAll('#mobile-bottom-nav .mob-nav-link[href^="#"]'));
   const sectionIds = ['#inicio', '#destaques', '#categorias', '#vitrine'];
 
   let pointerX = 0;
@@ -229,7 +232,7 @@
       }
     }
 
-    // D. Active Pill Highlight in Floating Header
+    // D. Active Pill Highlight in Floating Header & Mobile Bottom Nav
     let activeHref = '#inicio';
     sectionIds.forEach(function (id) {
       const sec = document.querySelector(id);
@@ -239,6 +242,11 @@
     });
     headerLinks.forEach(function (lnk) {
       lnk.classList.toggle('is-active', lnk.getAttribute('href') === activeHref);
+    });
+    mobNavLinks.forEach(function (lnk) {
+      const targetHref = lnk.getAttribute('href');
+      const match = targetHref === activeHref || (activeHref === '#destaques' && targetHref === '#inicio');
+      lnk.classList.toggle('is-active', match);
     });
   }
 
@@ -270,20 +278,21 @@
     revealEls.forEach(function (el) { revObs.observe(el); });
   }
 
-  // Video Autoplay & Visibility Manager (ensures muted + playsInline on iOS & mobile Chrome)
+  // Smart Video Preload, Vivid Frame Seek & Visibility Playback Manager
   const videos = document.querySelectorAll('.cinema-video');
   videos.forEach(function (v) {
     v.muted = true;
     v.playsInline = true;
     v.loop = true;
-    if (v.getAttribute('poster') && v.getAttribute('poster').indexOf('watch-titanium') !== -1) {
+    const poster = v.getAttribute('poster') || '';
+    if (poster.indexOf('watch-titanium') !== -1 || poster.indexOf('airpods') !== -1) {
       v.addEventListener('loadedmetadata', function () {
-        if (v.currentTime < 1.0 && v.duration > 3.0) {
-          v.currentTime = 2.0;
+        const targetSec = poster.indexOf('watch-titanium') !== -1 ? 2.0 : 1.8;
+        if (v.currentTime < 1.0 && v.duration > targetSec + 0.5) {
+          v.currentTime = targetSec;
         }
       }, { once: true });
     }
-    v.play().catch(function () {});
   });
 
   if (typeof IntersectionObserver !== 'undefined') {
@@ -291,13 +300,19 @@
       entries.forEach(function (entry) {
         const vid = entry.target;
         if (entry.isIntersecting) {
+          if (vid.preload !== 'auto') vid.preload = 'auto';
           vid.play().catch(function () {});
         } else {
           vid.pause();
         }
       });
-    }, { threshold: 0.05 });
+    }, { threshold: 0.01, rootMargin: '260px 0px' });
     videos.forEach(function (v) { vidObs.observe(v); });
+  } else {
+    videos.forEach(function (v) {
+      v.preload = 'auto';
+      v.play().catch(function () {});
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -559,6 +574,10 @@
         activeCondition = 'all';
         syncSidebarRadios();
         renderVitrine();
+        const activeCatPill = catTabsEl && catTabsEl.querySelector('.radio-row[data-category="' + cat + '"]');
+        if (activeCatPill && window.innerWidth <= 1080) {
+          activeCatPill.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
+        }
       }
       if (vitrineEl) {
         vitrineEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -570,6 +589,7 @@
   // 6. Product Modal & Configurator + Deep Linking
   // ---------------------------------------------------------------------------
   const modalEl = document.getElementById('product-modal');
+  const modalSpecsAccEl = document.getElementById('modal-specs-accordion');
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const modalImgEl = document.getElementById('modal-image');
   const modalSpecsListEl = document.getElementById('modal-specs-list');
@@ -610,6 +630,14 @@
     modalMetaEl.textContent = product.brand + ' · ' + product.categoryLabel + ' · ' + product.condition;
     modalTitleEl.textContent = product.name;
     modalDescEl.textContent = product.description || '';
+
+    if (modalSpecsAccEl) {
+      if (window.innerWidth <= 768) {
+        modalSpecsAccEl.removeAttribute('open');
+      } else {
+        modalSpecsAccEl.setAttribute('open', '');
+      }
+    }
 
     if (modalSpecsListEl) {
       modalSpecsListEl.innerHTML = '';

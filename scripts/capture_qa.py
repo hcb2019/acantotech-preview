@@ -123,6 +123,9 @@ def run_qa() -> None:
 
         mpage.goto(f"{BASE_URL}/", wait_until="networkidle", timeout=30000)
         mpage.wait_for_timeout(1200)
+        hero_btn_bottom = mpage.evaluate("() => Math.round(document.getElementById('hero-wa-btn').getBoundingClientRect().bottom)")
+        print(f"MOB_HERO_WA_BOTTOM={hero_btn_bottom}px (<= 844 above fold required)")
+        assert hero_btn_bottom <= 844, f"Hero CTA below fold on mobile: {hero_btn_bottom}"
         mpage.screenshot(path=str(OUT_DIR / "mob_hero.png"))
         print("CAPTURED mob_hero.png")
 
@@ -130,6 +133,11 @@ def run_qa() -> None:
         mpage.wait_for_timeout(1000)
         mpage.screenshot(path=str(OUT_DIR / "mob_airpods.png"))
         print("CAPTURED mob_airpods.png")
+
+        mpage.locator("#showcase-fan").scroll_into_view_if_needed()
+        mpage.wait_for_timeout(700)
+        mpage.screenshot(path=str(OUT_DIR / "mob_fan.png"))
+        print("CAPTURED mob_fan.png")
 
         mpage.locator("#categorias").scroll_into_view_if_needed()
         mpage.wait_for_timeout(700)
@@ -140,6 +148,23 @@ def run_qa() -> None:
         mpage.wait_for_timeout(800)
         mpage.screenshot(path=str(OUT_DIR / "mob_vitrine.png"))
         print("CAPTURED mob_vitrine.png")
+
+        mpage.locator("#card-iphone-18-pro-max .btn-secondary").scroll_into_view_if_needed()
+        mpage.wait_for_timeout(250)
+        mpage.locator("#card-iphone-18-pro-max .btn-secondary").click()
+        mpage.wait_for_selector("#product-modal[open]", timeout=5000)
+        mpage.wait_for_timeout(350)
+        mpage.screenshot(path=str(OUT_DIR / "mob_modal.png"))
+        print("CAPTURED mob_modal.png")
+        mpage.locator("#modal-close-btn").click()
+        mpage.wait_for_timeout(200)
+
+        mpage.locator("#duvidas").scroll_into_view_if_needed()
+        mpage.wait_for_timeout(500)
+        mpage.locator("#duvidas .faq-item summary").first.click()
+        mpage.wait_for_timeout(300)
+        mpage.screenshot(path=str(OUT_DIR / "mob_faq.png"))
+        print("CAPTURED mob_faq.png")
 
         mob_overflow = mpage.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
         print(f"MOB_OVERFLOW={mob_overflow} CONSOLE_ERRORS={console_errors}")

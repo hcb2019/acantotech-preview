@@ -919,6 +919,16 @@ input {
   border-top: 1px solid var(--line-dark);
 }
 
+.mobile-swipe-hint {
+  display: none;
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
 .fan-specs-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1443,6 +1453,72 @@ input {
   color: var(--sand);
 }
 
+/* ==========================================================================
+   6B. COMPACT FAQ ACCORDION & STICKY MOBILE BOTTOM NAV
+   ========================================================================== */
+.faq-section {
+  padding: clamp(56px, 7vw, 96px) 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 920px;
+}
+
+.faq-item {
+  border-radius: 16px;
+  background-color: var(--surface-1);
+  border: 1px solid var(--line-dark);
+  padding: 18px 22px;
+  transition: border-color 180ms var(--ease-out);
+}
+
+.faq-item[open] {
+  border-color: var(--gold-soft);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ivory);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+  transition: transform 200ms var(--ease-out);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-item p {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--sand);
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
 .site-footer {
   padding: 56px 0 40px;
   background-color: var(--surface-1);
@@ -1546,6 +1622,15 @@ input {
   padding: clamp(20px, 3vw, 32px);
 }
 
+.modal-drag-handle {
+  display: none;
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(242, 242, 242, 0.25);
+  margin: 0 auto 12px;
+}
+
 .modal-close {
   position: sticky;
   top: 0;
@@ -1595,11 +1680,39 @@ input {
   object-fit: contain;
 }
 
-.modal-specs-block {
-  padding: 16px;
+.modal-specs-accordion {
   border-radius: 12px;
   background-color: var(--surface-2);
   border: 1px solid var(--line-dark);
+  padding: 14px 16px;
+}
+
+.modal-specs-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.modal-specs-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--gold);
+  transition: transform 200ms var(--ease-out);
+}
+
+.modal-specs-accordion[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+.modal-specs-block {
+  padding-top: 8px;
 }
 
 .modal-specs-list {
@@ -1712,6 +1825,10 @@ input {
   word-break: break-word;
 }
 
+.modal-sticky-footer {
+  margin-top: 4px;
+}
+
 .modal-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1741,20 +1858,58 @@ input {
    ========================================================================== */
 @media (max-width: 1080px) {
   .vitrine-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .vitrine-sidebar,
+  .vitrine-main,
+  .sidebar-group,
+  .product-card {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .vitrine-sidebar {
     position: static;
+    padding: 14px;
+    gap: 10px;
+    background-color: var(--surface-1);
+  }
+
+  .sidebar-group {
+    gap: 6px;
   }
 
   .radio-filter-list {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+
+  .radio-filter-list::-webkit-scrollbar {
+    display: none;
   }
 
   .radio-row {
     width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-dark);
+    font-size: 0.82rem;
+  }
+
+  .radio-dot {
+    display: none;
+  }
+
+  .btn-clear-filters {
+    display: none;
   }
 
   .product-grid {
@@ -1763,29 +1918,106 @@ input {
 }
 
 @media (max-width: 960px) {
+  .site-header {
+    background-color: rgba(11, 11, 11, 0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(242, 242, 242, 0.08);
+    padding: 10px 16px;
+  }
+
+  .brand-lockup {
+    background-color: transparent;
+    backdrop-filter: none;
+    border: none;
+    padding: 2px 0;
+  }
+
   .header-pill {
     display: none;
   }
 
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 65;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background-color: rgba(11, 11, 11, 0.92);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(242, 242, 242, 0.11);
+  }
+
+  .mob-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 46px;
+    padding: 4px 6px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+  }
+
+  .mob-nav-link.is-active {
+    color: var(--gold);
+    background-color: rgba(201, 167, 94, 0.1);
+  }
+
+  .mob-nav-link--wa {
+    background-color: var(--noble-green);
+    border: 1px solid var(--gold-soft);
+    color: var(--ivory);
+  }
+
+  .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
   .hero-headline-backdrop {
-    margin-bottom: -36px;
+    margin-bottom: -24px;
   }
 
   .hero-bottom-bar {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hero-lead-box {
+    order: -1;
+    align-items: stretch;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .hero-lead-copy {
+    margin: 0 auto;
+    font-size: 0.9rem;
+  }
+
+  .hero-lead-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-lead-actions .btn-emerald-pill,
+  .hero-lead-actions .btn-outline-pill {
+    justify-content: center;
+    min-height: 46px;
+    width: 100%;
   }
 
   .hero-features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero-lead-box {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .hero-lead-actions {
-    justify-content: flex-start;
   }
 
   .cinema-overlay-grid,
@@ -1804,7 +2036,7 @@ input {
   .bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto;
-    grid-auto-rows: 248px;
+    grid-auto-rows: 230px;
   }
 
   .bento-card--iphone {
@@ -1813,7 +2045,7 @@ input {
   }
 
   .bento-card--iphone .bento-media {
-    height: 150px;
+    height: 138px;
   }
 
   .bento-card--vip {
@@ -1827,21 +2059,84 @@ input {
   }
 }
 
-@media (max-width: 640px) {
-  .site-header {
-    padding: 12px 16px;
+@media (max-width: 768px) {
+  .product-modal {
+    margin: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
   }
 
+  .modal-shell {
+    padding: 12px 18px 0;
+  }
+
+  .modal-drag-handle {
+    display: block;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .modal-media {
+    aspect-ratio: auto;
+    height: 205px;
+    padding: 12px;
+  }
+
+  .modal-sticky-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 -18px;
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+    background-color: var(--surface-1);
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .btn-whatsapp--modal {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
   .brand-logo-img {
     height: 28px;
   }
 
+  .header-wa-cta {
+    padding: 5px 5px 5px 12px;
+    font-size: 0.78rem;
+    gap: 8px;
+  }
+
   .hero-section {
-    padding-top: 84px;
+    min-height: auto;
+    padding: 68px 16px 24px;
+  }
+
+  .hero-inner {
+    gap: 12px;
   }
 
   .hero-headline-backdrop {
-    margin-bottom: -14px;
+    margin-bottom: -10px;
   }
 
   .hero-word-outline,
@@ -1850,56 +2145,99 @@ input {
   }
 
   .hero-word-outline {
-    font-size: clamp(1.3rem, 6.2vw, 1.85rem);
+    font-size: clamp(1.3rem, 6.2vw, 1.8rem);
   }
 
   .hero-word-solid {
-    font-size: clamp(1.2rem, 5.6vw, 1.7rem);
+    font-size: clamp(1.18rem, 5.4vw, 1.6rem);
   }
 
   .display-title {
-    font-size: clamp(1.45rem, 6.4vw, 2.1rem);
+    font-size: clamp(1.42rem, 6.2vw, 2rem);
   }
 
   .display-sub {
-    font-size: clamp(1.25rem, 5.4vw, 1.75rem);
+    font-size: clamp(1.22rem, 5.2vw, 1.7rem);
   }
 
   .hero-ecosystem-stage {
-    height: 245px;
+    height: 205px;
     width: 100%;
   }
 
   .hero-plane--mac {
-    left: -2%;
+    left: -1%;
     bottom: 6%;
-    width: 45%;
+    width: 44%;
   }
 
   .hero-plane--watch {
     right: -1%;
     top: 4%;
-    width: 28%;
+    width: 27%;
   }
 
   .hero-plane--iphone {
-    width: 48%;
-    margin-left: -24%;
+    width: 46%;
+    margin-left: -23%;
   }
 
   .hero-plane--pods {
     right: 2%;
     bottom: 2%;
-    width: 25%;
+    width: 24%;
   }
 
-  .hero-features {
-    grid-template-columns: 1fr 1fr;
+  .hero-finish-bar {
+    padding: 6px 14px;
     gap: 10px;
   }
 
+  .hero-features {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 10px;
+    padding-bottom: 4px;
+  }
+
+  .hero-features::-webkit-scrollbar {
+    display: none;
+  }
+
   .hero-feature-tile {
-    padding: 12px;
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+    padding: 12px 14px;
+  }
+
+  .cinema-card--wide,
+  .cinema-overlay-grid,
+  .cinema-card--watch-main {
+    min-height: 380px;
+  }
+
+  .mobile-swipe-hint {
+    display: block;
+  }
+
+  .fan-stage {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 12px;
+    padding: 4px 0 18px;
+  }
+
+  .fan-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fan-item {
+    flex: 0 0 76%;
+    scroll-snap-align: center;
   }
 
   .watch-specs-tile {
@@ -1907,24 +2245,54 @@ input {
   }
 
   .watch-specs-media img {
-    max-width: 140px;
+    max-width: 130px;
     margin: 0 auto;
   }
 
-  .fan-stage,
-  .bento-grid,
-  .product-grid,
-  .modal-grid {
-    grid-template-columns: 1fr;
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 12px;
   }
 
-  .bento-grid {
-    grid-auto-rows: auto;
+  .bento-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .bento-card--brand {
+    display: none;
   }
 
   .bento-media,
   .bento-card--iphone .bento-media {
-    height: 148px;
+    height: 112px;
+  }
+
+  .bento-label {
+    font-size: 0.9rem;
+  }
+
+  .sidebar-heading {
+    display: none;
+  }
+
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-card {
+    scroll-margin-bottom: 92px;
+  }
+
+  .swatch-btn {
+    width: 22px;
+    height: 22px;
+  }
+
+  .btn-whatsapp,
+  .btn-secondary {
+    min-height: 44px;
   }
 }
 
