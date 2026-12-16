@@ -108,10 +108,10 @@ PAGE_META = {
     },
     "watch.html": {
         "canonical": f"{BASE_URL}/watch.html",
-        "title": "Comprar Apple Watch Series 11 e SE 3 no Rio | Acanto Tech",
+        "title": "Comprar Apple Watch Series 12, 11, Ultra 4 e SE 3 no Rio | Acanto Tech",
         "description": (
-            "Apple Watch Series 11 e Apple Watch SE 3 novos em varias cores e tamanhos "
-            "no Rio de Janeiro com nota fiscal, garantia e atendimento no WhatsApp."
+            "Apple Watch Ultra 4, Ultra 3, Series 12, Series 11 e SE 3 novos em aluminio, "
+            "titanio e ceramica no Rio de Janeiro com nota fiscal e garantia oficial."
         ),
         "type": "website",
         "breadcrumb_name": "Apple Watch",
@@ -245,16 +245,16 @@ CATEGORY_FAQS = {
         "heading": "Dúvidas sobre Apple Watch no Rio de Janeiro",
         "items": [
             (
-                "Qual a diferença entre Apple Watch Series 11 e Apple Watch SE 3?",
-                "O Apple Watch Series 11 traz tela maior (42mm ou 46mm), acabamento em alumínio e recursos avançados de saúde e treino, enquanto o Apple Watch SE 3 (40mm ou 44mm) entrega o essencial para notificações, treinos e segurança com ótimo custo-benefício."
+                "Quais modelos de Apple Watch estão disponíveis na Acanto Tech?",
+                "Oferecemos toda a linha atual de Apple Watch no Rio de Janeiro: Apple Watch Ultra 4, Apple Watch Series 12, Apple Watch Ultra 3, Apple Watch Series 11 e Apple Watch SE 3, todos novos com nota fiscal."
             ),
             (
-                "Os relógios são novos e funcionam com qualquer iPhone?",
-                "Sim. Ambos os modelos são novos com nota fiscal e garantia oficial de 1 ano, e funcionam integrados ao iPhone para chamadas, pagamentos por aproximação, treinos e saúde."
+                "Qual a diferença entre Apple Watch Series 11, Series 12 e Ultra?",
+                "O Series 11 (42 mm ou 46 mm) reúne sensores avançados de saúde em alumínio ou titânio; o Series 12 amplia as opções de materiais com alumínio, titânio e cerâmica; já o Ultra 3 e o Ultra 4 (49 mm) trazem caixa de titânio aeroespacial para esportes extremos e mergulho até 100 metros."
             ),
             (
-                "Quais tamanhos de caixa posso escolher no Apple Watch?",
-                "O Apple Watch Series 11 está disponível em 42mm e 46mm (cores Preto e Dourado), e o Apple Watch SE 3 em 40mm e 44mm (cores Preto e Branco)."
+                "Quais cores existem no Apple Watch Series 11 e no Series 12?",
+                "O Apple Watch Series 11 possui Preto Brilhante, Cinza-espacial, Prateado e Ouro rosa em alumínio, além de Titânio Natural, Dourado e Ardósia. O Series 12 conta com Bronze-escuro, Dourado-claro, Preto e Cinza-espacial em alumínio, Titânio Ouro-brilhante e Natural, e Cerâmica Branco-pérola e Azul-noite."
             ),
             (
                 "Posso pagar no Pix ou cartão e receber no mesmo dia no Rio?",
@@ -376,7 +376,7 @@ def build_llms_files(products: list[dict]) -> None:
 - [iPad Air 11'' M4 ({BASE_URL}/ipads.html)]({BASE_URL}/ipads.html): iPad Air 11'' com chip Apple M4 em 4 cores, opções Wi-fi e Wi-fi + Celular até 1TB.
 - [MacBooks Air M5 e Neo ({BASE_URL}/macbooks.html)]({BASE_URL}/macbooks.html): MacBook Air 13'' com chip M5 e MacBook Neo 13'' com chip A18 Pro.
 - [AirPods 4, Pro 3 e Max 2 ({BASE_URL}/airpods.html)]({BASE_URL}/airpods.html): Linha de áudio Apple original nova com nota fiscal.
-- [Apple Watch Series 11 e SE 3 ({BASE_URL}/watch.html)]({BASE_URL}/watch.html): Relógios Apple em diversas caixas e cores no Rio de Janeiro.
+- [Apple Watch Series 12, 11, Ultra 4, 3 e SE 3 ({BASE_URL}/watch.html)]({BASE_URL}/watch.html): Todos os 5 modelos de Apple Watch novos em alumínio, titânio e cerâmica no Rio de Janeiro.
 
 ## Catálogo Completo para Consulta
 - [Catálogo Completo e Base de Perguntas e Respostas ({BASE_URL}/llms-full.txt)]({BASE_URL}/llms-full.txt)

@@ -19,7 +19,7 @@
 - [iPad Air 11'' M4 (https://hcb2019.github.io/acantotech-preview/ipads.html)](https://hcb2019.github.io/acantotech-preview/ipads.html): iPad Air 11'' com chip Apple M4 em 4 cores, opções Wi-fi e Wi-fi + Celular até 1TB.
 - [MacBooks Air M5 e Neo (https://hcb2019.github.io/acantotech-preview/macbooks.html)](https://hcb2019.github.io/acantotech-preview/macbooks.html): MacBook Air 13'' com chip M5 e MacBook Neo 13'' com chip A18 Pro.
 - [AirPods 4, Pro 3 e Max 2 (https://hcb2019.github.io/acantotech-preview/airpods.html)](https://hcb2019.github.io/acantotech-preview/airpods.html): Linha de áudio Apple original nova com nota fiscal.
-- [Apple Watch Series 11 e SE 3 (https://hcb2019.github.io/acantotech-preview/watch.html)](https://hcb2019.github.io/acantotech-preview/watch.html): Relógios Apple em diversas caixas e cores no Rio de Janeiro.
+- [Apple Watch Series 12, 11, Ultra 4, 3 e SE 3 (https://hcb2019.github.io/acantotech-preview/watch.html)](https://hcb2019.github.io/acantotech-preview/watch.html): Todos os 5 modelos de Apple Watch novos em alumínio, titânio e cerâmica no Rio de Janeiro.
 
 ## Catálogo Completo para Consulta
 - [Catálogo Completo e Base de Perguntas e Respostas (https://hcb2019.github.io/acantotech-preview/llms-full.txt)](https://hcb2019.github.io/acantotech-preview/llms-full.txt)

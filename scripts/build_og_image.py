@@ -66,7 +66,7 @@ def build_og() -> None:
     # Multi-product showcase right half
     paste_fit(bg, ROOT / "assets" / "products" / "macbook-air-13-1.webp", (825, 310), 340, 250)
     paste_fit(bg, ROOT / "assets" / "products" / "ipad-air-11-m4-2.webp", (1045, 245), 220, 260)
-    paste_fit(bg, ROOT / "assets" / "products" / "apple-watch-series-11-1.webp", (705, 425), 185, 190)
+    paste_fit(bg, ROOT / "assets" / "products" / "apple-watch-series-12-1.webp", (705, 425), 185, 190)
     paste_fit(bg, ROOT / "assets" / "products" / "iphone-18-pro-max-1.webp", (910, 355), 240, 330)
     paste_fit(bg, ROOT / "assets" / "products" / "airpods-pro-3-1.webp", (1055, 445), 170, 175)
 

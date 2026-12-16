@@ -503,7 +503,7 @@
       }
     ],
     "shortSummary": "Entrada da linha 17 nova com chip atual, Apple Intelligence e 256 GB iniciais.",
-    "description": "Combina desempenho veloz de nova geração, tela OLED nítida de 6,1 polegadas e armazenamento generoso desde a configuração inicial. Novo novo com garantia oficial e nota fiscal.",
+    "description": "Combina desempenho veloz de nova geração, tela OLED nítida de 6,1 polegadas e armazenamento generoso desde a configuração inicial. Novo com garantia oficial e nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-17e"
   },
   {
@@ -881,7 +881,7 @@
       }
     ],
     "shortSummary": "Headphone em alumínio anodizado, Cancelamento Ativo de Ruído e porta USB-C.",
-    "description": "Driver dinâmico projetado pela Apple para fidelidade de estúdio, arco em malha respirável, almofadas viscoelásticas e áudio sem perdas via USB-C. Novo novo em quatro cores.",
+    "description": "Driver dinâmico projetado pela Apple para fidelidade de estúdio, arco em malha respirável, almofadas viscoelásticas e áudio sem perdas via USB-C. Novo em quatro cores.",
     "prototypeUrl": "https://acantotech.com/produtos/airpods-max-2"
   },
   {
@@ -969,7 +969,7 @@
       }
     ],
     "shortSummary": "Design aberto anatômico, chip H2 e estojo compacto USB-C.",
-    "description": "Conforto o dia inteiro sem ponteiras de silicone, pareamento imediato com todo o ecossistema Apple e clareza vocal aprimorada em chamadas. Produto novo novo com nota fiscal.",
+    "description": "Conforto o dia inteiro sem ponteiras de silicone, pareamento imediato com todo o ecossistema Apple e clareza vocal aprimorada em chamadas. Produto novo com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/airpods-4"
   },
   {
@@ -1165,30 +1165,129 @@
     "prototypeUrl": "https://acantotech.com/produtos/macbook-neo-13"
   },
   {
-    "id": "apple-watch-series-11",
-    "name": "Apple Watch Series 11",
+    "id": "apple-watch-ultra-4",
+    "name": "Apple Watch Ultra 4",
     "brand": "Apple",
     "category": "watch",
     "categoryLabel": "Watch",
     "condition": "Novo",
-    "image": "assets/products/apple-watch-series-11-1.webp",
+    "image": "assets/products/apple-watch-ultra-4-1.webp",
     "colors": [
       {
-        "name": "Preto",
-        "hex": "#2a2a2f",
-        "image": "assets/products/apple-watch-series-11-1.webp",
+        "name": "Titânio Natural",
+        "hex": "#ccc4bc",
+        "image": "assets/products/apple-watch-ultra-4-1.webp",
         "soldOut": false
       },
       {
-        "name": "Rosa",
-        "hex": "#f3c1cf",
-        "image": "assets/products/apple-watch-series-11-2.webp",
+        "name": "Titânio Preto",
+        "hex": "#1c1c1e",
+        "image": "assets/products/apple-watch-ultra-4-2.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [
+      {
+        "label": "Tamanho",
+        "values": [
+          {
+            "label": "49 mm",
+            "soldOut": false
+          }
+        ]
+      },
+      {
+        "label": "Conectividade",
+        "values": [
+          {
+            "label": "GPS + Cellular",
+            "soldOut": false
+          }
+        ]
+      }
+    ],
+    "cardHighlights": [
+      "Caixa 49 mm Titânio",
+      "GPS + Cellular",
+      "Titânio Natural ou Preto"
+    ],
+    "specs": [
+      {
+        "label": "Caixa",
+        "value": "49 mm em titânio aeroespacial"
+      },
+      {
+        "label": "Conectividade",
+        "value": "GPS dupla frequência + Cellular"
+      },
+      {
+        "label": "Resistência",
+        "value": "100 m para mergulho recreativo e esportes"
+      },
+      {
+        "label": "Procedência",
+        "value": "Novo com garantia oficial e nota fiscal"
+      }
+    ],
+    "shortSummary": "Caixa de 49 mm em titânio aeroespacial com GPS de precisão e resistência extrema.",
+    "description": "O Apple Watch mais robusto e avançado para esportes, aventura e uso diário intenso. Caixa de 49 mm em titânio nas cores Natural ou Preto, com nota fiscal e garantia oficial.",
+    "prototypeUrl": "https://acantotech.com/produtos/apple-watch-ultra-4"
+  },
+  {
+    "id": "apple-watch-series-12",
+    "name": "Apple Watch Series 12",
+    "brand": "Apple",
+    "category": "watch",
+    "categoryLabel": "Watch",
+    "condition": "Novo",
+    "image": "assets/products/apple-watch-series-12-1.webp",
+    "colors": [
+      {
+        "name": "Alumínio Bronze-escuro",
+        "hex": "#4b372a",
+        "image": "assets/products/apple-watch-series-12-1.webp",
         "soldOut": false
       },
       {
-        "name": "Prata",
-        "hex": "#dcdce1",
-        "image": "assets/products/apple-watch-series-11-3.webp",
+        "name": "Alumínio Dourado-claro",
+        "hex": "#e3d2ba",
+        "image": "assets/products/apple-watch-series-12-2.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Alumínio Preto",
+        "hex": "#24211f",
+        "image": "assets/products/apple-watch-series-12-3.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Alumínio Cinza-espacial",
+        "hex": "#b6b3b2",
+        "image": "assets/products/apple-watch-series-12-4.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Titânio Ouro-brilhante",
+        "hex": "#f2e1b6",
+        "image": "assets/products/apple-watch-series-12-5.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Titânio Natural",
+        "hex": "#ded8d1",
+        "image": "assets/products/apple-watch-series-12-6.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Cerâmica Branco-pérola",
+        "hex": "#f0eae4",
+        "image": "assets/products/apple-watch-series-12-7.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Cerâmica Azul-noite",
+        "hex": "#2a3040",
+        "image": "assets/products/apple-watch-series-12-8.webp",
         "soldOut": false
       }
     ],
@@ -1208,14 +1307,177 @@
       }
     ],
     "cardHighlights": [
-      "Tamanhos 42 mm e 46 mm",
-      "Tela OLED sempre ativa",
-      "Preto, Rosa ou Prata"
+      "42 mm ou 46 mm",
+      "Alumínio, Titânio e Cerâmica",
+      "8 acabamentos oficiais"
     ],
     "specs": [
       {
         "label": "Caixas",
-        "value": "42 mm ou 46 mm em alumínio"
+        "value": "42 mm ou 46 mm (Alumínio, Titânio ou Cerâmica)"
+      },
+      {
+        "label": "Tela",
+        "value": "OLED sempre ativa de borda a borda"
+      },
+      {
+        "label": "Saúde",
+        "value": "ECG, Batimentos, Sono e Temperatura"
+      },
+      {
+        "label": "Procedência",
+        "value": "Novo com garantia oficial e nota fiscal"
+      }
+    ],
+    "shortSummary": "Nova geração em alumínio, titânio e cerâmica com 8 cores e caixas de 42 ou 46 mm.",
+    "description": "Design refinado em alumínio, titânio polido ou cerâmica com recursos avançados de saúde, treino e notificações o dia todo. Aparelho novo com nota fiscal e garantia oficial.",
+    "prototypeUrl": "https://acantotech.com/produtos/apple-watch-series-12"
+  },
+  {
+    "id": "apple-watch-ultra-3",
+    "name": "Apple Watch Ultra 3",
+    "brand": "Apple",
+    "category": "watch",
+    "categoryLabel": "Watch",
+    "condition": "Novo",
+    "image": "assets/products/apple-watch-ultra-3-1.webp",
+    "colors": [
+      {
+        "name": "Titânio Natural",
+        "hex": "#ccc4bc",
+        "image": "assets/products/apple-watch-ultra-3-1.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Titânio Preto",
+        "hex": "#1c1c1e",
+        "image": "assets/products/apple-watch-ultra-3-2.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [
+      {
+        "label": "Tamanho",
+        "values": [
+          {
+            "label": "49 mm",
+            "soldOut": false
+          }
+        ]
+      },
+      {
+        "label": "Conectividade",
+        "values": [
+          {
+            "label": "GPS + Cellular",
+            "soldOut": false
+          }
+        ]
+      }
+    ],
+    "cardHighlights": [
+      "Caixa 49 mm Titânio",
+      "GPS + Cellular",
+      "Titânio Natural ou Preto"
+    ],
+    "specs": [
+      {
+        "label": "Caixa",
+        "value": "49 mm em titânio grau 5"
+      },
+      {
+        "label": "Conectividade",
+        "value": "GPS + Cellular integrado"
+      },
+      {
+        "label": "Resistência",
+        "value": "100 m para esportes aquáticos e trilha"
+      },
+      {
+        "label": "Procedência",
+        "value": "Novo com garantia oficial e nota fiscal"
+      }
+    ],
+    "shortSummary": "Caixa de 49 mm em titânio com bateria de longa duração para treinos e trilhas.",
+    "description": "Apple Watch Ultra 3 com caixa robusta de 49 mm em titânio Natural ou Preto, botão de Ação personalizável e sensores completos de aventura. Novo com nota fiscal.",
+    "prototypeUrl": "https://acantotech.com/produtos/apple-watch-ultra-3"
+  },
+  {
+    "id": "apple-watch-series-11",
+    "name": "Apple Watch Series 11",
+    "brand": "Apple",
+    "category": "watch",
+    "categoryLabel": "Watch",
+    "condition": "Novo",
+    "image": "assets/products/apple-watch-series-11-1.webp",
+    "colors": [
+      {
+        "name": "Alumínio Preto Brilhante",
+        "hex": "#1c1d20",
+        "image": "assets/products/apple-watch-series-11-1.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Alumínio Cinza-espacial",
+        "hex": "#727272",
+        "image": "assets/products/apple-watch-series-11-2.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Alumínio Prateado",
+        "hex": "#dcdce1",
+        "image": "assets/products/apple-watch-series-11-3.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Alumínio Ouro rosa",
+        "hex": "#f6d9cd",
+        "image": "assets/products/apple-watch-series-11-4.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Titânio Natural",
+        "hex": "#e3ddd7",
+        "image": "assets/products/apple-watch-series-11-5.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Titânio Dourado",
+        "hex": "#f4dec8",
+        "image": "assets/products/apple-watch-series-11-6.webp",
+        "soldOut": false
+      },
+      {
+        "name": "Titânio Ardósia",
+        "hex": "#47423d",
+        "image": "assets/products/apple-watch-series-11-7.webp",
+        "soldOut": false
+      }
+    ],
+    "options": [
+      {
+        "label": "Tamanho",
+        "values": [
+          {
+            "label": "42 mm",
+            "soldOut": false
+          },
+          {
+            "label": "46 mm",
+            "soldOut": false
+          }
+        ]
+      }
+    ],
+    "cardHighlights": [
+      "42 mm ou 46 mm",
+      "Tela OLED sempre ativa",
+      "Alumínio ou Titânio"
+    ],
+    "specs": [
+      {
+        "label": "Caixas",
+        "value": "42 mm ou 46 mm (Alumínio ou Titânio)"
       },
       {
         "label": "Saúde",
@@ -1227,11 +1489,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Novo com nota fiscal"
+        "value": "Novo com garantia oficial e nota fiscal"
       }
     ],
-    "shortSummary": "Caixas de 42 mm ou 46 mm, tela OLED sempre ativa e sensores completos de saúde.",
-    "description": "Monitoramento contínuo cardíaco, oxigenação, sono e treinos em caixa fina e resistente à água até 50 metros com carregamento rápido. Novo novo em 42 mm ou 46 mm.",
+    "shortSummary": "Caixas de 42 mm ou 46 mm em alumínio ou titânio com 7 cores oficiais.",
+    "description": "Monitoramento contínuo cardíaco, sono e treinos em caixa fina e resistente à água até 50 metros com carregamento rápido. Aparelho novo com nota fiscal e garantia oficial.",
     "prototypeUrl": "https://acantotech.com/produtos/apple-watch-series-11"
   },
   {
@@ -1244,25 +1506,43 @@
     "image": "assets/products/apple-watch-se-3-1.webp",
     "colors": [
       {
-        "name": "Estelar",
-        "hex": "#e6e1db",
+        "name": "Alumínio Estelar",
+        "hex": "#ded6d1",
         "image": "assets/products/apple-watch-se-3-1.webp",
         "soldOut": false
       },
       {
-        "name": "meia-noite",
-        "hex": "#414555",
+        "name": "Alumínio Meia-noite",
+        "hex": "#2a3542",
         "image": "assets/products/apple-watch-se-3-2.webp",
         "soldOut": false
       }
     ],
-    "options": [],
+    "options": [
+      {
+        "label": "Tamanho",
+        "values": [
+          {
+            "label": "40 mm",
+            "soldOut": false
+          },
+          {
+            "label": "44 mm",
+            "soldOut": false
+          }
+        ]
+      }
+    ],
     "cardHighlights": [
-      "Monitoramento de treinos",
+      "40 mm ou 44 mm",
       "Detecção de queda",
       "Estelar ou Meia-noite"
     ],
     "specs": [
+      {
+        "label": "Caixas",
+        "value": "40 mm ou 44 mm em alumínio"
+      },
       {
         "label": "Saúde e Treino",
         "value": "Batimentos, Sono e Anéis de Atividade"
@@ -1272,16 +1552,12 @@
         "value": "Detecção de Acidente e SOS"
       },
       {
-        "label": "Resistência",
-        "value": "50 m para natação"
-      },
-      {
         "label": "Procedência",
-        "value": "Novo com nota fiscal"
+        "value": "Novo com garantia oficial e nota fiscal"
       }
     ],
-    "shortSummary": "Monitoramento diário de treinos, notificações e segurança com ótimo equilíbrio.",
-    "description": "A porta de entrada ideal para o Apple Watch, reunindo detecção de queda e acidente, acompanhamento de anéis de atividade e integração fluida com o iPhone. Novo com nota fiscal.",
+    "shortSummary": "Monitoramento diário de treinos, notificações e segurança em 40 mm ou 44 mm.",
+    "description": "A porta de entrada ideal para o Apple Watch, reunindo detecção de queda e acidente, acompanhamento de treinos e integração fluida com o iPhone. Novo com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/apple-watch-se-3"
   },
   {

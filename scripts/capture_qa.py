@@ -289,7 +289,7 @@ def run_qa() -> None:
             "ipads.html": 1,
             "macbooks.html": 2,
             "airpods.html": 3,
-            "watch.html": 2,
+            "watch.html": 5,
         }
 
         # Category pages on Desktop
@@ -326,6 +326,20 @@ def run_qa() -> None:
                 page.screenshot(path=str(OUT_DIR / "desk_macbooks.png"))
             elif pg == "ipads.html":
                 page.screenshot(path=str(OUT_DIR / "desk_ipads.png"))
+            elif pg == "watch.html":
+                assert page.locator("#cat-carousel .product-card").count() == 5
+                # Click every swatch on Series 12 and Series 11 to verify all 21 watch cutouts load cleanly
+                for cid in ("card-apple-watch-series-12", "card-apple-watch-series-11"):
+                    sw_count = page.locator(f"#{cid} .swatch-btn").count()
+                    for idx in range(sw_count):
+                        page.locator(f"#{cid} .swatch-btn").nth(idx).click()
+                        page.wait_for_timeout(120)
+                        nat_w = page.evaluate(f"document.querySelector('#{cid} .product-media img').naturalWidth")
+                        assert nat_w > 100, f"Broken swatch {idx} on {cid}"
+                    page.locator(f"#{cid} .swatch-btn").first.click()
+                page.wait_for_timeout(200)
+                page.screenshot(path=str(OUT_DIR / "desk_watch_page.png"))
+                verify_smart_edge_arrows(page, "cat-carousel", "desk")
 
         # Modal check on ipads.html
         page.goto(f"{BASE_URL}/ipads.html", wait_until="networkidle", timeout=30000)

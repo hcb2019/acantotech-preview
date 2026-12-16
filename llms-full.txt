@@ -50,7 +50,7 @@ Este documento consolida todos os produtos Apple novos e seminovos oferecidos pe
 - Cores disponíveis: Branco, Preto, Rosa-pálido
 - Opções: Armazenamento: 256GB, 512GB
 - Especificações: Tela: 6,1" Super Retina XDR; Câmera: 48 MP Fusion com modo Retrato; Conexão: USB-C, 5G e Face ID; Armazenamento: 256 GB ou 512 GB; Procedência: Novo com nota fiscal
-- Resumo: Combina desempenho veloz de nova geração, tela OLED nítida de 6,1 polegadas e armazenamento generoso desde a configuração inicial. Novo novo com garantia oficial e nota fiscal.
+- Resumo: Combina desempenho veloz de nova geração, tela OLED nítida de 6,1 polegadas e armazenamento generoso desde a configuração inicial. Novo com garantia oficial e nota fiscal.
 
 ### iPhone 16 (Novo · Celulares)
 - Link direto: https://hcb2019.github.io/acantotech-preview/iphones.html#produto-iphone-16-4z4
@@ -90,7 +90,7 @@ Este documento consolida todos os produtos Apple novos e seminovos oferecidos pe
 - Cores disponíveis: Azul, Estelar, Laranja, Preto
 - Opções: Padrão de fábrica
 - Especificações: Acústica: Driver dinâmico Apple de alta fidelidade; Cancelamento: Cancelamento Ativo de Ruído + Modo Ambiente; Áudio: Áudio Espacial Personalizado com rastreamento; Bateria: Até 20 horas + conexão USB-C; Procedência: Novo com nota fiscal
-- Resumo: Driver dinâmico projetado pela Apple para fidelidade de estúdio, arco em malha respirável, almofadas viscoelásticas e áudio sem perdas via USB-C. Novo novo em quatro cores.
+- Resumo: Driver dinâmico projetado pela Apple para fidelidade de estúdio, arco em malha respirável, almofadas viscoelásticas e áudio sem perdas via USB-C. Novo em quatro cores.
 
 ### AirPods Pro 3 (Novo · AirPods)
 - Link direto: https://hcb2019.github.io/acantotech-preview/airpods.html#produto-airpods-pro-3
@@ -106,7 +106,7 @@ Este documento consolida todos os produtos Apple novos e seminovos oferecidos pe
 - Cores disponíveis: Branco
 - Opções: Padrão de fábrica
 - Especificações: Arquitetura: Fones abertos com contorno acústico; Chip: Apple H2 com Isolamento de Voz; Autonomia: Até 30 horas com o estojo USB-C; Procedência: Novo com nota fiscal
-- Resumo: Conforto o dia inteiro sem ponteiras de silicone, pareamento imediato com todo o ecossistema Apple e clareza vocal aprimorada em chamadas. Produto novo novo com nota fiscal.
+- Resumo: Conforto o dia inteiro sem ponteiras de silicone, pareamento imediato com todo o ecossistema Apple e clareza vocal aprimorada em chamadas. Produto novo com nota fiscal.
 
 ### MacBook Air 13'' (Novo · MacBook)
 - Link direto: https://hcb2019.github.io/acantotech-preview/macbooks.html#produto-macbook-air-13
@@ -124,21 +124,45 @@ Este documento consolida todos os produtos Apple novos e seminovos oferecidos pe
 - Especificações: Tela: 13" Liquid Retina de alta nitidez; Chip: Apple A18 Pro (CPU 6 núcleos / GPU 5 núcleos); Memória: 8 GB unificada; Armazenamento: 256 GB ou 512 GB SSD; Procedência: Novo com nota fiscal
 - Resumo: Proposta ultraportátil com inicialização instantânea, eficiência energética impressionante e acabamento em cores vibrantes para estudos, viagens e rotina profissional. Novo com nota fiscal.
 
+### Apple Watch Ultra 4 (Novo · Watch)
+- Link direto: https://hcb2019.github.io/acantotech-preview/watch.html#produto-apple-watch-ultra-4
+- WhatsApp: https://wa.me/5521991685763
+- Cores disponíveis: Titânio Natural, Titânio Preto
+- Opções: Tamanho: 49 mm | Conectividade: GPS + Cellular
+- Especificações: Caixa: 49 mm em titânio aeroespacial; Conectividade: GPS dupla frequência + Cellular; Resistência: 100 m para mergulho recreativo e esportes; Procedência: Novo com garantia oficial e nota fiscal
+- Resumo: O Apple Watch mais robusto e avançado para esportes, aventura e uso diário intenso. Caixa de 49 mm em titânio nas cores Natural ou Preto, com nota fiscal e garantia oficial.
+
+### Apple Watch Series 12 (Novo · Watch)
+- Link direto: https://hcb2019.github.io/acantotech-preview/watch.html#produto-apple-watch-series-12
+- WhatsApp: https://wa.me/5521991685763
+- Cores disponíveis: Alumínio Bronze-escuro, Alumínio Dourado-claro, Alumínio Preto, Alumínio Cinza-espacial, Titânio Ouro-brilhante, Titânio Natural, Cerâmica Branco-pérola, Cerâmica Azul-noite
+- Opções: Tamanho: 42 mm, 46 mm
+- Especificações: Caixas: 42 mm ou 46 mm (Alumínio, Titânio ou Cerâmica); Tela: OLED sempre ativa de borda a borda; Saúde: ECG, Batimentos, Sono e Temperatura; Procedência: Novo com garantia oficial e nota fiscal
+- Resumo: Design refinado em alumínio, titânio polido ou cerâmica com recursos avançados de saúde, treino e notificações o dia todo. Aparelho novo com nota fiscal e garantia oficial.
+
+### Apple Watch Ultra 3 (Novo · Watch)
+- Link direto: https://hcb2019.github.io/acantotech-preview/watch.html#produto-apple-watch-ultra-3
+- WhatsApp: https://wa.me/5521991685763
+- Cores disponíveis: Titânio Natural, Titânio Preto
+- Opções: Tamanho: 49 mm | Conectividade: GPS + Cellular
+- Especificações: Caixa: 49 mm em titânio grau 5; Conectividade: GPS + Cellular integrado; Resistência: 100 m para esportes aquáticos e trilha; Procedência: Novo com garantia oficial e nota fiscal
+- Resumo: Apple Watch Ultra 3 com caixa robusta de 49 mm em titânio Natural ou Preto, botão de Ação personalizável e sensores completos de aventura. Novo com nota fiscal.
+
 ### Apple Watch Series 11 (Novo · Watch)
 - Link direto: https://hcb2019.github.io/acantotech-preview/watch.html#produto-apple-watch-series-11
 - WhatsApp: https://wa.me/5521991685763
-- Cores disponíveis: Preto, Rosa, Prata
+- Cores disponíveis: Alumínio Preto Brilhante, Alumínio Cinza-espacial, Alumínio Prateado, Alumínio Ouro rosa, Titânio Natural, Titânio Dourado, Titânio Ardósia
 - Opções: Tamanho: 42 mm, 46 mm
-- Especificações: Caixas: 42 mm ou 46 mm em alumínio; Saúde: ECG, Batimentos, Sono e Temperatura; Resistência: 50 m à prova d'água + Poeira IP6X; Procedência: Novo com nota fiscal
-- Resumo: Monitoramento contínuo cardíaco, oxigenação, sono e treinos em caixa fina e resistente à água até 50 metros com carregamento rápido. Novo novo em 42 mm ou 46 mm.
+- Especificações: Caixas: 42 mm ou 46 mm (Alumínio ou Titânio); Saúde: ECG, Batimentos, Sono e Temperatura; Resistência: 50 m à prova d'água + Poeira IP6X; Procedência: Novo com garantia oficial e nota fiscal
+- Resumo: Monitoramento contínuo cardíaco, sono e treinos em caixa fina e resistente à água até 50 metros com carregamento rápido. Aparelho novo com nota fiscal e garantia oficial.
 
 ### Apple Watch SE 3 (Novo · Watch)
 - Link direto: https://hcb2019.github.io/acantotech-preview/watch.html#produto-apple-watch-se-3
 - WhatsApp: https://wa.me/5521991685763
-- Cores disponíveis: Estelar, meia-noite
-- Opções: Padrão de fábrica
-- Especificações: Saúde e Treino: Batimentos, Sono e Anéis de Atividade; Segurança: Detecção de Acidente e SOS; Resistência: 50 m para natação; Procedência: Novo com nota fiscal
-- Resumo: A porta de entrada ideal para o Apple Watch, reunindo detecção de queda e acidente, acompanhamento de anéis de atividade e integração fluida com o iPhone. Novo com nota fiscal.
+- Cores disponíveis: Alumínio Estelar, Alumínio Meia-noite
+- Opções: Tamanho: 40 mm, 44 mm
+- Especificações: Caixas: 40 mm ou 44 mm em alumínio; Saúde e Treino: Batimentos, Sono e Anéis de Atividade; Segurança: Detecção de Acidente e SOS; Procedência: Novo com garantia oficial e nota fiscal
+- Resumo: A porta de entrada ideal para o Apple Watch, reunindo detecção de queda e acidente, acompanhamento de treinos e integração fluida com o iPhone. Novo com nota fiscal.
 
 ### iPad Air 11'' M4 (Novo · iPads)
 - Link direto: https://hcb2019.github.io/acantotech-preview/ipads.html#produto-ipad-air-11-m4
@@ -232,14 +256,14 @@ Toque em Compre agora no modelo escolhido para falar direto no WhatsApp (21) 991
 
 ## Dúvidas sobre Apple Watch no Rio de Janeiro (watch.html)
 
-### Qual a diferença entre Apple Watch Series 11 e Apple Watch SE 3?
-O Apple Watch Series 11 traz tela maior (42mm ou 46mm), acabamento em alumínio e recursos avançados de saúde e treino, enquanto o Apple Watch SE 3 (40mm ou 44mm) entrega o essencial para notificações, treinos e segurança com ótimo custo-benefício.
+### Quais modelos de Apple Watch estão disponíveis na Acanto Tech?
+Oferecemos toda a linha atual de Apple Watch no Rio de Janeiro: Apple Watch Ultra 4, Apple Watch Series 12, Apple Watch Ultra 3, Apple Watch Series 11 e Apple Watch SE 3, todos novos com nota fiscal.
 
-### Os relógios são novos e funcionam com qualquer iPhone?
-Sim. Ambos os modelos são novos com nota fiscal e garantia oficial de 1 ano, e funcionam integrados ao iPhone para chamadas, pagamentos por aproximação, treinos e saúde.
+### Qual a diferença entre Apple Watch Series 11, Series 12 e Ultra?
+O Series 11 (42 mm ou 46 mm) reúne sensores avançados de saúde em alumínio ou titânio; o Series 12 amplia as opções de materiais com alumínio, titânio e cerâmica; já o Ultra 3 e o Ultra 4 (49 mm) trazem caixa de titânio aeroespacial para esportes extremos e mergulho até 100 metros.
 
-### Quais tamanhos de caixa posso escolher no Apple Watch?
-O Apple Watch Series 11 está disponível em 42mm e 46mm (cores Preto e Dourado), e o Apple Watch SE 3 em 40mm e 44mm (cores Preto e Branco).
+### Quais cores existem no Apple Watch Series 11 e no Series 12?
+O Apple Watch Series 11 possui Preto Brilhante, Cinza-espacial, Prateado e Ouro rosa em alumínio, além de Titânio Natural, Dourado e Ardósia. O Series 12 conta com Bronze-escuro, Dourado-claro, Preto e Cinza-espacial em alumínio, Titânio Ouro-brilhante e Natural, e Cerâmica Branco-pérola e Azul-noite.
 
 ### Posso pagar no Pix ou cartão e receber no mesmo dia no Rio?
 Sim. Atendemos todo o Rio de Janeiro pelo WhatsApp (21) 99168-5763 com entrega segura no mesmo dia ou retirada programada.
