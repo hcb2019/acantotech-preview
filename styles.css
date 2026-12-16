@@ -33,7 +33,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 0;
   background-color: var(--bg);
   color: var(--ivory);
   overflow-x: clip;
@@ -41,7 +41,7 @@ html {
 
 section[id],
 .product-card {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 20px;
 }
 
 body {
@@ -380,7 +380,19 @@ input {
   display: grid;
   place-items: center;
   will-change: transform;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-plane:hover .plane-img {
+  filter: brightness(1.08) drop-shadow(0 28px 46px rgba(201, 167, 94, 0.28));
+}
+
+.hero-plane:active .plane-img {
+  opacity: 0.88;
 }
 
 .plane-img {

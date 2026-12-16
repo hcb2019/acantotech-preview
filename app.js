@@ -40,14 +40,41 @@
     if (prod) el.href = catalog.buildWhatsAppUrl(prod);
   });
 
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+  function normalizePagePath(pathname) {
+    return (pathname || '/').replace(/\/index\.html$/i, '/');
+  }
+
+  function scrollToSectionTop(targetEl, instant) {
+    if (!targetEl) return;
+    const headerEl = document.getElementById('site-header');
+    const headerH = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 64;
+    const contentEl = targetEl.querySelector('.section-header-split, .display-title, .section-container') || targetEl;
+    const targetTop = Math.max(0, Math.round(window.scrollY + contentEl.getBoundingClientRect().top - headerH - 14));
+    window.scrollTo({
+      top: targetTop,
+      behavior: (instant || reducedMotion) ? 'auto' : 'smooth'
+    });
+  }
+
+  document.querySelectorAll('a[href*="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (ev) {
-      const targetId = anchor.getAttribute('href');
-      if (!targetId || targetId === '#' || targetId.indexOf('#produto-') === 0) return;
-      const targetEl = document.querySelector(targetId);
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref || rawHref === '#' || rawHref.indexOf('#produto-') !== -1) return;
+      let linkUrl;
+      try {
+        linkUrl = new URL(anchor.href, window.location.href);
+      } catch (e) {
+        return;
+      }
+      if (!linkUrl.hash || linkUrl.origin !== window.location.origin) return;
+      if (normalizePagePath(linkUrl.pathname) !== normalizePagePath(window.location.pathname)) return;
+      const targetEl = document.querySelector(linkUrl.hash);
       if (targetEl) {
         ev.preventDefault();
-        targetEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        scrollToSectionTop(targetEl, false);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', linkUrl.hash);
+        }
       }
     });
   });
@@ -710,14 +737,33 @@
 
   function checkDeepLinkHash() {
     const hash = window.location.hash || '';
+    if (!hash || hash === '#') return;
     if (hash.indexOf('#produto-') === 0) {
       const pid = hash.replace('#produto-', '').trim();
       const found = catalog.PRODUCTS.find(function (p) { return p.id === pid; });
       if (found) openProductModal(found.id);
+      return;
+    }
+    const sectionEl = document.querySelector(hash);
+    if (sectionEl) {
+      requestAnimationFrame(function () {
+        scrollToSectionTop(sectionEl, true);
+      });
     }
   }
 
   window.addEventListener('hashchange', checkDeepLinkHash);
+  window.addEventListener('load', function () {
+    const hash = window.location.hash || '';
+    if (hash && hash.indexOf('#produto-') !== 0) {
+      const sectionEl = document.querySelector(hash);
+      if (sectionEl) {
+        setTimeout(function () {
+          scrollToSectionTop(sectionEl, true);
+        }, 120);
+      }
+    }
+  });
 
   updateScrollChoreography();
   checkDeepLinkHash();

@@ -94,6 +94,54 @@ def verify_smart_edge_arrows(page, track_id: str, label: str) -> None:
     assert end_state["prevVisibleStyle"] == "visible"
 
 
+def verify_hero_links(page, label: str) -> None:
+    links = page.evaluate(
+        """() => Array.from(document.querySelectorAll('#hero-ecosystem-stage .hero-plane')).map(el => {
+            const r = el.getBoundingClientRect();
+            return {
+                tag: el.tagName,
+                href: el.getAttribute('href'),
+                pe: getComputedStyle(el).pointerEvents,
+                w: Math.round(r.width),
+                h: Math.round(r.height)
+            };
+        })"""
+    )
+    print(f"HERO_LINKS [{label}]=", links)
+    expected = ["macbooks.html", "ipads.html", "watch.html", "iphones.html", "airpods.html"]
+    assert [l["href"] for l in links] == expected
+    assert all(l["tag"] == "A" and l["pe"] == "auto" and l["w"] > 40 and l["h"] > 40 for l in links)
+
+
+def verify_anchor_alignment(page, click_selector: str, target_section: str, label: str, shot_name: str | None = None) -> None:
+    page.locator(click_selector).click()
+    page.wait_for_timeout(1650)
+    metrics = page.evaluate(
+        """(secSel) => {
+            const header = document.getElementById('site-header');
+            const heading = document.querySelector(secSel + ' .display-title');
+            const headerBottom = Math.round(header.getBoundingClientRect().bottom);
+            const headingTop = Math.round(heading.getBoundingClientRect().top);
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            return {
+                headerBottom,
+                headingTop,
+                gap: headingTop - headerBottom,
+                scrollY: Math.round(window.scrollY),
+                atBottomClamp: Math.round(window.scrollY) >= Math.round(maxScroll) - 4
+            };
+        }""",
+        target_section,
+    )
+    print(f"ANCHOR_ALIGN [{label} {click_selector}]=", metrics)
+    if not metrics["atBottomClamp"]:
+        assert metrics["headerBottom"] <= metrics["headingTop"] <= metrics["headerBottom"] + 40, (
+            f"Misaligned anchor {target_section} ({label}): {metrics}"
+        )
+    if shot_name:
+        page.screenshot(path=str(OUT_DIR / shot_name))
+
+
 def wait_and_check_videos(page, label: str) -> None:
     vids = page.evaluate(
         """async () => {
@@ -177,6 +225,11 @@ def run_qa() -> None:
         assert desk_metrics["hasShowcases"] is True
         page.screenshot(path=str(OUT_DIR / "desk_home_hero.png"))
 
+        verify_hero_links(page, "desk")
+        verify_anchor_alignment(page, 'a[href="#categorias"]', "#categorias", "desk", "desk_after_explore_cat.png")
+        page.evaluate("window.scrollTo({ top: 0, behavior: 'auto' })")
+        page.wait_for_timeout(300)
+
         wait_and_check_videos(page, "desk:index.html")
         page.locator("#showcase-iphone").scroll_into_view_if_needed()
         page.wait_for_timeout(600)
@@ -254,7 +307,11 @@ def run_qa() -> None:
         print("MOB_HERO_METRICS=", mob_metrics)
         assert mob_metrics["copyBottom"] <= mob_metrics["stageTop"]
         assert mob_metrics["waBottom"] <= 844
+        verify_hero_links(mpage, "mob")
         mpage.screenshot(path=str(OUT_DIR / "mob_home_hero.png"))
+
+        verify_anchor_alignment(mpage, 'a[href="#categorias"]', "#categorias", "mob", "mob_after_explore_cat.png")
+        verify_anchor_alignment(mpage, '#mobile-bottom-nav a[href="index.html#duvidas"]', "#duvidas", "mob")
 
         verify_smart_edge_arrows(mpage, "home-iphones", "mob")
         mpage.evaluate("document.getElementById('home-iphones').scrollLeft = 0")
@@ -277,6 +334,13 @@ def run_qa() -> None:
                 mpage.locator("#cat-row-novo").scroll_into_view_if_needed()
                 mpage.wait_for_timeout(300)
                 mpage.screenshot(path=str(OUT_DIR / "mob_iphones_scrolled.png"))
+
+        # Test clicking the iPhone product in the hero navigates cleanly to iphones.html
+        mpage.goto(f"{BASE_URL}/index.html", wait_until="networkidle", timeout=30000)
+        mpage.wait_for_timeout(500)
+        mpage.locator('#hero-ecosystem-stage .hero-plane--iphone').click()
+        mpage.wait_for_url("**/iphones.html", timeout=8000)
+        print("HERO_IPHONE_TAP_NAVIGATION_OK url=", mpage.url)
 
         print(f"ALL_QA_PASSED CONSOLE_ERRORS={console_errors}")
         assert not console_errors
