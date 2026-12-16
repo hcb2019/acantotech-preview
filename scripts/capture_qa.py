@@ -111,7 +111,7 @@ def run_qa() -> None:
         wa_href = page.locator("#modal-wa-btn").get_attribute("href") or ""
         decoded_wa = urllib.parse.unquote(wa_href)
         assert wa_href.startswith("https://wa.me/5521991685763?text="), f"Bad WA href: {wa_href}"
-        assert "iPhone 18 Pro max" in decoded_wa and "#produto-iphone-18-pro-max" in decoded_wa
+        assert "Quero comprar" in decoded_wa and "iPhone 18 Pro max" in decoded_wa and "#produto-iphone-18-pro-max" in decoded_wa
         print("MODAL_WA_VERIFIED_OK")
 
         ctx.close()

@@ -24,7 +24,7 @@
     "brand": "Apple",
     "category": "celulares",
     "categoryLabel": "Celulares",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/iphone-18-pro-max-1.webp",
     "colors": [
       {
@@ -99,11 +99,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado de fábrica com nota fiscal"
+        "value": "Novo com garantia oficial e nota fiscal"
       }
     ],
-    "shortSummary": "Topo de linha Apple lacrado com tela ProMotion 6,9\", chip A20 Pro e câmera tripla de 48 MP.",
-    "description": "O flagship definitivo da geração, em estrutura de titânio escovado, tela Super Retina XDR de 6,9 polegadas com ProMotion 120 Hz, chip A20 Pro e sistema de câmera tripla com teleobjetiva periscópica. Aparelho novo lacrado de fábrica com nota fiscal.",
+    "shortSummary": "Topo de linha Apple novo com tela ProMotion 6,9\", chip A20 Pro e câmera tripla de 48 MP.",
+    "description": "O flagship definitivo da geração, em estrutura de titânio escovado, tela Super Retina XDR de 6,9 polegadas com ProMotion 120 Hz, chip A20 Pro e sistema de câmera tripla com teleobjetiva periscópica. Aparelho novo com garantia oficial Apple e nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-18-pro-max"
   },
   {
@@ -112,7 +112,7 @@
     "brand": "Apple",
     "category": "celulares",
     "categoryLabel": "Celulares",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/iphone-18-pro-1.webp",
     "colors": [
       {
@@ -175,11 +175,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Potência Pro em formato ergonômico de 6,3\", titânio e sistema óptico avançado.",
-    "description": "Toda a arquitetura Pro de alto desempenho em corpo compacto de 6,3 polegadas, ideal para fotografia avançada, vídeo em Log e produtividade móvel intensa. Aparelho lacrado com garantia e nota fiscal.",
+    "description": "Toda a arquitetura Pro de alto desempenho em corpo compacto de 6,3 polegadas, ideal para fotografia avançada, vídeo em Log e produtividade móvel intensa. Aparelho novo com garantia e nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-18-pro"
   },
   {
@@ -188,7 +188,7 @@
     "brand": "Apple",
     "category": "celulares",
     "categoryLabel": "Celulares",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/iphone-17-pro-max-1.webp",
     "colors": [
       {
@@ -257,11 +257,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
-    "shortSummary": "Tela 6,9\" em titânio, chip A19 Pro e opções até 2 TB lacradas.",
-    "description": "Autonomia prolongada, tela ampla de 6,9 polegadas e gravação cinematográfica em 4K Dolby Vision para quem exige fôlego o dia todo. Produto novo lacrado com entrega em todo o Rio de Janeiro.",
+    "shortSummary": "Tela 6,9\" em titânio, chip A19 Pro e opções até 2 TB novas.",
+    "description": "Autonomia prolongada, tela ampla de 6,9 polegadas e gravação cinematográfica em 4K Dolby Vision para quem exige fôlego o dia todo. Produto novo com entrega em todo o Rio de Janeiro.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-17-pro-max"
   },
   {
@@ -270,7 +270,7 @@
     "brand": "Apple",
     "category": "celulares",
     "categoryLabel": "Celulares",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/iphone-17-pro-1.webp",
     "colors": [
       {
@@ -339,11 +339,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Formato Pro de 6,3\", chip A19 Pro, acabamento em alumínio/titânio e nota fiscal.",
-    "description": "Equilíbrio preciso entre portabilidade e performance para trabalho, captura de fotos em RAW e vídeos em alta taxa de quadros. Aparelho lacrado com procedência verificada.",
+    "description": "Equilíbrio preciso entre portabilidade e performance para trabalho, captura de fotos em RAW e vídeos em alta taxa de quadros. Aparelho novo com procedência verificada.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-17-pro"
   },
   {
@@ -352,7 +352,7 @@
     "brand": "Apple",
     "category": "celulares",
     "categoryLabel": "Celulares",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/iphone-17-1.webp",
     "colors": [
       {
@@ -425,11 +425,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
-    "shortSummary": "Geração atual lacrada com tela 6,3\" 120 Hz, câmera dupla 48 MP e 5 cores.",
-    "description": "Visual leve com tela fluida de 120 Hz, câmera frontal Center Stage e sistema Dual Fusion de 48 MP para o uso cotidiano. Disponível lacrado em cinco acabamentos exclusivos.",
+    "shortSummary": "Geração atual nova com tela 6,3\" 120 Hz, câmera dupla 48 MP e 5 cores.",
+    "description": "Visual leve com tela fluida de 120 Hz, câmera frontal Center Stage e sistema Dual Fusion de 48 MP para o uso cotidiano. Disponível novo em cinco acabamentos exclusivos.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-17"
   },
   {
@@ -438,7 +438,7 @@
     "brand": "Apple",
     "category": "celulares",
     "categoryLabel": "Celulares",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/iphone-17e-1.webp",
     "colors": [
       {
@@ -499,11 +499,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
-    "shortSummary": "Entrada da linha 17 lacrada com chip atual, Apple Intelligence e 256 GB iniciais.",
-    "description": "Combina desempenho veloz de nova geração, tela OLED nítida de 6,1 polegadas e armazenamento generoso desde a configuração inicial. Novo lacrado de fábrica com nota fiscal.",
+    "shortSummary": "Entrada da linha 17 nova com chip atual, Apple Intelligence e 256 GB iniciais.",
+    "description": "Combina desempenho veloz de nova geração, tela OLED nítida de 6,1 polegadas e armazenamento generoso desde a configuração inicial. Novo novo com garantia oficial e nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-17e"
   },
   {
@@ -512,7 +512,7 @@
     "brand": "Apple",
     "category": "celulares",
     "categoryLabel": "Celulares",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/iphone-16-4z4-1.webp",
     "colors": [
       {
@@ -583,11 +583,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Chip A18, Controle da Câmera dedicado e opções de 128 GB a 512 GB.",
-    "description": "Design refinado em alumínio aeroespacial, Controle da Câmera lateral para ajustes imediatos de foco e exposição, e suporte completo ao ecossistema atual do iOS. Produto lacrado com nota fiscal.",
+    "description": "Design refinado em alumínio aeroespacial, Controle da Câmera lateral para ajustes imediatos de foco e exposição, e suporte completo ao ecossistema atual do iOS. Produto novo com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/iphone-16-4z4"
   },
   {
@@ -824,7 +824,7 @@
     "brand": "Apple",
     "category": "airpods",
     "categoryLabel": "AirPods",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/airpods-max-2-1.webp",
     "colors": [
       {
@@ -877,11 +877,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Headphone em alumínio anodizado, Cancelamento Ativo de Ruído e porta USB-C.",
-    "description": "Driver dinâmico projetado pela Apple para fidelidade de estúdio, arco em malha respirável, almofadas viscoelásticas e áudio sem perdas via USB-C. Novo lacrado em quatro cores.",
+    "description": "Driver dinâmico projetado pela Apple para fidelidade de estúdio, arco em malha respirável, almofadas viscoelásticas e áudio sem perdas via USB-C. Novo novo em quatro cores.",
     "prototypeUrl": "https://acantotech.com/produtos/airpods-max-2"
   },
   {
@@ -890,7 +890,7 @@
     "brand": "Apple",
     "category": "airpods",
     "categoryLabel": "AirPods",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/airpods-pro-3-1.webp",
     "colors": [
       {
@@ -921,10 +921,10 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado de fábrica com nota fiscal"
+        "value": "Novo com garantia oficial e nota fiscal"
       }
     ],
-    "shortSummary": "Intra-auriculares lacrados com Cancelamento Ativo avançado e Áudio Adaptativo.",
+    "shortSummary": "Intra-auriculares novos com Cancelamento Ativo avançado e Áudio Adaptativo.",
     "description": "Ajuste intra-auricular confortável com isolamento acústico de referência, Áudio Adaptativo inteligente e estojo MagSafe USB-C com alto-falante integrado para busca precisa.",
     "prototypeUrl": "https://acantotech.com/produtos/airpods-pro-3"
   },
@@ -934,7 +934,7 @@
     "brand": "Apple",
     "category": "airpods",
     "categoryLabel": "AirPods",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/airpods-4-1.webp",
     "colors": [
       {
@@ -965,11 +965,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Design aberto anatômico, chip H2 e estojo compacto USB-C.",
-    "description": "Conforto o dia inteiro sem ponteiras de silicone, pareamento imediato com todo o ecossistema Apple e clareza vocal aprimorada em chamadas. Produto novo lacrado com nota fiscal.",
+    "description": "Conforto o dia inteiro sem ponteiras de silicone, pareamento imediato com todo o ecossistema Apple e clareza vocal aprimorada em chamadas. Produto novo novo com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/airpods-4"
   },
   {
@@ -978,7 +978,7 @@
     "brand": "Apple",
     "category": "macbook",
     "categoryLabel": "MacBook",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/macbook-air-13-1.webp",
     "colors": [
       {
@@ -1065,11 +1065,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Chip M5 de 10 núcleos, até 24 GB de RAM, SSD até 1 TB e chassi sem ventoinha.",
-    "description": "Ultrafino em alumínio reciclado, totalmente silencioso e equipado com chip Apple M5, tela Liquid Retina de 13,6 polegadas e portas MagSafe 3 + Thunderbolt. Lacrado com nota fiscal.",
+    "description": "Ultrafino em alumínio reciclado, totalmente silencioso e equipado com chip Apple M5, tela Liquid Retina de 13,6 polegadas e portas MagSafe 3 + Thunderbolt. Novo com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/macbook-air-13"
   },
   {
@@ -1078,7 +1078,7 @@
     "brand": "Apple",
     "category": "macbook",
     "categoryLabel": "MacBook",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/macbook-neo-13-1.webp",
     "colors": [
       {
@@ -1157,11 +1157,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Notebook ágil com chip A18 Pro, 8 GB de RAM, 256/512 GB e cores exclusivas.",
-    "description": "Proposta ultraportátil com inicialização instantânea, eficiência energética impressionante e acabamento em cores vibrantes para estudos, viagens e rotina profissional. Lacrado com nota fiscal.",
+    "description": "Proposta ultraportátil com inicialização instantânea, eficiência energética impressionante e acabamento em cores vibrantes para estudos, viagens e rotina profissional. Novo com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/macbook-neo-13"
   },
   {
@@ -1170,7 +1170,7 @@
     "brand": "Apple",
     "category": "watch",
     "categoryLabel": "Watch",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/apple-watch-series-11-1.webp",
     "colors": [
       {
@@ -1227,11 +1227,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Caixas de 42 mm ou 46 mm, tela OLED sempre ativa e sensores completos de saúde.",
-    "description": "Monitoramento contínuo cardíaco, oxigenação, sono e treinos em caixa fina e resistente à água até 50 metros com carregamento rápido. Novo lacrado em 42 mm ou 46 mm.",
+    "description": "Monitoramento contínuo cardíaco, oxigenação, sono e treinos em caixa fina e resistente à água até 50 metros com carregamento rápido. Novo novo em 42 mm ou 46 mm.",
     "prototypeUrl": "https://acantotech.com/produtos/apple-watch-series-11"
   },
   {
@@ -1240,7 +1240,7 @@
     "brand": "Apple",
     "category": "watch",
     "categoryLabel": "Watch",
-    "condition": "Lacrado",
+    "condition": "Novo",
     "image": "assets/products/apple-watch-se-3-1.webp",
     "colors": [
       {
@@ -1277,11 +1277,11 @@
       },
       {
         "label": "Procedência",
-        "value": "Lacrado com nota fiscal"
+        "value": "Novo com nota fiscal"
       }
     ],
     "shortSummary": "Monitoramento diário de treinos, notificações e segurança com ótimo equilíbrio.",
-    "description": "A porta de entrada ideal para o Apple Watch, reunindo detecção de queda e acidente, acompanhamento de anéis de atividade e integração fluida com o iPhone. Lacrado com nota fiscal.",
+    "description": "A porta de entrada ideal para o Apple Watch, reunindo detecção de queda e acidente, acompanhamento de anéis de atividade e integração fluida com o iPhone. Novo com nota fiscal.",
     "prototypeUrl": "https://acantotech.com/produtos/apple-watch-se-3"
   }
 ];
@@ -1311,7 +1311,7 @@
   function buildWhatsAppUrl(product, selection) {
     const sel = selection || getDefaultSelection(product);
     const lines = [
-      'Olá, Acanto Tech! Gostaria de negociar este aparelho:',
+      'Olá, Acanto Tech! Quero comprar este aparelho:',
       '',
       '*' + product.name + '* (' + product.condition + ')'
     ];
@@ -1321,7 +1321,6 @@
         if (sel.options[label]) lines.push(label + ': ' + sel.options[label]);
       });
     }
-    if (product.shortSummary) lines.push('Resumo: ' + product.shortSummary);
     if (sel.payment) lines.push('Preferência: ' + sel.payment);
     lines.push('Link do aparelho: ' + getProductDeepLink(product));
 
@@ -1330,8 +1329,8 @@
 
   function buildGeneralWhatsAppUrl(topic) {
     const text = topic
-      ? 'Olá! Vim pelo site da Acanto Tech e gostaria de saber mais sobre: ' + topic
-      : 'Olá! Vim pelo site da Acanto Tech e gostaria de negociar um aparelho.';
+      ? 'Olá! Vim pelo site da Acanto Tech e quero saber mais sobre: ' + topic
+      : 'Olá! Vim pelo site da Acanto Tech e gostaria de falar com um consultor.';
     return 'https://wa.me/' + STORE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(text);
   }
 

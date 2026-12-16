@@ -94,7 +94,7 @@
     if (!prod || !fanStageEl) return;
 
     if (fanSolidEl) fanSolidEl.textContent = prod.name.toUpperCase();
-    if (fanOutlineEl) fanOutlineEl.textContent = prod.colors.length + ' ACABAMENTOS';
+    if (fanOutlineEl) fanOutlineEl.textContent = prod.colors.length + ' CORES DISPONÍVEIS';
     if (fanWaBtn) fanWaBtn.href = catalog.buildWhatsAppUrl(prod);
 
     document.querySelectorAll('.fan-tab[data-fan-model]').forEach(function (tab) {
@@ -130,10 +130,10 @@
 
     if (fanSpecsEl) {
       fanSpecsEl.innerHTML = '';
-      (prod.cardHighlights || []).forEach(function (h) {
+      ['Nota fiscal no seu nome', 'Pronta entrega no Rio', 'Pix ou cartão'].forEach(function (labelText) {
         const pill = document.createElement('span');
         pill.className = 'fan-spec-pill';
-        pill.textContent = h;
+        pill.textContent = labelText;
         fanSpecsEl.appendChild(pill);
       });
     }
@@ -158,24 +158,40 @@
   // ---------------------------------------------------------------------------
   const heroWord1 = document.getElementById('hero-word-1');
   const heroWord2 = document.getElementById('hero-word-2');
-  const heroStage = document.getElementById('hero-device-stage');
+  const heroPlanes = Array.prototype.slice.call(document.querySelectorAll('.hero-plane[data-depth]'));
   const zoomEls = Array.prototype.slice.call(document.querySelectorAll('.js-scroll-zoom'));
   const fanSectionEl = document.getElementById('showcase-fan');
   const headerLinks = Array.prototype.slice.call(document.querySelectorAll('.header-pill .pill-link'));
   const sectionIds = ['#inicio', '#destaques', '#categorias', '#vitrine'];
 
+  let pointerX = 0;
+  let pointerY = 0;
+  if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('pointermove', function (ev) {
+      pointerX = (ev.clientX / (window.innerWidth || 1440) - 0.5) * 2;
+      pointerY = (ev.clientY / (window.innerHeight || 900) - 0.5) * 2;
+      requestScrollFrame();
+    }, { passive: true });
+  }
+
   function updateScrollChoreography() {
     const vh = window.innerHeight || 900;
     const isNarrow = window.innerWidth < 960;
 
-    // A. Hero Scroll Parallax
-    if (!reducedMotion && heroStage && heroWord1 && heroWord2) {
+    // A. Multi-Plane Hero Depth Parallax (scroll + gentle mouse tilt across independent Z planes)
+    if (!reducedMotion && heroWord1 && heroWord2) {
       const heroProgress = clamp(window.scrollY / vh, 0, 1);
-      const shiftY = lerp(0, -48, heroProgress);
-      const scaleHero = lerp(1, 0.94, heroProgress);
-      heroStage.style.transform = 'translate3d(0, ' + shiftY.toFixed(1) + 'px, 0) scale(' + scaleHero.toFixed(3) + ')';
       heroWord1.style.transform = 'translate3d(' + lerp(0, -32, heroProgress).toFixed(1) + 'px, 0, 0)';
       heroWord2.style.transform = 'translate3d(' + lerp(0, 32, heroProgress).toFixed(1) + 'px, 0, 0)';
+      heroPlanes.forEach(function (plane) {
+        const depth = parseFloat(plane.getAttribute('data-depth')) || 0.8;
+        const yScroll = heroProgress * -64 * depth;
+        const xPtr = pointerX * 14 * depth;
+        const yPtr = pointerY * 9 * depth;
+        const sc = lerp(1, 1 - 0.04 * depth, heroProgress);
+        plane.style.transform =
+          'translate3d(' + xPtr.toFixed(1) + 'px, ' + (yScroll + yPtr).toFixed(1) + 'px, 0) scale(' + sc.toFixed(3) + ')';
+      });
     }
 
     // B. Cinema Video Cards Scroll Zoom (0.93 -> 1.0 as card enters center)
@@ -429,7 +445,7 @@
       waLink.rel = 'noopener noreferrer';
       waLink.href = catalog.buildWhatsAppUrl(product, sel);
       waLink.appendChild(createWhatsAppIcon());
-      waLink.appendChild(document.createTextNode('Negociar'));
+      waLink.appendChild(document.createTextNode('Compre agora'));
 
       (product.colors || []).forEach(function (c) {
         const sw = document.createElement('button');
@@ -460,16 +476,20 @@
       title.textContent = product.name;
       card.appendChild(title);
 
-      if (product.cardHighlights && product.cardHighlights.length) {
-        const ul = document.createElement('ul');
-        ul.className = 'product-highlights';
-        product.cardHighlights.slice(0, 3).forEach(function (item) {
-          const li = document.createElement('li');
-          li.textContent = item;
-          ul.appendChild(li);
-        });
-        card.appendChild(ul);
+      const subParts = [];
+      if (product.options && product.options.length && product.options[0].values.length) {
+        const vals = product.options[0].values.map(function (v) { return v.label; });
+        subParts.push(vals.length > 1 ? vals[0] + ' a ' + vals[vals.length - 1] : vals[0]);
       }
+      if (product.colors && product.colors.length) {
+        subParts.push(product.colors.length === 1 ? product.colors[0].name : product.colors.length + ' cores');
+      }
+      subParts.push('Pronta entrega');
+
+      const subMeta = document.createElement('p');
+      subMeta.className = 'product-submeta';
+      subMeta.textContent = subParts.join(' · ');
+      card.appendChild(subMeta);
 
       const actions = document.createElement('div');
       actions.className = 'product-actions';
@@ -477,8 +497,8 @@
       const detailsBtn = document.createElement('button');
       detailsBtn.type = 'button';
       detailsBtn.className = 'btn-secondary';
-      detailsBtn.setAttribute('aria-label', 'Abrir ficha técnica de ' + product.name);
-      detailsBtn.textContent = 'Ficha técnica';
+      detailsBtn.setAttribute('aria-label', 'Ver detalhes de ' + product.name);
+      detailsBtn.textContent = 'Detalhes';
       detailsBtn.addEventListener('click', function () {
         openProductModal(product.id);
       });
