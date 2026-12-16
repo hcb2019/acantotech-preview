@@ -1360,6 +1360,10 @@ input {
   color: var(--sand);
 }
 
+.cat-faq-section {
+  padding: clamp(44px, 6vw, 72px) 0;
+}
+
 .faq-list {
   display: grid;
   gap: 12px;

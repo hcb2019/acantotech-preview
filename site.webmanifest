@@ -1,0 +1,23 @@
+{
+  "name": "Acanto Tech | Produtos Apple no Rio de Janeiro",
+  "short_name": "Acanto Tech",
+  "description": "Compre iPhone, MacBook Air M5, iPad Air M4, AirPods e Apple Watch novos e seminovos no Rio de Janeiro com nota fiscal, garantia e atendimento no WhatsApp.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "theme_color": "#0B0B0B",
+  "background_color": "#0B0B0B",
+  "icons": [
+    {
+      "src": "assets/brand/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/brand/emblem-gold.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

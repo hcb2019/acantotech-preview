@@ -13,7 +13,9 @@ Multi-page headless-Chrome QA suite for Acanto Tech:
 
 from __future__ import annotations
 
+import json
 import urllib.parse
+import urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -32,6 +34,39 @@ def check_page_health(page, url: str) -> None:
     overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
     assert not broken, f"Broken images on {url}: {broken}"
     assert not overflow, f"Horizontal overflow on {url}"
+
+
+def verify_seo_geo_aeo(page, fname: str, expected_products: int = 0) -> None:
+    seo = page.evaluate(
+        """() => {
+            const can = document.querySelector('link[rel="canonical"]')?.href || '';
+            const ogImg = document.querySelector('meta[property="og:image"]')?.content || '';
+            const geo = document.querySelector('meta[name="geo.region"]')?.content || '';
+            const ldRaw = document.querySelector('script[type="application/ld+json"]')?.textContent || '';
+            const visibleFaqs = document.querySelectorAll('.faq-item').length;
+            const relMe = document.querySelector('a[href*="instagram.com/acantotechrj"]')?.getAttribute('rel') || '';
+            return { can, ogImg, geo, ldRaw, visibleFaqs, relMe };
+        }"""
+    )
+    assert seo["can"].startswith("https://hcb2019.github.io/acantotech-preview/"), f"Bad canonical on {fname}"
+    assert seo["ogImg"].endswith("/assets/brand/og-share.jpg"), f"Bad og:image on {fname}"
+    assert seo["geo"] == "BR-RJ", f"Missing geo.region BR-RJ on {fname}"
+    assert "me" in seo["relMe"].split(), f"Missing rel=me Instagram entity link on {fname}"
+
+    data = json.loads(seo["ldRaw"])
+    assert data.get("@context") == "https://schema.org" and isinstance(data.get("@graph"), list)
+    faq_nodes = [n for n in data["@graph"] if n.get("@type") == "FAQPage"]
+    assert len(faq_nodes) == 1, f"Missing FAQPage in JSON-LD on {fname}"
+    schema_faqs = len(faq_nodes[0].get("mainEntity") or [])
+    assert schema_faqs == seo["visibleFaqs"] and schema_faqs >= 4, (
+        f"FAQPage parity mismatch on {fname}: schema={schema_faqs} visible={seo['visibleFaqs']}"
+    )
+    if expected_products > 0:
+        coll = [n for n in data["@graph"] if n.get("@type") == "CollectionPage"]
+        assert len(coll) == 1
+        prod_count = len((coll[0].get("mainEntity") or {}).get("itemListElement") or [])
+        assert prod_count == expected_products, f"Product schema count mismatch on {fname}: {prod_count} != {expected_products}"
+    print(f"SEO_GEO_AEO_OK [{fname}] faqs={schema_faqs} products={expected_products}")
 
 
 def verify_smart_edge_arrows(page, track_id: str, label: str) -> None:
@@ -240,13 +275,29 @@ def run_qa() -> None:
         page.screenshot(path=str(OUT_DIR / "desk_home_mac_ipad.png"))
 
         verify_smart_edge_arrows(page, "home-iphones", "desk")
+        verify_seo_geo_aeo(page, "index.html")
         check_page_health(page, "desk:index.html")
+
+        # Verify static discovery files served locally
+        for static_f in ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "site.webmanifest", "assets/brand/og-share.jpg"):
+            with urllib.request.urlopen(f"{BASE_URL}/{static_f}", timeout=10) as r:
+                assert r.status == 200, f"Bad status for {static_f}"
+        print("ROOT_DISCOVERY_FILES_200_OK")
+
+        expected_cat_counts = {
+            "iphones.html": 10,
+            "ipads.html": 1,
+            "macbooks.html": 2,
+            "airpods.html": 3,
+            "watch.html": 2,
+        }
 
         # Category pages on Desktop
         for pg in CAT_PAGES:
             page.goto(f"{BASE_URL}/{pg}", wait_until="networkidle", timeout=30000)
             page.wait_for_timeout(850)
             assert page.locator("#cat-grid").count() == 0, f"#cat-grid should not exist on {pg}"
+            verify_seo_geo_aeo(page, pg, expected_cat_counts[pg])
             wait_and_check_videos(page, f"desk:{pg}")
             check_page_health(page, f"desk:{pg}")
 
@@ -268,6 +319,9 @@ def run_qa() -> None:
                 page.locator("#cat-row-novo").scroll_into_view_if_needed()
                 page.wait_for_timeout(300)
                 page.screenshot(path=str(OUT_DIR / "desk_iphones.png"))
+                page.locator("#duvidas-categoria").scroll_into_view_if_needed()
+                page.wait_for_timeout(300)
+                page.screenshot(path=str(OUT_DIR / "desk_iphones_faq.png"))
             elif pg == "macbooks.html":
                 page.screenshot(path=str(OUT_DIR / "desk_macbooks.png"))
             elif pg == "ipads.html":

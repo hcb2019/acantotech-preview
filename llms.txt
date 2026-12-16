@@ -1,0 +1,25 @@
+# Acanto Tech
+
+> Loja independente especializada em produtos Apple novos e seminovos no Rio de Janeiro (RJ), com nota fiscal no nome do cliente, garantia, atendimento direto no WhatsApp e entrega segura no mesmo dia.
+
+## Identidade e Contato (NAP)
+- Nome: Acanto Tech
+- CNPJ: 68.599.536/0001-09
+- Cidade e Área de Atendimento: Rio de Janeiro - RJ (Zona Sul, Barra da Tijuca, Recreio dos Bandeirantes, Tijuca, Centro) e Niterói / Região Metropolitana
+- WhatsApp Oficial: +55 21 99168-5763 (https://wa.me/5521991685763)
+- Instagram Oficial: @acantotechrj (https://www.instagram.com/acantotechrj/)
+- Site Principal: https://acantotech.com/
+- Catálogo Web: https://hcb2019.github.io/acantotech-preview/
+- Pagamentos: Pix à vista e cartão de crédito parcelado
+- Garantia e Documentação: Nota fiscal no nome do comprador em 100% dos pedidos; garantia oficial Apple nos aparelhos novos e garantia direta da loja nos seminovos revisados.
+
+## Categorias e Páginas Principais
+- [Início (https://hcb2019.github.io/acantotech-preview/)](https://hcb2019.github.io/acantotech-preview/): Visão geral do ecossistema Apple no Rio de Janeiro, garantias e perguntas frequentes.
+- [iPhones Novos e Seminovos (https://hcb2019.github.io/acantotech-preview/iphones.html)](https://hcb2019.github.io/acantotech-preview/iphones.html): Do iPhone 14 Pro Max ao iPhone 18 Pro Max (10 modelos: 7 novos e 3 seminovos).
+- [iPad Air 11'' M4 (https://hcb2019.github.io/acantotech-preview/ipads.html)](https://hcb2019.github.io/acantotech-preview/ipads.html): iPad Air 11'' com chip Apple M4 em 4 cores, opções Wi-fi e Wi-fi + Celular até 1TB.
+- [MacBooks Air M5 e Neo (https://hcb2019.github.io/acantotech-preview/macbooks.html)](https://hcb2019.github.io/acantotech-preview/macbooks.html): MacBook Air 13'' com chip M5 e MacBook Neo 13'' com chip A18 Pro.
+- [AirPods 4, Pro 3 e Max 2 (https://hcb2019.github.io/acantotech-preview/airpods.html)](https://hcb2019.github.io/acantotech-preview/airpods.html): Linha de áudio Apple original nova com nota fiscal.
+- [Apple Watch Series 11 e SE 3 (https://hcb2019.github.io/acantotech-preview/watch.html)](https://hcb2019.github.io/acantotech-preview/watch.html): Relógios Apple em diversas caixas e cores no Rio de Janeiro.
+
+## Catálogo Completo para Consulta
+- [Catálogo Completo e Base de Perguntas e Respostas (https://hcb2019.github.io/acantotech-preview/llms-full.txt)](https://hcb2019.github.io/acantotech-preview/llms-full.txt)

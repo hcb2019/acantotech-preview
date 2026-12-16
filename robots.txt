@@ -1,0 +1,47 @@
+# Acanto Tech - Politica de indexacao para buscadores, redes e IAs (SEO + GEO + AEO)
+User-agent: *
+Allow: /
+
+# Buscadores tradicionais
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Buscadores de IA Generativa e Respostas (Tier-1 GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Crawlers sociais (Instagram / Meta / WhatsApp)
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: FacebookExternalHit
+Allow: /
+
+Sitemap: https://hcb2019.github.io/acantotech-preview/sitemap.xml
