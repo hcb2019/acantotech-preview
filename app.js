@@ -142,10 +142,25 @@
     v.playsInline = true;
     v.loop = true;
     const poster = v.getAttribute('poster') || '';
-    if (poster.indexOf('watch-titanium') !== -1 || poster.indexOf('airpods') !== -1 || poster.indexOf('watch-refraction') !== -1) {
+    if (
+      poster.indexOf('watch-titanium') !== -1 ||
+      poster.indexOf('airpods') !== -1 ||
+      poster.indexOf('watch-refraction') !== -1 ||
+      poster.indexOf('iphone-poster') !== -1 ||
+      poster.indexOf('ipad-poster') !== -1
+    ) {
       v.addEventListener('loadedmetadata', function () {
-        const targetSec = poster.indexOf('watch-titanium') !== -1 ? 2.0 : poster.indexOf('watch-refraction') !== -1 ? 0.9 : 1.8;
-        if (v.currentTime < 0.8 && v.duration > targetSec + 0.5) {
+        const targetSec =
+          poster.indexOf('watch-titanium') !== -1
+            ? 2.0
+            : poster.indexOf('watch-refraction') !== -1
+              ? 0.9
+              : poster.indexOf('iphone-poster') !== -1
+                ? 1.0
+                : poster.indexOf('ipad-poster') !== -1
+                  ? 1.2
+                  : 1.8;
+        if (v.currentTime < 0.6 && v.duration > targetSec + 0.5) {
           v.currentTime = targetSec;
         }
       }, { once: true });
@@ -357,32 +372,97 @@
     });
   });
 
-  // Carousel prev/next arrow buttons
-  document.querySelectorAll('[data-carousel-prev]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const target = document.getElementById(btn.getAttribute('data-carousel-prev'));
-      if (target) target.scrollBy({ left: -340, behavior: reducedMotion ? 'auto' : 'smooth' });
+  // Smart Floating Edge Carousel Arrows (auto-hide at start/end or when no overflow)
+  const carouselFrames = [];
+
+  function syncCarouselEdges(frame) {
+    const track = frame.querySelector('.model-carousel');
+    const prevBtn = frame.querySelector('.carousel-edge-btn--prev');
+    const nextBtn = frame.querySelector('.carousel-edge-btn--next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const hasOverflow = maxScroll > 4;
+    const atStart = !hasOverflow || track.scrollLeft <= 4;
+    const atEnd = !hasOverflow || track.scrollLeft >= maxScroll - 4;
+
+    prevBtn.classList.toggle('is-hidden', atStart);
+    prevBtn.disabled = atStart;
+    prevBtn.setAttribute('aria-hidden', atStart ? 'true' : 'false');
+
+    nextBtn.classList.toggle('is-hidden', atEnd);
+    nextBtn.disabled = atEnd;
+    nextBtn.setAttribute('aria-hidden', atEnd ? 'true' : 'false');
+  }
+
+  function syncAllCarousels() {
+    carouselFrames.forEach(syncCarouselEdges);
+  }
+
+  function bindCarouselFrame(frame) {
+    const track = frame.querySelector('.model-carousel');
+    const prevBtn = frame.querySelector('.carousel-edge-btn--prev');
+    const nextBtn = frame.querySelector('.carousel-edge-btn--next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    carouselFrames.push(frame);
+
+    prevBtn.addEventListener('click', function () {
+      const step = Math.max(280, Math.round(track.clientWidth * 0.78));
+      track.scrollBy({ left: -step, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
-  });
-  document.querySelectorAll('[data-carousel-next]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const target = document.getElementById(btn.getAttribute('data-carousel-next'));
-      if (target) target.scrollBy({ left: 340, behavior: reducedMotion ? 'auto' : 'smooth' });
+
+    nextBtn.addEventListener('click', function () {
+      const step = Math.max(280, Math.round(track.clientWidth * 0.78));
+      track.scrollBy({ left: step, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
-  });
+
+    let scrollTicking = false;
+    track.addEventListener('scroll', function () {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(function () {
+        scrollTicking = false;
+        syncCarouselEdges(frame);
+      });
+    }, { passive: true });
+
+    requestAnimationFrame(function () {
+      syncCarouselEdges(frame);
+    });
+  }
+
+  document.querySelectorAll('.carousel-frame').forEach(bindCarouselFrame);
+  window.addEventListener('resize', syncAllCarousels, { passive: true });
+  window.addEventListener('load', syncAllCarousels);
 
   // ---------------------------------------------------------------------------
   // 6. Dedicated Category Page Controller (data-page="category")
   // ---------------------------------------------------------------------------
   if (pageType === 'category' && pageCategory) {
     const catCarouselEl = document.getElementById('cat-carousel');
-    const catGridEl = document.getElementById('cat-grid');
+    const catRowNovoEl = document.getElementById('cat-row-novo');
+    const catCarouselNovoEl = document.getElementById('cat-carousel-novo');
+    const catCountNovoEl = document.getElementById('cat-count-novo');
+    const catRowSeminovoEl = document.getElementById('cat-row-seminovo');
+    const catCarouselSeminovoEl = document.getElementById('cat-carousel-seminovo');
+    const catCountSeminovoEl = document.getElementById('cat-count-seminovo');
+    const catEmptyStateEl = document.getElementById('cat-empty-state');
     const catCountEl = document.getElementById('cat-count');
     const catCondTabs = document.getElementById('cat-condition-tabs');
     const catSearchEl = document.getElementById('cat-search');
 
     let activeCond = 'all';
     let queryText = '';
+
+    function renderTrackItems(trackEl, list) {
+      if (!trackEl) return;
+      trackEl.innerHTML = '';
+      list.forEach(function (prod) {
+        trackEl.appendChild(createProductCard(prod, 'card-'));
+      });
+      trackEl.scrollLeft = 0;
+    }
 
     function renderCategoryPage() {
       const q = queryText.trim().toLowerCase();
@@ -397,26 +477,34 @@
         catCountEl.textContent = filtered.length === 1 ? '1 modelo' : filtered.length + ' modelos';
       }
 
-      if (catCarouselEl) {
-        catCarouselEl.innerHTML = '';
-        filtered.forEach(function (prod) {
-          catCarouselEl.appendChild(createProductCard(prod, 'slide-'));
-        });
+      if (catCarouselNovoEl || catCarouselSeminovoEl) {
+        const novos = filtered.filter(function (p) { return p.condition === 'Novo'; });
+        const seminovos = filtered.filter(function (p) { return p.condition === 'Seminovo'; });
+
+        if (catRowNovoEl && catCarouselNovoEl) {
+          catRowNovoEl.classList.toggle('is-hidden', novos.length === 0);
+          renderTrackItems(catCarouselNovoEl, novos);
+          if (catCountNovoEl) {
+            catCountNovoEl.textContent = novos.length === 1 ? '1 modelo' : novos.length + ' modelos';
+          }
+        }
+
+        if (catRowSeminovoEl && catCarouselSeminovoEl) {
+          catRowSeminovoEl.classList.toggle('is-hidden', seminovos.length === 0);
+          renderTrackItems(catCarouselSeminovoEl, seminovos);
+          if (catCountSeminovoEl) {
+            catCountSeminovoEl.textContent = seminovos.length === 1 ? '1 modelo' : seminovos.length + ' modelos';
+          }
+        }
+      } else if (catCarouselEl) {
+        renderTrackItems(catCarouselEl, filtered);
       }
 
-      if (catGridEl) {
-        catGridEl.innerHTML = '';
-        if (filtered.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-state';
-          empty.textContent = 'Nenhum modelo encontrado nesta seleção. Tente limpar a busca ou falar com nossa equipe no WhatsApp.';
-          catGridEl.appendChild(empty);
-        } else {
-          filtered.forEach(function (prod) {
-            catGridEl.appendChild(createProductCard(prod, 'card-'));
-          });
-        }
+      if (catEmptyStateEl) {
+        catEmptyStateEl.classList.toggle('is-hidden', filtered.length > 0);
       }
+
+      requestAnimationFrame(syncAllCarousels);
     }
 
     if (catCondTabs) {

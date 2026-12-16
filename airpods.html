@@ -63,17 +63,17 @@
 
     <section class="cat-catalog-section" aria-label="Modelos de AirPods">
       <div class="section-container">
-        <div class="highlight-header highlight-header--compact">
-          <h2 class="sub-block-title">Deslize por modelo</h2>
-          <div class="carousel-arrows" aria-label="Navegar AirPods">
-            <button type="button" class="carousel-arrow-btn" data-carousel-prev="cat-carousel" aria-label="Anterior">&#8592;</button>
-            <button type="button" class="carousel-arrow-btn" data-carousel-next="cat-carousel" aria-label="Próximo">&#8594;</button>
+        <div class="cat-row-group">
+          <div class="cat-row-head">
+            <h2 class="sub-block-title">Modelos Novos</h2>
+            <span class="cat-row-hint">Deslize por modelo</span>
+          </div>
+          <div class="carousel-frame">
+            <button type="button" class="carousel-edge-btn carousel-edge-btn--prev is-hidden" aria-label="Ver AirPods anteriores">&#8592;</button>
+            <div class="model-carousel" id="cat-carousel"></div>
+            <button type="button" class="carousel-edge-btn carousel-edge-btn--next" aria-label="Ver próximos AirPods">&#8594;</button>
           </div>
         </div>
-        <div class="model-carousel" id="cat-carousel"></div>
-
-        <h2 class="sub-block-title cat-grid-heading">Linha completa de áudio</h2>
-        <div class="product-grid" id="cat-grid"></div>
       </div>
     </section>
   </main>

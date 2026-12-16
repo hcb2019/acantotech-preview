@@ -232,31 +232,64 @@
       </div>
     </section>
 
-    <!-- 4. CURATED CATEGORY HIGHLIGHTS WITH LATERAL SCROLL CAROUSELS -->
+    <!-- 4. CURATED CATEGORY HIGHLIGHTS (Videos + iPhone Lateral Carousel) -->
     <section id="destaques" class="highlights-section" aria-label="Destaques por categoria">
       <div class="section-container">
-        <!-- A. iPhones Highlight Carousel -->
+        <!-- A. iPhones Cinema Motion + Lateral Highlight Carousel -->
         <div class="highlight-block">
-          <header class="highlight-header">
-            <div>
-              <h2 class="display-title">Destaques em iPhone</h2>
-              <p class="section-lead">Deslize para comparar os modelos em pronta entrega e escolha sua cor favorita.</p>
+          <article id="showcase-iphone" class="cinema-card cinema-card--wide js-scroll-zoom">
+            <div class="cinema-media-wrap">
+              <video
+                class="cinema-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/videos/iphone-poster.webp"
+                aria-label="iPhone em destaque"
+              >
+                <source src="assets/videos/iphone-intro.mp4" type="video/mp4">
+              </video>
+              <div class="cinema-scrim cinema-scrim--bottom" aria-hidden="true"></div>
             </div>
-            <div class="carousel-controls-row">
-              <div class="carousel-arrows" aria-label="Navegar modelos iPhone">
-                <button type="button" class="carousel-arrow-btn" data-carousel-prev="home-iphones" aria-label="Anterior">&#8592;</button>
-                <button type="button" class="carousel-arrow-btn" data-carousel-next="home-iphones" aria-label="Próximo">&#8594;</button>
+
+            <div class="cinema-overlay-grid">
+              <div class="cinema-copy">
+                <h2 class="display-sub">iPhone 18 Pro e linha completa</h2>
+                <p>Desempenho extremo, câmeras profissionais e garantia com entrega direta no Rio. Escolha seu modelo e cor favorita.</p>
+                <div class="cinema-actions">
+                  <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="btn-emerald-pill" data-wa-product="iphone-18-pro-max">
+                    Compre agora
+                  </a>
+                  <a href="iphones.html" class="btn-ghost-pill">Ver todos os iPhones</a>
+                </div>
               </div>
-              <a href="iphones.html" class="btn-outline-pill btn-outline-pill--sm">
-                <span>Ver todos os iPhones</span>
-                <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
-              </a>
+              <div class="cinema-floating-device">
+                <img src="assets/products/iphone-18-pro-max-1.webp" alt="iPhone 18 Pro max" width="380" height="440" loading="lazy">
+              </div>
             </div>
-          </header>
-          <div class="model-carousel" id="home-iphones" data-carousel-cat="celulares" data-carousel-limit="6"></div>
+          </article>
+
+          <div class="cat-row-head">
+            <div>
+              <h3 class="sub-block-title">Destaques em iPhone</h3>
+              <span class="cat-row-hint">Deslize por modelo</span>
+            </div>
+            <a href="iphones.html" class="btn-outline-pill btn-outline-pill--sm">
+              <span>Ver todos os iPhones</span>
+              <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
+            </a>
+          </div>
+
+          <div class="carousel-frame">
+            <button type="button" class="carousel-edge-btn carousel-edge-btn--prev is-hidden" aria-label="Ver iPhones anteriores">&#8592;</button>
+            <div class="model-carousel" id="home-iphones" data-carousel-cat="celulares" data-carousel-limit="6"></div>
+            <button type="button" class="carousel-edge-btn carousel-edge-btn--next" aria-label="Ver próximos iPhones">&#8594;</button>
+          </div>
         </div>
 
-        <!-- B. AirPods Cinema Motion + Highlight Carousel -->
+        <!-- B. AirPods Highlight + CTA -->
         <div class="highlight-block">
           <article id="showcase-airpods" class="cinema-card cinema-card--wide js-scroll-zoom">
             <div class="cinema-media-wrap">
@@ -291,15 +324,9 @@
               </div>
             </div>
           </article>
-
-          <div class="highlight-header highlight-header--compact">
-            <h3 class="sub-block-title">Modelos AirPods disponíveis</h3>
-            <a href="airpods.html" class="text-link">Ver página de AirPods &#8594;</a>
-          </div>
-          <div class="model-carousel" id="home-airpods" data-carousel-cat="airpods"></div>
         </div>
 
-        <!-- C. Apple Watch Dual Motion + Highlight Carousel -->
+        <!-- C. Apple Watch Highlight + CTA -->
         <div class="highlight-block">
           <div id="showcase-watch" class="watch-duo-grid">
             <article class="cinema-card cinema-card--watch-main js-scroll-zoom">
@@ -375,51 +402,81 @@
               </article>
             </div>
           </div>
-
-          <div class="model-carousel" id="home-watch" data-carousel-cat="watch"></div>
         </div>
 
-        <!-- D. MacBooks & iPads Highlight -->
+        <!-- D. MacBooks Highlight + CTA -->
         <div class="highlight-block">
-          <header class="highlight-header">
-            <div>
-              <h2 class="display-title">MacBooks e iPads</h2>
-              <p class="section-lead">Desempenho silencioso para trabalho, estudo e criação com garantia oficial.</p>
+          <article id="showcase-macbook" class="cinema-card cinema-card--wide js-scroll-zoom">
+            <div class="cinema-media-wrap">
+              <video
+                class="cinema-video cinema-video--contain"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/videos/macbook-poster.webp"
+                aria-label="MacBook Air em destaque"
+              >
+                <source src="assets/videos/macbook-intro.mov" type='video/mp4; codecs="hvc1"'>
+                <source src="assets/videos/macbook-intro.webm" type="video/webm">
+              </video>
+              <div class="cinema-scrim cinema-scrim--bottom" aria-hidden="true"></div>
             </div>
-            <div class="carousel-actions-pair">
-              <a href="macbooks.html" class="btn-outline-pill btn-outline-pill--sm">
-                <span>Página MacBooks</span>
-                <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
-              </a>
-              <a href="ipads.html" class="btn-outline-pill btn-outline-pill--sm">
-                <span>Página iPads</span>
-                <span class="arrow-circle arrow-circle--sm" aria-hidden="true">&#8594;</span>
-              </a>
+
+            <div class="cinema-overlay-grid">
+              <div class="cinema-copy">
+                <h2 class="display-sub">MacBook Air M5 e MacBook Neo</h2>
+                <p>Leveza, bateria para o dia inteiro e silêncio absoluto para trabalho e estudo com nota fiscal.</p>
+                <div class="cinema-actions">
+                  <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="btn-emerald-pill" data-wa-product="macbook-air-13">
+                    Compre agora
+                  </a>
+                  <a href="macbooks.html" class="btn-ghost-pill">Explorar MacBooks</a>
+                </div>
+              </div>
+              <div class="cinema-floating-device">
+                <img src="assets/products/macbook-air-13-1.webp" alt="MacBook Air 13" width="420" height="360" loading="lazy">
+              </div>
             </div>
-          </header>
+          </article>
+        </div>
 
-          <div class="editorial-pair">
-            <a href="macbooks.html" class="editorial-feature-card">
-              <img src="assets/apple/macbook-hero-end.webp" alt="MacBook Air" class="editorial-bg-img" width="900" height="520" loading="lazy">
-              <div class="editorial-scrim" aria-hidden="true"></div>
-              <div class="editorial-copy">
-                <h3>MacBook Air M5 e MacBook Neo</h3>
-                <p>Leves, rápidos e prontos para acompanhar o seu ritmo o dia inteiro.</p>
-                <span class="text-link">Ver modelos de MacBook &#8594;</span>
+        <!-- E. iPads Highlight + CTA -->
+        <div class="highlight-block">
+          <article id="showcase-ipad" class="cinema-card cinema-card--wide js-scroll-zoom">
+            <div class="cinema-media-wrap">
+              <video
+                class="cinema-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/videos/ipad-poster.webp"
+                aria-label="iPad em destaque"
+              >
+                <source src="assets/videos/ipad-intro.mp4" type="video/mp4">
+              </video>
+              <div class="cinema-scrim cinema-scrim--bottom" aria-hidden="true"></div>
+            </div>
+
+            <div class="cinema-overlay-grid">
+              <div class="cinema-copy">
+                <h2 class="display-sub">iPad Air 11'' M4</h2>
+                <p>Chip M4 em 4 cores elegantes, opções Wi-fi ou Wi-fi + Celular até 1TB para criar e estudar em qualquer lugar.</p>
+                <div class="cinema-actions">
+                  <a href="https://wa.me/5521991685763" target="_blank" rel="noopener noreferrer" class="btn-emerald-pill" data-wa-product="ipad-air-11-m4">
+                    Compre agora
+                  </a>
+                  <a href="ipads.html" class="btn-ghost-pill">Explorar iPads</a>
+                </div>
               </div>
-            </a>
-
-            <a href="ipads.html" class="editorial-feature-card editorial-feature-card--ipad">
-              <img src="assets/products/ipad-air-11-m4-3.webp" alt="iPad Air 11 M4" class="editorial-ipad-img" width="420" height="460" loading="lazy">
-              <div class="editorial-copy">
-                <h3>iPad Air 11'' M4</h3>
-                <p>Chip M4 em 4 cores, opção Wi-fi ou Wi-fi + Celular até 1TB.</p>
-                <span class="text-link">Ver opções do iPad Air &#8594;</span>
+              <div class="cinema-floating-device">
+                <img src="assets/products/ipad-air-11-m4-2.webp" alt="iPad Air 11 M4" width="380" height="420" loading="lazy">
               </div>
-            </a>
-          </div>
-
-          <div class="model-carousel" id="home-mac-ipad" data-carousel-cat="macbook,ipad"></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

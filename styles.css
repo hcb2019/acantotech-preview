@@ -731,29 +731,73 @@ input {
   gap: 12px;
 }
 
-.carousel-arrows {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.carousel-frame {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.carousel-arrow-btn {
-  width: 38px;
-  height: 38px;
+.carousel-edge-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background-color: var(--surface-1);
-  border: 1px solid var(--line-dark);
+  background-color: rgba(11, 11, 11, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gold-line);
   color: var(--ivory);
-  font-size: 1rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  box-shadow: 0 10px 28px rgba(11, 11, 11, 0.72);
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+  transition: opacity 180ms var(--ease-out), visibility 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
 
-.carousel-arrow-btn:hover {
+.carousel-edge-btn:hover {
+  background-color: var(--noble-green);
   border-color: var(--gold);
-  background-color: var(--surface-2);
+}
+
+.carousel-edge-btn--prev {
+  left: 10px;
+}
+
+.carousel-edge-btn--next {
+  right: 10px;
+}
+
+.carousel-edge-btn.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cat-row-group + .cat-row-group {
+  margin-top: clamp(36px, 5vw, 54px);
+}
+
+.cat-row-group.is-hidden,
+.empty-state.is-hidden {
+  display: none;
+}
+
+.cat-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cat-row-hint {
+  font-size: var(--text-sm);
+  color: var(--muted);
 }
 
 .model-carousel {
@@ -802,6 +846,12 @@ input {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.cinema-video--contain {
+  object-fit: contain;
+  padding: 14px;
+  background-color: var(--bg);
 }
 
 .cinema-scrim {
@@ -1999,8 +2049,18 @@ input {
     font-size: 0.95rem;
   }
 
-  .carousel-arrows {
-    display: none;
+  .carousel-edge-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .carousel-edge-btn--prev {
+    left: 6px;
+  }
+
+  .carousel-edge-btn--next {
+    right: 6px;
   }
 
   .model-carousel .product-card {

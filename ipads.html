@@ -52,8 +52,10 @@
             </div>
           </div>
 
-          <div class="cat-hero-visual">
-            <img src="assets/products/ipad-air-11-m4-2.webp" alt="iPad Air 11 M4 Azul-claro" width="460" height="500">
+          <div class="cat-hero-video-box">
+            <video class="cinema-video" autoplay muted loop playsinline preload="metadata" poster="assets/videos/ipad-poster.webp" aria-label="iPad em destaque">
+              <source src="assets/videos/ipad-intro.mp4" type="video/mp4">
+            </video>
           </div>
         </div>
       </div>
@@ -61,17 +63,34 @@
 
     <section class="cat-catalog-section" aria-label="Modelos de iPad">
       <div class="section-container">
-        <h2 class="sub-block-title">Todas as cores do iPad Air 11'' M4</h2>
-        <div class="model-carousel" id="ipad-color-showcase">
-          <article class="color-strip-card"><img src="assets/products/ipad-air-11-m4-1.webp" alt="iPad Air Preto" width="280" height="320"><span>Preto</span></article>
-          <article class="color-strip-card"><img src="assets/products/ipad-air-11-m4-2.webp" alt="iPad Air Azul-claro" width="280" height="320"><span>Azul-claro</span></article>
-          <article class="color-strip-card"><img src="assets/products/ipad-air-11-m4-3.webp" alt="iPad Air Estelar" width="280" height="320"><span>Estelar</span></article>
-          <article class="color-strip-card"><img src="assets/products/ipad-air-11-m4-4.webp" alt="iPad Air Roxo" width="280" height="320"><span>Roxo</span></article>
+        <div class="cat-row-group">
+          <div class="cat-row-head">
+            <h2 class="sub-block-title">Modelos Novos</h2>
+            <span class="cat-row-hint">Deslize por modelo</span>
+          </div>
+          <div class="carousel-frame">
+            <button type="button" class="carousel-edge-btn carousel-edge-btn--prev is-hidden" aria-label="Ver iPads anteriores">&#8592;</button>
+            <div class="model-carousel" id="cat-carousel"></div>
+            <button type="button" class="carousel-edge-btn carousel-edge-btn--next" aria-label="Ver próximos iPads">&#8594;</button>
+          </div>
         </div>
 
-        <h2 class="sub-block-title cat-grid-heading">Configure seu iPad</h2>
-        <div class="model-carousel" id="cat-carousel"></div>
-        <div class="product-grid cat-grid-spacious" id="cat-grid"></div>
+        <div class="cat-row-group">
+          <div class="cat-row-head">
+            <h2 class="sub-block-title">Cores do iPad Air 11'' M4</h2>
+            <span class="cat-row-hint">Deslize para ver as 4 cores</span>
+          </div>
+          <div class="carousel-frame">
+            <button type="button" class="carousel-edge-btn carousel-edge-btn--prev is-hidden" aria-label="Ver cores anteriores">&#8592;</button>
+            <div class="model-carousel" id="ipad-color-showcase">
+              <article class="color-strip-card"><img src="assets/products/ipad-air-11-m4-1.webp" alt="iPad Air Preto" width="280" height="320"><span>Preto</span></article>
+              <article class="color-strip-card"><img src="assets/products/ipad-air-11-m4-2.webp" alt="iPad Air Azul-claro" width="280" height="320"><span>Azul-claro</span></article>
+              <article class="color-strip-card"><img src="assets/products/ipad-air-11-m4-3.webp" alt="iPad Air Estelar" width="280" height="320"><span>Estelar</span></article>
+              <article class="color-strip-card"><img src="assets/products/ipad-air-11-m4-4.webp" alt="iPad Air Roxo" width="280" height="320"><span>Roxo</span></article>
+            </div>
+            <button type="button" class="carousel-edge-btn carousel-edge-btn--next" aria-label="Ver próximas cores">&#8594;</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
