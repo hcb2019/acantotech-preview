@@ -364,7 +364,42 @@ def run_qa() -> None:
         assert mob_metrics["copyBottom"] <= mob_metrics["stageTop"]
         assert mob_metrics["waBottom"] <= 844
         verify_hero_links(mpage, "mob")
-        mpage.screenshot(path=str(OUT_DIR / "mob_home_hero.png"))
+        hint_state = mpage.evaluate(
+            """() => {
+                const h = document.getElementById('hero-tap-hint');
+                return {
+                    exists: Boolean(h),
+                    dismissed: h ? h.classList.contains('is-dismissed') : true,
+                    pe: h ? getComputedStyle(h).pointerEvents : ''
+                };
+            }"""
+        )
+        print("MOB_TAP_HINT_INITIAL=", hint_state)
+        assert hint_state["exists"] and not hint_state["dismissed"] and hint_state["pe"] == "none"
+        mpage.screenshot(path=str(OUT_DIR / "mob_home_hero_hint.png"))
+
+        # Simulate touchstart / slide onto MacBook hero icon
+        touch_state = mpage.evaluate(
+            """() => {
+                const mac = document.querySelector('#hero-ecosystem-stage .hero-plane--mac');
+                const stage = document.getElementById('hero-ecosystem-stage');
+                const rect = mac.getBoundingClientRect();
+                const cx = rect.left + rect.width * 0.5;
+                const cy = rect.top + rect.height * 0.5;
+                const t = new Touch({ identifier: 1, target: mac, clientX: cx, clientY: cy });
+                stage.dispatchEvent(new TouchEvent('touchmove', { touches: [t], targetTouches: [t], changedTouches: [t], bubbles: true }));
+                return {
+                    macActive: mac.classList.contains('is-touch-active'),
+                    hintDismissed: document.getElementById('hero-tap-hint').classList.contains('is-dismissed')
+                };
+            }"""
+        )
+        print("MOB_HERO_TOUCH_GOLD=", touch_state)
+        assert touch_state["macActive"] is True and touch_state["hintDismissed"] is True
+        mpage.wait_for_timeout(240)
+        mpage.screenshot(path=str(OUT_DIR / "mob_hero_touch_gold.png"))
+        mpage.evaluate("document.getElementById('hero-ecosystem-stage').dispatchEvent(new TouchEvent('touchend', { bubbles: true }))")
+        mpage.wait_for_timeout(300)
 
         verify_anchor_alignment(mpage, 'a[href="#categorias"]', "#categorias", "mob", "mob_after_explore_cat.png")
         verify_anchor_alignment(mpage, '#mobile-bottom-nav a[href="index.html#duvidas"]', "#duvidas", "mob")

@@ -107,8 +107,55 @@
     });
   }
 
+  const heroStageEl = document.getElementById('hero-ecosystem-stage');
+  const heroTapHintEl = document.getElementById('hero-tap-hint');
   const heroPlanes = Array.prototype.slice.call(document.querySelectorAll('.hero-plane[data-depth]'));
   const zoomEls = Array.prototype.slice.call(document.querySelectorAll('.js-scroll-zoom'));
+
+  let clearTouchTimer = null;
+  function setActiveHeroPlane(planeEl) {
+    heroPlanes.forEach(function (p) {
+      p.classList.toggle('is-touch-active', Boolean(planeEl && p === planeEl));
+    });
+    if (planeEl && heroTapHintEl) {
+      heroTapHintEl.classList.add('is-dismissed');
+    }
+  }
+
+  if (heroStageEl && heroPlanes.length) {
+    heroStageEl.addEventListener('touchstart', function (ev) {
+      if (clearTouchTimer) {
+        clearTimeout(clearTouchTimer);
+        clearTouchTimer = null;
+      }
+      const plane = ev.target && ev.target.closest ? ev.target.closest('.hero-plane') : null;
+      setActiveHeroPlane(plane);
+    }, { passive: true });
+
+    heroStageEl.addEventListener('touchmove', function (ev) {
+      if (!ev.touches || !ev.touches.length) return;
+      const touch = ev.touches[0];
+      const hitEl = document.elementFromPoint(touch.clientX, touch.clientY);
+      const plane = hitEl && hitEl.closest ? hitEl.closest('.hero-plane') : null;
+      setActiveHeroPlane(plane);
+    }, { passive: true });
+
+    function releaseTouchHighlight() {
+      if (clearTouchTimer) clearTimeout(clearTouchTimer);
+      clearTouchTimer = setTimeout(function () {
+        setActiveHeroPlane(null);
+      }, 220);
+    }
+
+    heroStageEl.addEventListener('touchend', releaseTouchHighlight, { passive: true });
+    heroStageEl.addEventListener('touchcancel', releaseTouchHighlight, { passive: true });
+
+    heroPlanes.forEach(function (plane) {
+      plane.addEventListener('pointerenter', function () {
+        if (heroTapHintEl) heroTapHintEl.classList.add('is-dismissed');
+      });
+    });
+  }
 
   let pointerX = 0;
   let pointerY = 0;
@@ -121,6 +168,9 @@
   }
 
   function updateScrollChoreography() {
+    if (heroTapHintEl && window.scrollY > 120) {
+      heroTapHintEl.classList.add('is-dismissed');
+    }
     if (reducedMotion) return;
     const vh = window.innerHeight || 900;
 

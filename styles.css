@@ -383,16 +383,126 @@ input {
   pointer-events: auto;
   cursor: pointer;
   text-decoration: none;
-  border-radius: 16px;
+  border-radius: 18px;
   -webkit-tap-highlight-color: transparent;
 }
 
-.hero-plane:hover .plane-img {
-  filter: brightness(1.08) drop-shadow(0 28px 46px rgba(201, 167, 94, 0.28));
+.hero-plane::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 167, 94, 0.36) 0%, rgba(201, 167, 94, 0.12) 48%, transparent 74%);
+  opacity: 0;
+  transform: scale(0.84);
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.hero-plane:hover::before,
+.hero-plane:focus-visible::before,
+.hero-plane.is-touch-active::before {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.hero-plane:hover .plane-img,
+.hero-plane:focus-visible .plane-img,
+.hero-plane.is-touch-active .plane-img {
+  filter: brightness(1.1) drop-shadow(0 20px 42px rgba(201, 167, 94, 0.44));
 }
 
 .hero-plane:active .plane-img {
-  opacity: 0.88;
+  opacity: 0.9;
+}
+
+.hero-plane-pill {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(11, 11, 11, 0.92);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 8;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.hero-plane:hover .hero-plane-pill,
+.hero-plane:focus-visible .hero-plane-pill,
+.hero-plane.is-touch-active .hero-plane-pill {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hero-tap-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(11, 11, 11, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 10px 26px rgba(11, 11, 11, 0.78);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+
+.hero-tap-hint.is-dismissed {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+.hero-tap-ripple {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  opacity: 0;
+  animation: heroTapRipple 2.2s ease-out infinite;
+}
+
+.hero-tap-hand {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  flex-shrink: 0;
+  animation: heroTapBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes heroTapBounce {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(0, -4px, 0) scale(1.04); }
+  58% { transform: translate3d(0, 2px, 0) scale(0.92); }
+  75% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes heroTapRipple {
+  0%, 42% { opacity: 0; transform: scale(0.6); }
+  58% { opacity: 0.75; transform: scale(0.9); }
+  100% { opacity: 0; transform: scale(1.75); }
 }
 
 .plane-img {
@@ -2128,7 +2238,9 @@ input {
   .plane-img--ipad,
   .plane-img--watch,
   .plane-img--iphone,
-  .plane-img--pods {
+  .plane-img--pods,
+  .hero-tap-hand,
+  .hero-tap-ripple {
     animation: none;
   }
 }
